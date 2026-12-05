@@ -32,6 +32,7 @@ import { computed, nextTick, onMounted, onScopeDispose, ref, shallowRef, toRef, 
 import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 
+import ChatMagnetFrame from '../components/chat-magnet-frame.vue'
 import FullscreenBackdrop from '../components/fullscreen/fullscreen-backdrop.vue'
 import FullscreenOverlay from '../components/fullscreen/fullscreen-overlay.vue'
 import AuthStatusIsland from '../components/stage-islands/auth-status-island.vue'
@@ -43,6 +44,7 @@ import WindowResizeBorder from '../components/window-resize-border.vue'
 import { defaultFullscreenSurface, electronAppIsWayland, electronFullscreenExit, electronFullscreenSetMode, electronMainPageMounted, electronMainWindowEnterFullscreen, electronMainWindowGetFullscreenState, electronMainWindowSetFullscreenBounds, electronOpenInlay, electronOpenOnboarding, electronOpenSettings } from '../../shared/eventa'
 import { fullscreenHostPages, fullscreenSurfaceOf } from '../components/fullscreen/surfaces'
 import { useModelSettingsRuntimeOwner } from '../composables/model-settings-runtime-owner'
+import { useChatMagnet } from '../composables/use-chat-magnet'
 import { useFullscreenHost } from '../composables/use-fullscreen-host'
 import { provideFullscreenLayout } from '../composables/use-fullscreen-layout'
 import { usePushToTalkShortcut } from '../composables/use-push-to-talk-shortcut'
@@ -51,8 +53,9 @@ import { stageOpaqueAttribute } from '../composables/use-stage-painted-mask'
 import { useControlsIslandStore } from '../stores/controls-island'
 import { useFullscreenStore } from '../stores/fullscreen'
 import { useStageWindowLifecycleStore } from '../stores/stage-window-lifecycle'
-import { useToolSelectionStore } from '../stores/tools'
+import { artistryToolReferences } from '../stores/tools'
 import { resolveFadeOnHoverInteraction } from '../utils/fade-on-hover'
+import { isStageLoading } from '../utils/stage-loading'
 import { shouldSampleStageTransparency } from '../utils/stage-three-transparency'
 
 const authStatusElement = ref<HTMLElement>()
@@ -64,12 +67,18 @@ const widgetStageRef = ref<InstanceType<typeof WidgetStage>>()
 // paints, so it can read the desktop showing through behind the character.
 useScreenAmbientLight({ stageCanvas: () => widgetStageRef.value?.canvasElement() })
 const stageCanvas = toRef(() => widgetStageRef.value?.canvasElement())
+const settingsStore = useSettings()
+const { alwaysOnTop, stageModelRenderer, stageModelSelectedUrl } = storeToRefs(settingsStore)
 const componentStateStage = ref<'pending' | 'loading' | 'mounted'>('pending')
 const stageMounted = computed(() => componentStateStage.value === 'mounted')
 // A stage that fails to render never reaches `mounted`, so the loading overlay would
 // keep covering the error surface. The error event ends the wait instead.
 const stageError = shallowRef<Error>()
-const isLoading = computed(() => !stageMounted.value && !stageError.value)
+const isLoading = computed(() => isStageLoading({
+  componentState: componentStateStage.value,
+  stageModelRenderer: stageModelRenderer.value,
+  hasRenderError: !!stageError.value,
+}))
 
 const isIgnoringMouseEvents = ref(false)
 const shouldFadeOnCursorWithin = ref(false)
@@ -110,8 +119,6 @@ const isTransparentByThreeExact = useThreeSceneIsTransparentAtPoint(
   relativeMouseY,
 )
 
-const settingsStore = useSettings()
-const { alwaysOnTop, stageModelRenderer, stageModelSelectedUrl } = storeToRefs(settingsStore)
 function handleStageRenderError(error: Error) {
   stageError.value = error
 }
@@ -187,6 +194,7 @@ const isTransparentForMouseEvents = computed(() => {
 
 const { isNearAnyBorder: isAroundWindowBorder } = useElectronMouseAroundWindowBorder({ threshold: 10 })
 const isAroundWindowBorderFor250Ms = refDebounced(isAroundWindowBorder, 250)
+const chatMagnet = useChatMagnet()
 
 // The controls Island hides while the cursor is away from the window. The edge
 // band counts as the window, because a resize holds the cursor there. On
@@ -655,9 +663,7 @@ useModelSettingsRuntimeOwner({
 })
 
 const voice = useVoiceStore()
-const toolSelection = useToolSelectionStore()
-// Spoken turns start in this window. They use the tools that the chat window composer grants.
-onScopeDispose(voice.connectTools(() => toolSelection.requestTools))
+onScopeDispose(voice.connectTools(() => artistryToolReferences))
 const openInlay = useElectronEventaInvoke(electronOpenInlay)
 useVoiceListening()
 usePushToTalkShortcut()
@@ -683,7 +689,7 @@ watch(
   },
 )
 onMounted(() => {
-  if (onboardingStore.needsOnboarding)
+  if (onboardingStore.needsOnboarding && new URLSearchParams(location.search).get('start-hidden') !== 'true')
     openOnboarding()
 })
 
@@ -748,6 +754,11 @@ const cursorPosition = computed(() => ({
           @select-avatar-model="openSettings({ route: '/settings/models' })"
         />
         <HoloCoupon />
+        <!--
+          The line of the chat magnet runs over the character and under the Controls Island. It has no opaque marker: the
+          marker covers the whole box of an element, and this box is the whole window.
+        -->
+        <ChatMagnetFrame v-if="!fullscreenActive" :magnet="chatMagnet" />
         <div v-show="!fullscreenActive">
           <ControlsIslandRoot :frozen="controlsIslandInteractionActive">
             <ControlsIsland
@@ -817,7 +828,7 @@ const cursorPosition = computed(() => ({
     </div>
   </Transition>
   <WindowResizeBorder
-    :shown="(isAroundWindowBorder || isAroundWindowBorderFor250Ms) && !isLoading && !fullscreenActive"
+    :shown="(isAroundWindowBorder || isAroundWindowBorderFor250Ms) && !isLoading && !fullscreenActive && !chatMagnet.busy.value"
     :class="['rounded-2xl']"
   />
   <!--

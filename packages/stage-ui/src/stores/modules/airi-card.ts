@@ -35,7 +35,7 @@ import { captureAnalyticsEvent } from '../../libs/product-signals'
 import { SERVER_URL } from '../../libs/server'
 import { SyncRunner, watchSyncTriggers } from '../../libs/sync-runner'
 import { wakeWordSchema } from '../../libs/voice/wake-words'
-import { clearModuleSelections, resolveModuleSelection } from '../../services/airi-card-modules'
+import { clearModuleSelections, normalizeCardSpeech, resolveModuleSelection } from '../../services/airi-card-modules'
 import { createAvatarModelReference } from '../../services/avatar-model'
 import { normalizeContextWindow } from '../../types/airiCard'
 import { useAuthStore } from '../auth'
@@ -46,7 +46,7 @@ import { useSettingsStageModel } from '../settings/stage-model'
 import { useSyncPreferencesStore } from '../sync-preferences'
 import { useArtistryStore } from './artistry'
 import { useConsciousnessStore } from './consciousness'
-import { configureAsDefaultsIfEmpty, unconfigureAuthenticationProviders } from './default'
+import { configureAsDefaultsIfEmpty, refreshOfficialTranscriptionCatalog, unconfigureAuthenticationProviders } from './default'
 import { useSpeechStore } from './speech'
 import { useVisionStore } from './vision'
 
@@ -291,6 +291,26 @@ export const useAiriCardStore = defineStore('airi-card', () => {
    * The synchronization leader owns provider setup, persistence, and reapplication.
    */
   async function configureForAuthentication(authenticated: boolean) {
+    await queueAuthenticationDefaults(authenticated, () => {
+      // Voice discovery is owned by the speech action. It must not hold the
+      // authentication queue, card edits, or logout cleanup open on network IO.
+      void loadAuthenticatedSpeechVoices().catch((error) => {
+        console.error('Failed to refresh authenticated speech voices:', errorMessageFrom(error))
+      })
+      // The official transcription catalog follows the same rule. When the server answers,
+      // the defaults run again with the new state, unless the session changed meanwhile.
+      const sessionVersion = authStore.sessionVersion
+      void refreshOfficialTranscriptionCatalog().then(async (answered) => {
+        if (answered && authStore.isAuthenticated && authStore.sessionVersion === sessionVersion)
+          await queueAuthenticationDefaults(true)
+      }).catch((error) => {
+        console.error('Failed to refresh the official transcription catalog:', errorMessageFrom(error))
+      })
+    })
+  }
+
+  /** Runs authentication defaults in order with earlier auth events. `onAuthenticated` starts network work outside the queue. */
+  async function queueAuthenticationDefaults(authenticated: boolean, onAuthenticated?: () => void) {
     const previous = pendingAuthenticationSetup
     const operation = (async () => {
       // A failed setup is reported to its caller. The next auth event must
@@ -298,13 +318,8 @@ export const useAiriCardStore = defineStore('airi-card', () => {
       if (previous)
         await previous.catch(() => {})
       await applyAuthenticationDefaults(authenticated)
-      if (authenticated) {
-        // Voice discovery is owned by the speech action. It must not hold the
-        // authentication queue, card edits, or logout cleanup open on network IO.
-        void loadAuthenticatedSpeechVoices().catch((error) => {
-          console.error('Failed to refresh authenticated speech voices:', errorMessageFrom(error))
-        })
-      }
+      if (authenticated)
+        onAuthenticated?.()
     })()
     pendingAuthenticationSetup = operation
     try {
@@ -692,7 +707,7 @@ export const useAiriCardStore = defineStore('airi-card', () => {
           provider: existingExtension.modules?.vision?.provider ?? defaultModules.vision.provider,
           model: existingExtension.modules?.vision?.model ?? defaultModules.vision.model,
         },
-        speech: {
+        speech: normalizeCardSpeech({
           ...existingExtension.modules?.speech,
           provider: existingExtension.modules?.speech?.provider ?? defaultModules.speech.provider,
           model: existingExtension.modules?.speech?.model ?? defaultModules.speech.model,
@@ -701,7 +716,7 @@ export const useAiriCardStore = defineStore('airi-card', () => {
           rate: existingExtension.modules?.speech?.rate,
           ssml: existingExtension.modules?.speech?.ssml,
           language: existingExtension.modules?.speech?.language,
-        },
+        }),
         vrm: existingExtension.modules?.vrm,
         live2d: existingExtension.modules?.live2d,
         activeBackgroundId: existingExtension.modules?.activeBackgroundId,
@@ -1182,8 +1197,6 @@ export const useAiriCardStore = defineStore('airi-card', () => {
     if (!cards.value.has('default'))
       cards.value.set('default', structuredClone(toRaw(builtInCard.value)))
 
-    // Stored speech-noop can mean an intentional mute. Only the editor may
-    // replace it with inheritance; the old placeholder has no provenance marker.
     // The active id and card map are persisted separately. Older versions
     // could delete the selected card without repairing its stored id.
     if (!cards.value.has(activeCardId.value))

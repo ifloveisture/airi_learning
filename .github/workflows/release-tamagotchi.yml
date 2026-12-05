@@ -780,6 +780,8 @@ jobs:
 
       - name: Publish the bundle
         working-directory: ./apps/stage-tamagotchi
+        # `shell: bash` adds `-o pipefail`. Without it, `| tee` hides a failure of the CLI and the step passes.
+        shell: bash
         env:
           CHANNEL: ${{ needs.updates.outputs.channel }}
           ERGOSPHERE_IT_SIGNING_KEY: ${{ secrets.ERGOSPHERE_IT_SIGNING_KEY }}
@@ -812,6 +814,8 @@ jobs:
       - name: Register the installers
         if: ${{ needs.updates.outputs.installer-channels != '' }}
         working-directory: ./apps/stage-tamagotchi
+        # `shell: bash` adds `-o pipefail`. Without it, `| tee` hides a failure of the CLI and the step passes.
+        shell: bash
         env:
           INSTALLER_CHANNELS: ${{ needs.updates.outputs.installer-channels }}
           FILES_URL: ${{ needs.updates.outputs.installer-files-url }}
@@ -856,6 +860,8 @@ jobs:
 
       - name: Promote
         working-directory: ./apps/stage-tamagotchi
+        # `shell: bash` adds `-o pipefail`. Without it, `| tee` hides a failure of the CLI and the step passes.
+        shell: bash
         env:
           FROM: ${{ needs.updates.outputs.promote-from }}
           VERSION: ${{ needs.updates.outputs.version }}
@@ -871,8 +877,11 @@ jobs:
   publish-gitcode-release:
     name: Publish GitCode Release Mirror
     needs: build
-    if: ${{ always() && github.repository == 'moeru-ai/airi' && ((github.event_name == 'release' && github.event.action == 'published' && github.event.release.prerelease) || (github.event_name == 'workflow_dispatch' && !inputs.build_only && !inputs.artifacts_only && inputs.tag != '')) }}
+    if: ${{ always() && github.repository == 'moeru-ai/airi' && ((github.event_name == 'release' && (github.event.action == 'published' || github.event.action == 'released')) || (github.event_name == 'workflow_dispatch' && !inputs.build_only && !inputs.artifacts_only && inputs.tag != '')) }}
     continue-on-error: true
+    concurrency:
+      group: gitcode-release-${{ github.event.release.tag_name || inputs.tag }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -882,6 +891,10 @@ jobs:
           gh --version
           jq --version
           curl --version
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
 
       - name: Publish release assets to GitCode
         env:
