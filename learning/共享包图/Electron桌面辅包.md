@@ -15,9 +15,10 @@
 
 | 目录 | npm | 依赖数 | 触及文件 | 入口 |
 |------|-----|--------|----------|------|
-| `electron-vueuse` | `@proj-airi/electron-vueuse` | 1 | 55 | composables · `main` |
-| `electron-eventa` | `@proj-airi/electron-eventa` | 2 | 21 | electron · updater |
-| `electron-screen-capture` | `@proj-airi/electron-screen-capture` | 2 | 14 | main · vue |
+| `electron-vueuse` | `@proj-airi/electron-vueuse` | 2 | 133 | composables · `main` |
+| `electron-eventa` | `@proj-airi/electron-eventa` | 3 | 34 | electron · updater |
+| `electron-screen-capture` | `@proj-airi/electron-screen-capture` | 3 | 28 | main · vue |
+| `electron-native-backdrop` | `@proj-airi/electron-native-backdrop` | 1 | 10 | 原生 glass backdrop |
 
 ## 怎么用
 

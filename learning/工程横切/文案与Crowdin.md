@@ -13,6 +13,7 @@
 | Crowdin | 根 `crowdin.yml`（project_id `816610`） |
 | CI | `.github/workflows/crowdin-cron-sync.yml` · `crowdin-manual-upload.yml` |
 | 构建加载 | `unplugin-yaml`（Vite / 包 build）；运行时仍是 vue-i18n 吃嵌套对象 |
+| 键使用检查 | 根 `x18n.config.ts`（检查翻译 key 是否被引用） |
 
 ## 文件格式策略（YAML，不是 JS 语言包）
 

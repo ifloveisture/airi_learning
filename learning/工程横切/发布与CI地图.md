@@ -12,7 +12,7 @@
 
 | 面 | Workflow（文件名） | 说明 |
 |----|-------------------|------|
-| 桌宠 Electron | `release-tamagotchi.yml` | 桌面安装包；应用内另有 auto-updater 逻辑 |
+| 桌宠 Electron | `release-tamagotchi.yml` | 桌面安装包；应用内 auto-updater（ergosphere 通道 / 发布说明 UI） |
 | Pocket iOS | `release-pocket-ios.yml` | 移动（本学习体系不展开产品） |
 | Pocket Android | `release-pocket-android.yml` | 同上 |
 | Docker | `release-docker.yaml` | 容器镜像 |
@@ -29,7 +29,7 @@
 1. 选定产品面 → 打开上表对应 YAML
 2. 看 `on:` 触发（tag / workflow_dispatch / push）
 3. 看 secrets 名称（勿提交密钥）
-4. 桌宠再搜 renderer/main 里 `auto-updater` 相关服务
+4. 桌宠再搜 `services/electron/auto-updater` 与 About 发布说明；更新通道见 `@ergosphere-it/electron`
 
 ## 现状
 

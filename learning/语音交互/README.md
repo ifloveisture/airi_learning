@@ -13,6 +13,7 @@
 |------|------|
 | [学习路径](./学习路径.md) | Hearing 控制面 → 听链 → 说链 |
 | [听力转写](./听力转写.md) | 输入模式 · `useVoiceStore` 主路径 · 唤醒/声纹 |
+| [语音通话](./语音通话.md) | Web 通话面 |
 | [云端流式转写](./云端流式转写.md) | Official `/transcriptions/stream` |
 | [语音合成](./语音合成.md) | TTS · Official vs Kokoro |
 | [音频管线](./音频管线.md) | audio / pipelines-audio / workers |

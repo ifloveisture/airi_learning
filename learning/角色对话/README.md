@@ -15,7 +15,8 @@
 | [聊天编排](./聊天编排.md) | Orchestrator · 子 store · ingest |
 | [编排内核core-agent](./编排内核core-agent.md) | 包边界 · 与 Pinia 壳 |
 | [会话与云同步](./会话与云同步.md) | IDB · outbox · `/ws/chat` |
-| [角色卡片](./角色卡片.md) | ccc · airi-card |
+| [账号与设备同步](./账号与设备同步.md) | 导入导出 · 设备同步 |
+| [角色卡片](./角色卡片.md) | Characters · ccc · airi-card |
 | [模型提供商](./模型提供商.md) | 定义表 · runtime · consciousness |
 | [对话工具](./对话工具.md) | Web Search · HA（桌宠）· 记忆/Recipes · 工具 UI · Artistry |
 | [ComfyUI 工作流](./ComfyUI工作流.md) | 本地 Artistry：API JSON 模板 · 暴露字段 · 启用步骤 |

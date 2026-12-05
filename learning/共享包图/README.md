@@ -3,7 +3,7 @@
 > **管什么**：`packages/` 分组、频率、分层、「怎么用」、**任务速查 / 最短调用链**、演示入口
 > **不管什么**：单包完整 API 手册；`apps/` / `services/` / `plugins/` 产品面深读；CI/Histoire 操作细则 → `工程横切` / `工程工具`
 
-事实以各包 `package.json` 与源码为准（对照 `v0.12.0-beta.5`）。组内包按**依赖数 → 触及文件**降序。
+事实以各包 `package.json` 与源码为准（对照 `v0.15.4`）。组内包按**依赖数 → 触及文件**降序。
 
 ## 从这里开始
 
@@ -32,7 +32,8 @@
 | [云端契约](./云端契约.md) | §7 `schema` · `sdk-shared` |
 | [Electron桌面辅包](./Electron桌面辅包.md) | §8 `electron-*` |
 | [工程场景与i18n](./工程场景与i18n.md) | §9 `i18n` · `scenarios` · `cap-vite` |
-| [迁出占位](./迁出占位.md) | §10 duckdb 迁出 |
+| [迁出占位](./迁出占位.md) | §10 duckdb / 字体 / schema 残留 |
+| [Trace与时间线](./Trace与时间线.md) | §11 Trace 族 |
 
 ## 分层一眼看
 

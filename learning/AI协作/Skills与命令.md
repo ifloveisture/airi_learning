@@ -21,7 +21,7 @@
 3. 需要细节时再进同目录 `references/`（若有）
 4. 对照根 `AGENTS.md` Task Routing，避免只记本页摘要
 
-## 仓内 Skills 一览（32）
+## 仓内 Skills 一览（37）
 
 对照日期以你拉取后的目录为准；下表按用途分组。**已不存在**的旧名（如 `server-gateway-refactor`）勿再加载。
 
@@ -36,12 +36,17 @@
 | `release-note-writer` | changelog / commit → 英文用户向 release notes |
 | `upload-github-attachment` | 本地图/文件上传到 GitHub user-attachments |
 | `analyze-io-traces` | 用 Tamagotchi 落盘的 IO trace 分析慢/失败回合 |
+| `design-audio-visualizations` | 麦检 / 波形 / 电平 / 说话光晕等音频可视化 |
 | `stage-tamagotchi-godot-csharp` | **仅** Godot/C# 引擎相关目录内工作 |
-| `enforce-rules-for-typescript` | 写/改/审 TypeScript、Vue 源码约定 |
+| `enforce-rules-for-typescript` | 写/改/审 TypeScript、Vue 源码约定（含 date-fns 等） |
 | `enforce-rules-for-unocss` | UnoCSS、样式、动画、图标、色模式 |
 | `enforce-rules-for-vitest` | 测、复现 bug、mock、测试 import 边界 |
 | `enforce-rules-for-pinia-synced` | 给 Pinia 加/改 `synced` |
 | `enforce-rules-for-i18n` | Crowdin 待审翻译批量同步进仓 |
+| `enforce-rules-for-fonts` | 字体、`font-family`、`@font-face`、字体包 |
+| `enforce-rules-for-ui-components` | 面板 / 列表 / 表单、边框、加载/空/错态、标准组件 |
+| `enforce-rules-for-ui-tests` | Vue 页/组件/流程的测与验证范围 |
+| `enforce-rules-for-render-loops` | Pixi/Tres/Three 渲染环采样的运动与时间 |
 
 ### 浏览器 / Electron / 截图自动化
 

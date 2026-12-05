@@ -15,6 +15,7 @@
 | [场景组装](./场景组装.md) | `Stage.vue` · renderer 选型 |
 | [展示模型](./展示模型.md) | display-models 格式与导入 |
 | [Live2D与VRM](./Live2D与VRM.md) | 两大主路径 |
+| [MAGIC与触控](./MAGIC与触控.md) | MAGIC / tap·head-pat |
 | [Spine与MMD](./Spine与MMD.md) | 可启用实验格式 |
 | [视觉动捕](./视觉动捕.md) | Vision · lipsync · MediaPipe |
 | [Godot旁路](./Godot旁路.md) | 桌宠 sidecar |

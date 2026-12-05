@@ -17,12 +17,13 @@
 | 目录 | npm | 依赖数 | 触及文件 | 入口 |
 |------|-----|--------|----------|------|
 | `server-sdk` | `@proj-airi/server-sdk` | 16 | 82 | `Client` |
-| `plugin-sdk` | `@proj-airi/plugin-sdk` | 4 | 39 | kit / extension |
-| `server-shared` | `@proj-airi/server-shared` | 4 | 43 | types |
-| `plugin-protocol` | `@proj-airi/plugin-protocol` | 3 | 13 | `./types` |
-| `plugin-sdk-tamagotchi` | `@proj-airi/plugin-sdk-tamagotchi` | 2 | 15 | gamelet / widgets |
-| `better-ws` | `@proj-airi/better-ws` | 2 | 12 | createClient / createServer |
-| `server-runtime` | `@proj-airi/server-runtime` | 1 | 16 | Hub |
+| `plugin-sdk` | `@proj-airi/plugin-sdk` | 5 | 58 | kit / extension（injeca 生命周期） |
+| `server-shared` | `@proj-airi/server-shared` | 5 | 37 | types |
+| `plugin-sdk-tamagotchi` | `@proj-airi/plugin-sdk-tamagotchi` | 3 | 22 | gamelet / widgets |
+| `plugin-protocol` | `@proj-airi/plugin-protocol` | 3 | 10 | `./types` |
+| `extension-protocol` | `@proj-airi/extension-protocol` | 2 | 11 | 权限 / 身份类型 |
+| `better-ws` | `@proj-airi/better-ws` | 2 | 11 | createClient / createServer |
+| `server-runtime` | `@proj-airi/server-runtime` | 2 | 14 | Hub |
 
 ## 怎么用
 

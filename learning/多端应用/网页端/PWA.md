@@ -20,7 +20,9 @@
 
 ```text
 首屏后 registerSW
+  →（可）定时检查新构建
   → onNeedRefresh → toast（ToasterPWAUpdateReady）
+  → 提示可保留到用户应答
   → 用户确认 → updateSW()
 ```
 
@@ -29,6 +31,8 @@
 | `VITE_APP_TARGET_HUGGINGFACE_SPACE` 为真 | **不**注册 PWA 更新流 |
 | SSR | store 直接 return |
 | Hugging Face / 部分嵌入目标 | 以 env 为准，勿假设必有安装横幅 |
+
+细节以 `stores/pwa.ts` 为准（定时检查与提示保留行为已加强）。
 
 ## 跟读
 

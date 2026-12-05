@@ -16,11 +16,12 @@
 
 | 目录 | npm | 依赖数 | 触及文件 | 入口 |
 |------|-----|--------|----------|------|
-| `ui` | `@proj-airi/ui` | 15 | 249 | `src/components/` |
-| `font-cjkfonts-allseto` 等 | `@proj-airi/font-*` | 见总表 | — | `dist/index.css` |
-| `ui-transitions` | `@proj-airi/ui-transitions` | 3 | 13 | `src/components/` |
-| `ui-loading-screens` | `@proj-airi/ui-loading-screens` | 0 | 8 | `src/components/` |
+| `ui` | `@proj-airi/ui` | 20 | 463 | `src/components/`（含 Dock 等） |
+| `ui-transitions` | `@proj-airi/ui-transitions` | 4 | 8 | `src/components/` |
+| `ui-loading-screens` | `@proj-airi/ui-loading-screens` | 2 | 5 | `src/components/` |
 | `unocss-preset-fonts` | `@proj-airi/unocss-preset-fonts` | 0 | 1 | Uno preset |
+
+字体 `@proj-airi/font-*`：**npm catalog**（不再以本仓 `packages/font-*` 为源码真源）。
 
 ## 怎么用
 
