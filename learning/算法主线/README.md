@@ -20,7 +20,7 @@
 | [学习路径](./学习路径.md) | 先闭环再按问题下钻 |
 | [端到端闭环](./端到端闭环.md) | 总图：麦 → 聊天 → TTS → 口型；旁路 Bot / 独立 Agent |
 | [切段与播控](./切段与播控.md) | VAD · Voice 句末 · TTS chunker · 播放优先级 |
-| [编排与上下文](./编排与上下文.md) | FIFO · generation 作废 · 上下文长度 |
+| [编排与上下文](./编排与上下文.md) | FIFO · generation 作废 · 上下文长度 · 请求侧 token 测量 |
 | [Agent调度](./Agent调度.md) | Telegram / Satori：arrival · tick · 单飞 · 硬顶 |
 | [记忆检索](./记忆检索.md) | Telegram：余弦 + 时间衰减 · Top-K |
 | [口型驱动](./口型驱动.md) | 音量 × 元音 morph · 平滑与帧率 |

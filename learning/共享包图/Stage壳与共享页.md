@@ -72,6 +72,15 @@ import { useProvidersStore } from '@proj-airi/stage-ui/stores/providers'
 
 跨端小工具（auth 辅助、快捷键、Godot、WebGPU 等）。端或 `stage-ui` 会依赖它；**你新增业务 store 不要塞进 shared**。
 
+**无响应超时**（`src/request-timeout.ts` → `fetchWithResponseTimeout`）：
+
+| 常数 | 值 | 用途 |
+|------|-----|------|
+| `DEFAULT_RESPONSE_TIMEOUT_MS` | 15s | 等**响应头**；`auth-fetch` / auth-client 等 |
+| `GENERATION_RESPONSE_TIMEOUT_MS` | 75s | Official 生成（聊天 / speech / transcription）；API 上游可试约 60s |
+
+超时抛 `TimeoutError`；流式 body 可在头到达后继续。上传中的半双工可用 `startAfter` 推迟计时。消费方：`libs/auth-fetch.ts` · Official `providers/official/shared.ts`。
+
 ## 演示入口
 
 | 方式 | 入口 |
