@@ -83,6 +83,7 @@ TTS WS / Official Speech 产品侧挂 Flux，见 [语音合成](../语音交互/
 | 环境过滤 | `REVENUECAT_ENVIRONMENT`（默认 production）+ 可选 `REVENUECAT_SANDBOX_USER_IDS`；只给对应环境发 Capacitor |
 | 客户端 | `@revenuecat/purchases-js` + `use-subscription`；购后调 `revenuecat.sync` |
 | 产品 UI | 设置里订阅优先展示；Flux 按账号态；**账户页拆用量历史与支付收据**（`settings/usage` · `payment-history`；`FluxUsageHistory`）；桌宠 Island 菜单有 Subscription 行（见 [控制岛](../多端应用/桌宠端/控制岛.md)） |
+| 日签到 Flux | 托管 Cloud 按 UTC 日发放；Stage 在 Official 首发前 claim；见 [日签到与公告](../角色对话/日签到与公告.md)（**不是** Stripe webhook） |
 | 促销 Capacitor | API 可授予促销权益（以 `flux` / RevenueCat 域现码为准） |
 | 与 Stripe | **并列入账通道**：Stripe 偏购买 Flux；RevenueCat 偏周期 Capacitor |
 
