@@ -19,7 +19,8 @@
 | [与通道边界](./与通道边界.md) | Auth · API · Channel 三套勿混 |
 | [本地启动](./本地启动.md) | compose · 两进程 · 易混命令 |
 | [路由与能力](./路由与能力.md) | 路由组 · Chat WS · 网关面 |
-| [认证与OIDC](./认证与OIDC.md) | Better Auth · OIDC · token |
+| [认证与OIDC](./认证与OIDC.md) | Better Auth · OIDC · AuthSessionBackend · BFF / cookie |
+| [内部边界与账号删除](./内部边界与账号删除.md) | Ed25519 S2S · Streams · `POST /api/v1/account/delete` |
 | [鉴权界面](./鉴权界面.md) | `apps/ui-server-auth` |
 | [计费与Flux](./计费与Flux.md) | 两桶 · Stripe · RevenueCat Capacitor |
 | [Admin与发放](./Admin与发放.md) | 账本 `creditFlux` / `setFlux`；本仓无 Admin HTTP |

@@ -53,4 +53,4 @@
 
 - **Stripe / RevenueCat**：用户付费入账，不是 admin grant。
 - **用户账单查询**：`flux_transaction` / usage；本仓无单独 admin 报表路由。
-- **封禁 / 注销**：Auth 面与相关 ADR；不在本页展开。
+- **封禁 / 注销**：用户删号由 API 编排 → Auth 执行；见 [内部边界与账号删除](./内部边界与账号删除.md)。
