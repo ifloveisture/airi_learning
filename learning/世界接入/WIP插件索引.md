@@ -6,13 +6,15 @@ Channel 向周边插件的**状态清单**（非 Host gamelet）。每条自洽�
 
 ## 清单
 
+> 「WIP / 未实现」= **代码缺口或未闭合**，不是文档薄写。用语见 [本库用法](../本库用法.md)。
+
 | 包 | 现状 | 真源 | 备注 |
 |----|------|------|------|
 | `airi-plugin-web-extension` | 可启用 | 见同域《浏览器扩展》 | WXT + Channel |
-| `airi-plugin-claude-code` | 可启用 CLI | `plugins/airi-plugin-claude-code/src/{run,cli}.ts` | hook → stdin → server-sdk；`pnpm -F …` 的 `dev`/`send` |
+| `airi-plugin-claude-code` | 可启用 CLI | `plugins/airi-plugin-claude-code/src/{run,cli}.ts` | hook → stdin → server-sdk |
 | `airi-plugin-homeassistant` | **已撤源码** | 目录若残留仅 `node_modules` | **不要**再跟 Channel 插件；产品 HA 见下节 |
-| `airi-plugin-bilibili-laplace` | WIP | `plugins/airi-plugin-bilibili-laplace/` | LAPLACE Event Bridge 意向；入口仍 WIP |
-| `airi-plugin-game-chess` | Host 样例意向 | `plugins/airi-plugin-game-chess` 几乎仅 package.json | 完整 manifest/挂载见桌宠 ExtensionHost 测试与《Host扩展跟做》 |
+| `airi-plugin-bilibili-laplace` | 未实现 / 进行中（入口 WIP） | `plugins/airi-plugin-bilibili-laplace/` | 意向包；勿当产品承诺 |
+| `airi-plugin-game-chess` | 未实现（几乎仅 package.json） | `plugins/airi-plugin-game-chess` | 完整样例见 Host 测试 / Host 跟做 |
 
 ## Home Assistant（勿与上表 WIP 混谈）
 

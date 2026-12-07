@@ -1,18 +1,26 @@
 # VS Code 集成
 
-> IDE 把编辑上下文推给 AIRI Channel，不是云端 Auth/API。
-> 总索引：[游戏与操控](./游戏与操控.md)；Channel 协议：[模块通道](../插件扩展/模块通道.md)。
+> IDE 把编辑上下文推给 AIRI Channel，不是云端 Auth/API。  
+> 状态用语：[本库用法](../本库用法.md)。总索引：[游戏与操控](./游戏与操控.md)。
 
 ## 两个包（别混）
 
 | 包 | 路径 | 状态 | 角色 |
 |----|------|------|------|
-| `vscode-airi` | `integrations/vscode/vscode-airi` | **已实现**（preview） | VS Code 扩展：sdk 连 Hub，推 `context:update` |
-| `airi-plugin-vscode` | `integrations/vscode/airi-plugin-vscode` | **WIP stub** | 宿主侧 Host 插件位；`activate()` 仍 TODO |
+| `vscode-airi` | `integrations/vscode/vscode-airi` | **可启用**（preview） | VS Code 扩展：sdk 连 Hub，推 `context:update` |
+| `airi-plugin-vscode` | `integrations/vscode/airi-plugin-vscode` | **未实现（代码缺口）** | 宿主侧 Host 插件位；`activate` / `deactivate` 仅 TODO |
 
-学习主路径只跟 **`vscode-airi`**。
+**学习主路径只跟 `vscode-airi`。** `airi-plugin-vscode` 不是半成品可配面，是未落实的占位。
 
-## 连接方式
+### `airi-plugin-vscode` 定义
+
+| 是 | 不是 |
+|----|------|
+| 仓内 Host 插件目录占位 | 已实现的 AIRI↔VS Code 宿主桥 |
+| 代码缺口（空 `activate`） | 「进行中、差一点就能用」 |
+| README 意向描述 | 可跟读的运行时逻辑 |
+
+## 连接方式（`vscode-airi`）
 
 ```text
 VS Code 扩展 (vscode-airi)
@@ -23,8 +31,8 @@ VS Code 扩展 (vscode-airi)
   → Stage context-bridge → 可进聊天编排
 ```
 
-Hub：桌宠 `main/services/airi/channel-server`（端口 `SERVER_CHANNEL_PORT` 或 **6121**），或根脚本 `pnpm dev:server`。
-**不是** `pnpm -F @proj-airi/api-server dev` 那条云端 API。
+Hub：桌宠 `main/services/airi/channel-server`（端口 `SERVER_CHANNEL_PORT` 或 **6121**），或 `pnpm dev:server`。
+**不是** `pnpm -F @proj-airi/api-server dev`。
 
 ## 推什么
 
@@ -35,7 +43,7 @@ Hub：桌宠 `main/services/airi/channel-server`（端口 `SERVER_CHANNEL_PORT` 
 | 策略 | `ContextUpdateStrategy.ReplaceSelf` |
 | 配置 | `airi-vscode.enabled` · `contextLines` · `sendInterval` |
 
-源码入口：`integrations/vscode/vscode-airi/src/airi.ts` · `context-collector.ts`。
+源码：`integrations/vscode/vscode-airi/src/airi.ts` · `context-collector.ts`。
 
 ## 本地怎么跑
 
@@ -45,11 +53,17 @@ pnpm -F vscode-airi build    # 或 dev = tsdown --watch
 # 同时起 Channel Hub：桌宠 或 pnpm dev:server
 ```
 
-验收：改文件 / 切焦点后，Stage 侧能收到上下文更新（devtools / bridge 日志视环境而定）。
+## 跟读
 
-## 阅读顺序
-
-1. 本页分清两包
+1. 本页分清两包状态
 2. `vscode-airi/src/airi.ts`
 3. [模块通道](../插件扩展/模块通道.md) 的 `context:update`
-4. （可选）对照 Discord 桥：同是 Channel Client，载荷不同 → [Discord竖切](../通道机器人/Discord竖切.md)
+4. （可选）`airi-plugin-vscode/src/index.ts`：确认仍是未实现后离开
+5. （可选）对照 Discord 桥 → [Discord竖切](../通道机器人/Discord竖切.md)
+
+## 边界
+
+| 是 | 不是 |
+|----|------|
+| `vscode-airi` 推编辑上下文 | 云端 Auth / 计费 |
+| Channel Hub 本机 WS | 把 `airi-plugin-vscode` 当已交付 Host 插件 |
