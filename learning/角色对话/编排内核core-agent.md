@@ -24,7 +24,7 @@
 
 ## 现状
 
-已实现；Stage 主聊天路径依赖它。`packages/core-character` 仍是空壳（`export {}`），规划中的表现管线，**未**接管 TTS/口型。
+已实现；Stage 主聊天路径依赖它。形象引用契约在 `core-character`（见共享包图专章）；**切段 / TTS / 口型不在该包**。
 
 ## 边界
 
@@ -32,6 +32,6 @@
 |----|------|
 | core-agent | 编排、流式、上下文注册、generation 作废等纯逻辑 |
 | stage-ui chat store | Pinia、IDB 会话、云 sync、模块、UI 状态 |
-| core-character | 空包；将来角色表现，今天不要 import 期望行为 |
+| core-character | `AvatarModelReference` 等形象契约；不是播控运行时 |
 
 队列/上下文长度等**判定常数**若你要调参，可在同文件与 `stores/chat` 对照；算法主线有规则摘要，本页以包边界为准。

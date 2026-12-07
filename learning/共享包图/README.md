@@ -10,7 +10,7 @@
 → [学习路径](./学习路径.md)
 → 速查：[任务速查](./任务速查.md) · [最短调用链](./最短调用链.md)
 → 总表：[包索引总表](./包索引总表.md)
-→ 演示：[演示与用例入口](./演示与用例入口.md)（含「要不要单独用例仓」结论）
+→ 演示：[演示与用例入口](./演示与用例入口.md)（已有入口地图；不裁定用例仓）
 
 ## 专题
 
@@ -21,7 +21,7 @@
 | [最短调用链](./最短调用链.md) | A 聊天 · A′ 云同步 · B Channel · C 路由 · D 语音 · E 表现切段 |
 | [包索引总表](./包索引总表.md) | 频率排序全表 · Top 15 |
 | [频次数据](./频次数据.md) | 扫描脚本与 `_data/freq-latest.json` |
-| [演示与用例入口](./演示与用例入口.md) | 公开站 / 本地命令 / 用例仓评估 |
+| [演示与用例入口](./演示与用例入口.md) | 公开站 / 本地命令 / 仓内演示事实 |
 | [Stage壳与共享页](./Stage壳与共享页.md) | §1 `stage-ui` / `shared` / `layouts` / `pages` |
 | [渲染与模型驱动](./渲染与模型驱动.md) | §2 `stage-ui-*` · `model-driver-*` |
 | [UI原语与字体](./UI原语与字体.md) | §3 `ui` · `airi-icons` · `font-*` |
@@ -57,7 +57,7 @@ flowchart TB
   subgraph Biz["业务核"]
     SUI["stage-ui"]
     CA["core-agent"]
-    CC["core-character（空壳）"]
+    CC["core-character（形象契约）"]
   end
   subgraph Render["渲染"]
     L2D["stage-ui-live2d"]
@@ -108,7 +108,7 @@ flowchart TB
 | Stage 壳 | `stage-ui` · `stage-shared` | [Stage壳与共享页](./Stage壳与共享页.md) |
 | 渲染 | `stage-ui-three` · `stage-ui-live2d` | [渲染与模型驱动](./渲染与模型驱动.md) |
 | UI / 字体 | `ui` · 主字体 | [UI原语与字体](./UI原语与字体.md) |
-| 编排 | `ccc` · `stream-kit` · `core-agent` | [编排内核与记忆](./编排内核与记忆.md) |
+| 编排 | `ccc` · `stream-kit` · `core-agent` · `core-character` | [编排内核与记忆](./编排内核与记忆.md) · [core-character契约](./core-character契约.md) |
 | 音频 | `audio` · `pipelines-audio` | [音频与听写管线](./音频与听写管线.md) |
 | Channel / 插件 | `server-sdk` · `plugin-sdk` | [Channel与插件协议](./Channel与插件协议.md) |
 | 云端契约 | `server-sdk-shared` · `server-schema` | [云端契约](./云端契约.md) |
@@ -123,5 +123,5 @@ flowchart TB
 | 组件级 API 全表 | `ui` 以 `docs/ai/context/ui-components.md` 为准；Histoire 见 `/ui` |
 | catalog 外发 `@proj-airi/*` 深读 | 总表只列名；实现不在本 `packages/` 树 |
 | `packages/` 外 workspace | `apps` / `services` / `plugins` / `integrations` |
-| 独立外仓用例库 | 评估见 [演示与用例入口](./演示与用例入口.md)；现阶段不建 |
+| 独立外仓用例库 | 非本库议题；演示事实见 [演示与用例入口](./演示与用例入口.md) |
 | 频次进 CI | 仅本域脚本 + `_data/`；按需重跑，不挂根脚本 |
