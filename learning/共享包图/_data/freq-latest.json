@@ -1,9 +1,9 @@
 {
   "meta": {
-    "scannedAt": "2026-11-18T03:22:27.101Z",
-    "filesScanned": 4782,
-    "packageCount": 57,
-    "repoRoot": "E:/demo/airi_learning",
+    "scannedAt": "2026-12-05T05:05:51.241Z",
+    "filesScanned": 4954,
+    "packageCount": 58,
+    "repoRoot": "e:/demo/airi_learning",
     "domain": "learning/共享包图",
     "excludeFromFileScan": [
       "learning/",
@@ -31,54 +31,54 @@
       "name": "@proj-airi/ui",
       "desc": "A collection of UI components that used by Project AIRI",
       "depConsumers": 20,
-      "importHits": 536,
-      "files": 463,
-      "score": 3789
+      "importHits": 557,
+      "files": 483,
+      "score": 3849
+    },
+    {
+      "dir": "stage-shared",
+      "name": "@proj-airi/stage-shared",
+      "desc": "Shared",
+      "depConsumers": 15,
+      "importHits": 486,
+      "files": 368,
+      "score": 3004
     },
     {
       "dir": "stage-ui",
       "name": "@proj-airi/stage-ui",
       "desc": "Shared core for stage",
       "depConsumers": 9,
-      "importHits": 1609,
-      "files": 539,
-      "score": 2917
-    },
-    {
-      "dir": "stage-shared",
-      "name": "@proj-airi/stage-shared",
-      "desc": "Shared",
-      "depConsumers": 14,
-      "importHits": 443,
-      "files": 341,
-      "score": 2823
+      "importHits": 1647,
+      "files": 547,
+      "score": 2941
     },
     {
       "dir": "server-sdk",
       "name": "@proj-airi/server-sdk",
       "desc": "Client-side SDK implementation for connecting to AIRI server components and runtimes",
       "depConsumers": 16,
-      "importHits": 100,
-      "files": 82,
-      "score": 1946
+      "importHits": 106,
+      "files": 86,
+      "score": 1964
     },
     {
       "dir": "provider-inference",
       "name": "@proj-airi/provider-inference",
       "desc": "Runtime-neutral provider definitions for AIRI inference",
       "depConsumers": 10,
-      "importHits": 94,
-      "files": 69,
-      "score": 1301
+      "importHits": 104,
+      "files": 79,
+      "score": 1341
     },
     {
       "dir": "i18n",
       "name": "@proj-airi/i18n",
       "desc": "Internationalization (i18n) locales and utilities for Project AIRI",
       "depConsumers": 8,
-      "importHits": 121,
-      "files": 98,
-      "score": 1215
+      "importHits": 122,
+      "files": 99,
+      "score": 1219
     },
     {
       "dir": "pipelines-audio",
@@ -88,6 +88,15 @@
       "importHits": 114,
       "files": 81,
       "score": 1157
+    },
+    {
+      "dir": "core-agent",
+      "name": "@proj-airi/core-agent",
+      "desc": "Core agent runtime orchestration for AIRI",
+      "depConsumers": 6,
+      "importHits": 144,
+      "files": 103,
+      "score": 1053
     },
     {
       "dir": "audio",
@@ -106,15 +115,6 @@
       "importHits": 65,
       "files": 53,
       "score": 1024
-    },
-    {
-      "dir": "core-agent",
-      "name": "@proj-airi/core-agent",
-      "desc": "Core agent runtime orchestration for AIRI",
-      "depConsumers": 5,
-      "importHits": 126,
-      "files": 92,
-      "score": 902
     },
     {
       "dir": "trace-kit",
@@ -148,9 +148,18 @@
       "name": "@proj-airi/plugin-sdk",
       "desc": "Plugin SDK for Project AIRI",
       "depConsumers": 5,
-      "importHits": 106,
-      "files": 58,
-      "score": 780
+      "importHits": 108,
+      "files": 59,
+      "score": 785
+    },
+    {
+      "dir": "electron-vueuse",
+      "name": "@proj-airi/electron-vueuse",
+      "desc": "VueUse-like composables and helpers for Electron apps",
+      "depConsumers": 2,
+      "importHits": 152,
+      "files": 139,
+      "score": 769
     },
     {
       "dir": "ccc",
@@ -160,15 +169,6 @@
       "importHits": 19,
       "files": 16,
       "score": 767
-    },
-    {
-      "dir": "electron-vueuse",
-      "name": "@proj-airi/electron-vueuse",
-      "desc": "VueUse-like composables and helpers for Electron apps",
-      "depConsumers": 2,
-      "importHits": 146,
-      "files": 133,
-      "score": 745
     },
     {
       "dir": "stage-pages",
@@ -301,9 +301,9 @@
       "name": "@proj-airi/plugin-protocol",
       "desc": "Plugin protocol event definitions and shared websocket types for Project AIRI",
       "depConsumers": 3,
-      "importHits": 14,
-      "files": 10,
-      "score": 344
+      "importHits": 15,
+      "files": 11,
+      "score": 348
     },
     {
       "dir": "ui-timeline",
@@ -405,6 +405,15 @@
       "score": 222
     },
     {
+      "dir": "airi-icons",
+      "name": "@proj-airi/airi-icons",
+      "desc": "",
+      "depConsumers": 2,
+      "importHits": 5,
+      "files": 5,
+      "score": 220
+    },
+    {
       "dir": "vitest-plugin-fakemic",
       "name": "@proj-airi/vitest-plugin-fakemic",
       "desc": "Fake microphone test runtime and Vitest integration",
@@ -441,6 +450,15 @@
       "score": 145
     },
     {
+      "dir": "cloud-client",
+      "name": "@proj-airi/cloud-client",
+      "desc": "",
+      "depConsumers": 1,
+      "importHits": 10,
+      "files": 8,
+      "score": 134
+    },
+    {
       "dir": "ui-trace",
       "name": "@proj-airi/ui-trace",
       "desc": "Trace UI for AIRI: the trace timeline, the panels, the toolbar, and the row models of entity lanes and tracks",
@@ -457,15 +475,6 @@
       "importHits": 13,
       "files": 5,
       "score": 128
-    },
-    {
-      "dir": "cloud-client",
-      "name": "@proj-airi/cloud-client",
-      "desc": "",
-      "depConsumers": 1,
-      "importHits": 7,
-      "files": 5,
-      "score": 122
     },
     {
       "dir": "ui-panes",
@@ -508,9 +517,9 @@
       "name": "@proj-airi/scenarios-stage-tamagotchi-electron",
       "desc": "Product-owned Electron scenarios for stage-tamagotchi raw screenshot capture",
       "depConsumers": 0,
-      "importHits": 6,
+      "importHits": 8,
       "files": 4,
-      "score": 18
+      "score": 20
     },
     {
       "dir": "input-playstation-dualsense-5",
