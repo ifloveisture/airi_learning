@@ -36,6 +36,7 @@ Stage 内 gaming 模块 store 实验；与上表 Channel 插件不是同一加�
 
 ## 边界
 
-- **Discord bot**：`services/discord-bot`，不是 `plugins/`。
-- **Twitter**：`services/twitter-services`，见《Twitter服务》。
+- **Discord bot**：`integrations/discord-bot`，不是 `plugins/`。
+- **Twitter**：产品设置已撤；余量 `integrations/twitter-services`，见《Twitter服务》。
+- **Photon / iMessage**：`integrations/photon-bot`，见《即时通讯》。
 - **ExtensionHost kits**：桌宠 main 插件宿主，另文。

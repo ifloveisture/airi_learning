@@ -7,7 +7,7 @@
 
 | 来源 | 说了什么 |
 |------|----------|
-| `services/minecraft/README.md` Deprecation Notice | Mineflayer bot 在弃用路径上；**Fabric mod runtime** 将成为以后的主集成面；勿在旧运行时上堆长期新功能（除非也算迁移计划一部分） |
+| `integrations/minecraft/README.md` Deprecation Notice | Mineflayer bot 在弃用路径上；**Fabric mod runtime** 将成为以后的主集成面；勿在旧运行时上堆长期新功能（除非也算迁移计划一部分） |
 | 官方集成文 `docs/content/zh-Hans/docs/integrations/minecraft.md` | 面向本地开发与维护；正计划迁到 Fabric；不建议围绕旧实现开长期功能 |
 | PR [#1371](https://github.com/moeru-ai/airi/pull/1371)（作者） | *「This will probably be the last pr for the Mineflayer bot.」*；同期强化 `isolated-vm`、偏安全默认 |
 | PR [#1213](https://github.com/moeru-ai/airi/pull/1213) 评论（维护者） | *「planning to deprecate … migrate to **fabric/neoforge** soon」* |
@@ -34,7 +34,7 @@
 | 进程位置 | 游戏外独立 bot | 游戏 / 模组进程内 |
 | 控角色方式 | 再实现一套协议 + bot API | 模组 API / 事件，贴官方运行时 |
 | 版本跟进 | 依赖 Prismarine 等生态跟协议 | 跟 Loader + 游戏版本走模组工具链 |
-| 仓内代码 | `services/minecraft` **有** | **规划中**；learning 无 Fabric 竖切可跟 |
+| 仓内代码 | `integrations/minecraft` **有** | **规划中**；learning 无 Fabric 竖切可跟 |
 
 README 主文写 Fabric；维护者评论同时提到 **NeoForge**——选型以后续落地为准，learning 记作「原生模组运行时（Fabric / NeoForge）」。
 
@@ -79,7 +79,7 @@ PR 1371 目标里也出现「unsafe code execution」相关取舍与 `isolated-v
 
 | 说法 | 对不对 |
 |------|--------|
-| 把 `services/minecraft` 拆到另一个 git 仓 | **否** |
+| 把 `integrations/minecraft` 拆到另一个 git 仓 | **否** |
 | 换 Minecraft 侧执行底座（外挂 bot → 原生 mod） | **是** |
 | 认知 / Channel 思路整包作废 | **否**——可参考；绑死 Mineflayer 的技能层会换 |
 
@@ -87,6 +87,6 @@ PR 1371 目标里也出现「unsafe code execution」相关取舍与 `isolated-v
 
 1. 本页（背景）
 2. [游戏与操控](./游戏与操控.md)（现包怎么接 AIRI）
-3. `services/minecraft/README.md` Deprecation + Safety
+3. `integrations/minecraft/README.md` Deprecation + Safety
 4. （可选）PR [#1371](https://github.com/moeru-ai/airi/pull/1371)、[#1213](https://github.com/moeru-ai/airi/pull/1213) 评论
 5. 官方用户文：`docs/content/zh-Hans/docs/integrations/minecraft.md`

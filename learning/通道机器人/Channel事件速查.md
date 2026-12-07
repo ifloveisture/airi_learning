@@ -44,6 +44,6 @@ Bot / 插件进程
 | 服务 | Channel |
 |------|---------|
 | discord-bot | **是**（学对接首选） |
-| twitter-services | 可选（`ENABLE_AIRI`） |
+| twitter-services（余量） | 产品设置已撤；自托管可选 |
 | telegram-bot | **否**（→ [独立Agent](../独立Agent/)） |
 | satori-bot | **否**（→ [独立Agent](../独立Agent/)） |

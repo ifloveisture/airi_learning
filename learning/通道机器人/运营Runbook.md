@@ -10,7 +10,7 @@
 |----|------|
 | Channel Hub | 桌宠内嵌 **或** `pnpm dev:server`（`server-runtime`，默认 WS 端口以实际为准，常见文档写 6121） |
 | Stage | `pnpm dev:web` 或桌宠，便于看模块/上下文是否进编排 |
-| Bot | `services/discord-bot` 配好 token 与 Hub 地址 |
+| Bot | `integrations/discord-bot` 配好 token 与 Hub 地址 |
 
 ## 步骤
 
@@ -24,7 +24,7 @@
 
 | 项 | 路径 |
 |----|------|
-| Bot | `services/discord-bot/` |
+| Bot | `integrations/discord-bot/` |
 | 事件名 | `packages/plugin-protocol` / 同域《Channel事件速查》 |
 | 竖切说明 | 同域《Discord竖切》 |
 

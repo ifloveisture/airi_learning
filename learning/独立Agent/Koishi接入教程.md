@@ -1,7 +1,8 @@
-# Koishi 接入教程
+# Koishi 接入教程（附录）
 
-> 面向 AIRI `services/satori-bot`：把 Koishi 配成可用的 **Satori 服务端**，再（可选）接 QQ。
-> 边界速查：[Koishi桥接坑点](./Koishi桥接坑点.md) · bot 内核：[Satori专章](./Satori专章.md)
+> **附录**：独立 Agent **主路径先读** [Satori专章](./Satori专章.md) + [Koishi桥接坑点](./Koishi桥接坑点.md)。  
+> 只有要亲自搭 Koishi / `server-satori`（或接 QQ）时，再跟本教程里程碑。  
+> 面向 AIRI `integrations/satori-bot`：把 Koishi 配成可用的 **Satori 服务端**，再（可选）接 QQ。
 
 本教程按**里程碑**推进。前半不依赖 QQ；QQ 单独一章，协议实现会变，只讲稳定模式与验收，不绑定某一款已死客户端。
 
@@ -61,7 +62,7 @@ AIRI 仓**不附带** Koishi。用官方安装器即可。
 
 ### 路径必须与 AIRI 对齐（高频坑）
 
-AIRI 默认（`services/satori-bot/.env`）：
+AIRI 默认（`integrations/satori-bot/.env`）：
 
 ```env
 SATORI_WS_URL=ws://localhost:5140/satori/v1/events
@@ -146,7 +147,7 @@ QQ 协议实现（对外提供 OneBot）
 
 ### 4.3 协议实现怎么选
 
-仓内 EVENT 样例出现过 **onebot** 与 **NTQQ / Lagrange** 原始字段（`services/satori-bot/docs/EVENT.md`），说明历史上有人这么接过。
+仓内 EVENT 样例出现过 **onebot** 与 **NTQQ / Lagrange** 原始字段（`integrations/satori-bot/docs/EVENT.md`），说明历史上有人这么接过。
 具体用哪款实现、如何过登录与风控：
 
 - **以该实现当前文档为准**（生态变化快；勿死抱已停更的旧客户端当唯一解）。
@@ -172,7 +173,7 @@ QQ 协议实现（对外提供 OneBot）
 ```bash
 # 仓库根
 pnpm i
-cp services/satori-bot/.env services/satori-bot/.env.local
+cp integrations/satori-bot/.env integrations/satori-bot/.env.local
 ```
 
 编辑 `.env.local`（示例对齐默认 path=`/satori`）：
@@ -246,9 +247,9 @@ pnpm -F @proj-airi/satori-bot dev
 | [server-satori](https://koishi.chat/zh-CN/plugins/develop/server-satori.html) | M2 |
 | [adapter-onebot](https://koishi.chat/zh-CN/plugins/adapter/onebot.html) | M4 |
 | [Satori 协议](https://satori.chat/) | 协议语义 |
-| `services/satori-bot/README.md` | AIRI 前置声明 |
-| `services/satori-bot/docs/HANDLER.md` | 事件→Action |
-| `services/satori-bot/docs/EVENT.md` | 字段；onebot / Lagrange 痕迹 |
+| `integrations/satori-bot/README.md` | AIRI 前置声明 |
+| `integrations/satori-bot/docs/HANDLER.md` | 事件→Action |
+| `integrations/satori-bot/docs/EVENT.md` | 字段；onebot / Lagrange 痕迹 |
 | `docs/content/zh-Hans/docs/integrations/satori.md` | 官方短文 |
 
 同构对接参考（非 AIRI，但 URL 习惯一致）：[AstrBot ↔ server-satori](https://docs.astrbot.app/platform/satori/server-satori.html)。

@@ -1,19 +1,21 @@
 # Discord 竖切
 
+> 真源：`integrations/discord-bot`。选型 → [外部接入/接入选型总览](../外部接入/接入选型总览.md)。
+
 Discord 是仓库里 **经 Channel 接到 Stage 最完整** 的 bot 样本：外部进程只做桥，大脑在 Stage 聊天编排。
 
 ## 路径索引
 
 | 项 | 路径 |
 |----|------|
-| 入口 | `services/discord-bot/src/index.ts` |
-| Adapter | `services/discord-bot/src/adapters/airi-adapter.ts` |
+| 入口 | `integrations/discord-bot/src/index.ts` |
+| Adapter | `integrations/discord-bot/src/adapters/airi-adapter.ts` |
 | 斜杠命令 | `…/bots/discord/commands/`（`ping` / `summon`） |
 | Stage 模块 | `packages/stage-ui/src/stores/modules/discord.ts` |
 | UI | `packages/stage-ui/src/components/modules/MessagingDiscord.vue` |
 | 设置页 | `packages/stage-pages/src/pages/settings/modules/messaging-discord.vue` |
 | 元数据 | `packages/plugin-protocol` 中 `Discord` 类型 |
-| README | `services/discord-bot/README.md` |
+| README | `integrations/discord-bot/README.md` |
 | 中文集成 | `docs/content/zh-Hans/docs/integrations/discord.md` |
 
 包名：`@proj-airi/discord-bot`。
@@ -71,7 +73,7 @@ discord.ts saveSettings
 
 1. `pnpm i`；先起 Channel：桌宠 **或** `pnpm dev:server`（6121）
 2. Discord Developer Portal：开 **Server Members Intent**、**Message Content Intent**
-3. `cp services/discord-bot/.env …/.env.local`，填 `DISCORD_TOKEN` 等
+3. `cp integrations/discord-bot/.env …/.env.local`，填 `DISCORD_TOKEN` 等
 4. `pnpm -F @proj-airi/discord-bot start`
 5. （可选）Web/桌宠设置页打开 Discord 模块并保存 Token
 6. 文字：@bot；语音：进语音频道后 `/summon`

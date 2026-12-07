@@ -1,7 +1,7 @@
 # Koishi 桥接坑点
 
-> 接 QQ（或其它平台）时，**坑主要在 Koishi 一侧**，不在 `services/satori-bot`。
-> **跟做教程**：[Koishi接入教程](./Koishi接入教程.md)（里程碑 M1–M5）。
+> 接 QQ（或其它平台）时，**坑主要在 Koishi 一侧**，不在 `integrations/satori-bot`。  
+> 本页是独立 Agent **主路径**边界表。逐步安装属附录 → [Koishi接入教程](./Koishi接入教程.md)（M1–M5）。
 > Satori bot 只认 Satori 协议（默认 `localhost:5140`）。专章：[Satori专章](./Satori专章.md)。
 
 ## 为什么感觉「坑很多」
@@ -73,9 +73,9 @@ EVENT 样例里也能看出历史路径：`platform: onebot`，`_data.raw` 带 N
 | 文件 | 用途 |
 |------|------|
 | [Koishi接入教程](./Koishi接入教程.md) | 逐步跟做 |
-| `services/satori-bot/README.md` | 前置：Koishi + `server-satori` |
+| `integrations/satori-bot/README.md` | 前置：Koishi + `server-satori` |
 | `docs/content/zh-Hans/docs/integrations/satori.md` | 官方短文 |
-| `services/satori-bot/docs/EVENT.md` | 事件字段；含 onebot / NTQQ·Lagrange 痕迹 |
-| `services/satori-bot/src/config.ts` | `SATORI_WS_URL` 默认 5140 |
+| `integrations/satori-bot/docs/EVENT.md` | 事件字段；含 onebot / NTQQ·Lagrange 痕迹 |
+| `integrations/satori-bot/src/config.ts` | `SATORI_WS_URL` 默认 5140 |
 
 QQ 协议实现的安装与排错，以各组件自己的文档为准；本页管**边界与误判**，教程管**跟做步骤**。

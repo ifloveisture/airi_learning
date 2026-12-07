@@ -1,13 +1,13 @@
 # Telegram 独立 Agent
 
-> 路径：`services/telegram-bot` · 包名 `@proj-airi/telegram-bot`
+> 路径：`integrations/telegram-bot` · 包名 `@proj-airi/telegram-bot`
 > **定位**：进程内自主 Agent（grammy + xsAI + Postgres/pgvector）。**不**经 `server-sdk` / Stage Channel。
 > 选型对照：[对照总览](./对照总览.md) · Channel 样本请走 [通道机器人/Discord竖切](../通道机器人/Discord竖切.md)
 
 ## 目录地图
 
 ```text
-services/telegram-bot/
+integrations/telegram-bot/
 ├── README.md / .env / docker-compose.yaml / drizzle/
 └── src/
     ├── index.ts              # OTel → initDb → startTelegramBot
@@ -148,7 +148,7 @@ handleLoopStep
 pnpm i && pnpm run build:packages
 ollama pull nomic-embed-text   # 示例
 
-cd services/telegram-bot
+cd integrations/telegram-bot
 cp .env .env.local             # 改 TOKEN、DATABASE_URL(5433)、LLM_*、EMBEDDING_*
 docker compose up -d
 cd ../..
@@ -205,7 +205,7 @@ Prompt 里可能出现 `come_up_ideas` / `come_up_goals`，但 **不在** `Actio
 | auto-instrumentations | 在 package.json，**入口未挂载** |
 | 生成迁移 | `pnpm -F @proj-airi/telegram-bot db:generate` |
 | 日常推库 | `db:push`（dotenvx + drizzle-kit）；**无**运行时自动 migrate |
-| SQL 历史 | `services/telegram-bot/drizzle/0000_*.sql` … |
+| SQL 历史 | `integrations/telegram-bot/drizzle/0000_*.sql` … |
 
 `initDb()` / `useDrizzle()` 只连库；务必先 compose + `db:push` 再 `start`。
 

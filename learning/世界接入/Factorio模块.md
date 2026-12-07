@@ -30,7 +30,7 @@
 
 1. `gaming-factorio.ts` + `gaming-module-factory.ts`
 2. 设置里对应模块页是否仍 WIP
-3. 对照 Minecraft（有 `services/minecraft`）→ [游戏与操控](./游戏与操控.md)
+3. 对照 Minecraft（有 `integrations/minecraft`）→ [游戏与操控](./游戏与操控.md)
 
 ## 现状
 

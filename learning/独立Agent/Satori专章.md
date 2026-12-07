@@ -1,12 +1,12 @@
 # Satori 独立 Agent
 
-> 路径：`services/satori-bot` · 包名 `@proj-airi/satori-bot`
+> 路径：`integrations/satori-bot` · 包名 `@proj-airi/satori-bot`
 > **定位**：经 Satori 协议 + Koishi 桥接多平台的独立进程；`src/core/` 是 **temporary Mini-Core**。
 > **不**经 Stage Channel。选型：[对照总览](./对照总览.md)
 
 ## 永久 vs 临时（必记）
 
-摘自 `services/satori-bot/README.md` 叙事：
+摘自 `integrations/satori-bot/README.md` 叙事：
 
 | 区域 | 路径 | 命运 |
 |------|------|------|
@@ -20,7 +20,7 @@
 ## 目录地图
 
 ```text
-services/satori-bot/
+integrations/satori-bot/
 ├── README.md / docs/{HANDLER,EVENT,PERSISTENCE,PROMPTS}.md
 └── src/
     ├── index.ts
@@ -128,11 +128,11 @@ README 若提到 `LLM_RESPONSE_LANGUAGE`，**当前 config 未接入**。
 ## 本地跑通
 
 前置：**Koishi + `server-satori`**（默认叙事端口 5140）+ OpenAI 兼容 LLM。
-跟做安装与对齐：[Koishi接入教程](./Koishi接入教程.md)；排障边界：[Koishi桥接坑点](./Koishi桥接坑点.md)。
+排障边界（主路径）：[Koishi桥接坑点](./Koishi桥接坑点.md)。亲自搭 Koishi 时再跟附录 [Koishi接入教程](./Koishi接入教程.md)。
 
 ```bash
 pnpm i
-cp services/satori-bot/.env services/satori-bot/.env.local
+cp integrations/satori-bot/.env integrations/satori-bot/.env.local
 # 填 SATORI_*、LLM_*
 pnpm -F @proj-airi/satori-bot dev
 ```
@@ -168,7 +168,7 @@ Prompt 分层见 `docs/PROMPTS.md`：Static（system + personality）→ History
 
 ## todolist 已完成项 → 学习含义
 
-见 `services/satori-bot/todolist.md`：
+见 `integrations/satori-bot/todolist.md`：
 
 | 已完成 | 说明 |
 |--------|------|
@@ -182,7 +182,7 @@ Prompt 分层见 `docs/PROMPTS.md`：Static（system + personality）→ History
 
 未完成债（可读）：actions Summary 压缩、更细 Trace、清 `as any`。
 
-迁移：启动时 `drizzle-orm/pglite/migrator` 读 `services/satori-bot/drizzle/`（与 Telegram 的 **push** 习惯不同）。
+迁移：启动时 `drizzle-orm/pglite/migrator` 读 `integrations/satori-bot/drizzle/`（与 Telegram 的 **push** 习惯不同）。
 
 ## 与 Telegram Action 对照
 
