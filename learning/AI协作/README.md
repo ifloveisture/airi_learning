@@ -28,3 +28,4 @@
 | 根 `AGENTS.md` 全文复写 | 只抽结构与「何时打开」；正文以仓库文件为准 |
 | `server/docs/ai/adr/` 全文 | 本域给地图；云端细读见 [云端服务导读](../云端服务/ai-context导读.md) |
 | Cursor User Rules / 本机 Obsidian 规范 | 属本机工作流，不是本仓上游约定 |
+| 人机学习教学法 | 不写「如何用 Agent 学 AIRI」；本库定位见 [本库用法](../本库用法.md) |

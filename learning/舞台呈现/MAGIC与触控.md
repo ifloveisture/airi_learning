@@ -1,6 +1,6 @@
 # MAGIC 与触控
 
-> 对照：`v0.15.4`。Live2D 动势驱动与舞台触控；模型加载仍见 [Live2D与VRM](./Live2D与VRM.md)。
+> 对照：`v0.16.0`。Live2D 动势驱动与舞台触控；模型加载仍见 [Live2D与VRM](./Live2D与VRM.md)。
 
 ## 定位
 

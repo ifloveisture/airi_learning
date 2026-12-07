@@ -13,6 +13,7 @@
 |------|------|
 | [学习路径](./学习路径.md) | 最短闭环 |
 | [Histoire与Devtools](./Histoire与Devtools.md) | 组件故事与调试页 |
+| [组件调用实验壳](./组件调用实验壳.md) | `apps/component-calling`（非主产品） |
 | [性能探查](./性能探查.md) | Devtools 性能页 / Overlay 入口 |
 | [IO追踪](./IO追踪.md) | IO Tracer / Trace 工作台 |
 | [场景截图](./场景截图.md) | scenarios、vishot |
