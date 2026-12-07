@@ -32,7 +32,7 @@
 | 切段 / 句末 / 播控 | `stage-ui/stores/voice` · `workers/vad` · `pipelines-audio` |
 | 编排队列 / 上下文 | `core-agent` · `stage-ui/stores/chat` |
 | Channel 桥进编排 | `context-bridge` → `ingest` |
-| 独立 loop + 记忆 | `services/telegram-bot` · `satori-bot` |
+| 独立 loop + 记忆 | `integrations/telegram-bot` · `satori-bot` |
 | 口型 morph | `model-driver-lipsync` |
 
 ## 建议读法

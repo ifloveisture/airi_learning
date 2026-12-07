@@ -24,4 +24,4 @@
 
 ## 能力速览
 
-主路径：流式对话、本地 IDB、意识模型、角色卡、Provider、**Stage 本地长期记忆**（条目 + 工具）、工具调用 UI。可启用：Web Search、桌宠 HA、Recipes/后台任务、Artistry（须接生图后端）、云同步。进行中：`memory-pgvector`、短期记忆设置页。
+主路径：流式对话、**角色轨 + 按角色会话**、本地 IDB、意识模型、角色卡、Provider、Stage 本地长期记忆（条目 + 工具）、工具调用 UI、聊天图片云附件。可启用：Web Search、桌宠 HA、Recipes/后台任务、Artistry、云同步、实验 **conversation compact**。进行中：`memory-pgvector`、短期记忆设置页。

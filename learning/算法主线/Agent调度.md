@@ -25,7 +25,7 @@
 
 ## Telegram：arrival 优先
 
-源码：`services/telegram-bot/src/bots/telegram/index.ts`
+源码：`integrations/telegram-bot/src/bots/telegram/index.ts`
 
 ```text
 onMessageArrival
@@ -57,7 +57,7 @@ Telegram 专章注明：attention / interruption **主循环里注释未接**—
 
 ## Satori：频道锁 + 硬顶
 
-源码：`services/satori-bot/src/core/constants.ts` · `core/loop/scheduler.ts`
+源码：`integrations/satori-bot/src/core/constants.ts` · `core/loop/scheduler.ts`
 
 | 常数 | 值 | 作用 |
 |------|----|------|
