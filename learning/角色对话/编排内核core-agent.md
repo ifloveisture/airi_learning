@@ -1,37 +1,58 @@
-# 编排内核core-agent
+# 编排内核 core-agent
 
-## 定位
+> **编排后置（薄版）。** 先修：[聊天编排](./聊天编排.md)。
+> 改「发消息 / 换 Provider」先回主体门面；本页只定 **包边界** 与何时再深挖。
+> 判定常数摘要 → [算法主线/编排与上下文](../算法主线/编排与上下文.md)。
 
-`packages/core-agent`：框架无关的聊天编排内核（LLM 流、消息类型、context registry、hooks、spark-notify agent）。**无 Vue/Pinia/IDB**。
+## 能力
 
-## 真源
+| 能力 | 门槛 / 旁路 | 关掉怎样 |
+|------|-------------|----------|
+| 框架无关聊天编排运行时 | Stage 主路径依赖 | 无 FIFO / 流式编排核 |
+| context registry / hooks / generation 作废 | 已实现 | — |
+| spark-notify agent | 可后读 | 不影响主聊门面 |
 
-| 项 | 路径 |
-|----|------|
-| 导出 | `packages/core-agent/src/index.ts` |
-| 运行时 | `src/runtime/`（orchestrator、llm-service、context-registry） |
-| 契约 | `src/contracts/` |
-| 消息 | `src/messages/` |
-| Agent | `src/agents/spark-notify/` |
-| Stage 消费方 | `packages/stage-ui/src/stores/chat.ts`（`createChatOrchestratorRuntime`） |
+## 先建立心智
 
-## 跟读
-
-1. `index.ts` 看公开 API
-2. `runtime/chat-orchestrator-runtime.ts`（或同名 orchestrator）
-3. `stage-ui/stores/chat.ts`：哪些依赖被注入（provider、session、analytics…）
-4. （可选）`agents/spark-notify/`
-
-## 现状
-
-已实现；Stage 主聊天路径依赖它。形象引用契约在 `core-character`（见共享包图专章）；**切段 / TTS / 口型不在该包**。
-
-## 边界
+```text
+stage-ui chat store（Pinia · IDB · UI）
+  → createChatOrchestratorRuntime（注入 provider / session / analytics…）
+  → packages/core-agent（无 Vue/Pinia/IDB）
+```
 
 | 层 | 职责 |
 |----|------|
-| core-agent | 编排、流式、上下文注册、generation 作废等纯逻辑 |
-| stage-ui chat store | Pinia、IDB 会话、云 sync、模块、UI 状态 |
-| core-character | `AvatarModelReference` 等形象契约；不是播控运行时 |
+| **core-agent** | 编排、流式、上下文注册、generation 作废等纯逻辑 |
+| **stage-ui chat** | Pinia、IDB 会话、云 sync、模块、UI |
+| **core-character** | 形象引用契约；不是播控运行时 |
 
-队列/上下文长度等**判定常数**若你要调参，可在同文件与 `stores/chat` 对照；算法主线有规则摘要，本页以包边界为准。
+切段 / TTS / 口型**不在**本包。
+
+## 改功能从哪进
+
+| 你想改… | 先打开 |
+|---------|--------|
+| 产品入口 ingest / 注入依赖 | `stage-ui/src/stores/chat.ts`（先） |
+| 运行时队列 / compose / stream | `packages/core-agent/src/runtime/` |
+| 公开 API | `packages/core-agent/src/index.ts` |
+| 形象契约 | [core-character契约](../共享包图/core-character契约.md) |
+
+## 门面（L1）
+
+| 项 | 路径 |
+|----|------|
+| 导出 | `src/index.ts` |
+| 运行时 | `src/runtime/`（orchestrator、llm-service、context-registry） |
+| 契约 / 消息 | `src/contracts/` · `src/messages/` |
+| Agent | `src/agents/spark-notify/` |
+
+## 跟读（后置）
+
+1. 已会 [聊天编排](./聊天编排.md) 的 `ingest`
+2. `index.ts` 公开 API
+3. `runtime/chat-orchestrator-runtime.ts`
+4. 对照 `stores/chat.ts` 注入了哪些依赖
+
+## 现状
+
+已实现；Stage 主聊天路径依赖它。调参时与算法主线规则表对照，本页以包边界为准。

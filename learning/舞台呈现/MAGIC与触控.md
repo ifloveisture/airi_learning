@@ -1,43 +1,56 @@
 # MAGIC 与触控
 
-> 对照：`v0.16.0`。Live2D 动势驱动与舞台触控；模型加载仍见 [Live2D与VRM](./Live2D与VRM.md)。
+> **主体教材。** 先修：[Live2D与VRM](./Live2D与VRM.md)。
+> 对照：`v0.16.0`。Live2D 动势驱动与舞台触控；模型加载仍见 Live2D 文。
+> **不是**端壳窗口；**不是** VRM 主口型；**不是** MediaPipe 动捕。
 
-## 定位
+## 能力
 
-在 Live2D 主路径上，**MAGIC** 负责姿态 / 视线 / 说话混合等动势；用户点击、摸头等触控会驱动姿态，而不是只播固定 motion 文件。
+| 能力 | 门槛 / 旁路 | 关掉怎样 |
+|------|-------------|----------|
+| MAGIC 驱动 Live2D 姿态 / 视线 / 说话混合 | 已实现（可选 driver） | 可退回 `universal` 等驱动 |
+| 焦点 / 光标向 | 已实现（与 eye tracking 设置相关） | 眼不跟光标 |
+| tap / head-pat 类触控 | 已实现（Live2D 侧） | 无摸头叠加 |
 
-## 真源
+## 先建立心智
+
+在 Live2D 主路径上：
+
+```text
+MAGIC 核心（姿态轴）
+  → Live2D 桥（Pose）
+  → motion-control / Live2D.vue
+  → 触控（pat 等）加法叠姿态，不是整段覆盖 motion 文件
+```
+
+Beat Sync 等可与 MAGIC 同钟，细则跟 motion-manager。
+
+## 改功能从哪进
+
+| 你想改… | 先打开 |
+|---------|--------|
+| MAGIC 核心 | `packages/motion-driver-magic` |
+| Live2D Pose 桥 | `packages/model-driver-magic-live2d` |
+| 驱动开关 | `stage-ui-live2d`：`Live2DMotionDriver = 'magic' \| 'universal'` |
+| 运动控制 store | `stage-ui-live2d/src/stores/motion-control.ts` |
+| 触控叠姿态 | `composables/live2d/motion-manager.ts` |
+| 场景挂载 | `components/scenes/Live2D.vue` |
+
+## 门面（L1）
 
 | 层 | 路径 |
 |----|------|
-| MAGIC 核心 | `packages/motion-driver-magic` |
-| Live2D 桥 | `packages/model-driver-magic-live2d`（`Pose` · `neutralPose` · `poseAxes`） |
-| 场景开关 | `stage-ui-live2d`：`Live2DMotionDriver = 'magic' \| 'universal'` |
-| 运动控制 | `stage-ui-live2d/src/stores/motion-control.ts` |
-| 焦点 / 弹簧 | `composables/live2d/focus-bias.ts` · `motion-control-spring.ts` |
-| 场景挂载 | `components/scenes/Live2D.vue`（`magicMotionEnabled`、eye tracking） |
-| 触控 / pat | `composables/live2d/motion-manager.ts`（pat 等叠加姿态；注释写清加法而非覆盖） |
-
-Beat Sync 等仍可与 MAGIC 同钟，细则跟 motion-manager / beat-sync。
+| 焦点 / 弹簧 | `focus-bias.ts` · `motion-control-spring.ts` |
+| 场景开关 | `magicMotionEnabled`、eye tracking |
 
 ## 跟读
 
 1. `Live2D.vue`：何时 `live2dMotionDriver === 'magic'`
-2. `motion-control.ts`：`setPose` / `release` 与广播
+2. `motion-control.ts`：`setPose` / `release`
 3. `model-driver-magic-live2d` 的 Pose 形状
 4. motion-manager 里 pat / 触控如何叠参数
-5. （可选）说话时 blend 到 speaking profile（以现码 / i18n 开关为准）
-
-## 现状
-
-| 项 | 状态 |
-|----|------|
-| MAGIC 驱动 Live2D | **已实现**（可选 driver） |
-| 焦点 / 光标向 | **已实现**（与 eye tracking 设置相关） |
-| tap / head-pat 类触控 | **已实现**（Live2D 侧） |
 
 ## 边界
 
-- **不是** VRM/Three 主口型路径。
-- **不是** MediaPipe 动捕 → [视觉动捕](./视觉动捕.md)。
-- **不是** 展示模型文件格式枚举 → [展示模型](./展示模型.md)。
+- 展示模型文件格式 → [展示模型](./展示模型.md)
+- 动捕 / Vision → [视觉动捕](./视觉动捕.md)
