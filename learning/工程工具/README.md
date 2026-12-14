@@ -1,7 +1,8 @@
 # 工程工具
 
-> **管什么**：Histoire、Devtools、Scenarios/Vishot、solutions 文档写法
-> **不管什么**：Vitest/lint/CI/i18n → `learning/工程横切/`；Agent 指南 / Skills → `learning/AI协作/`；产品业务 → 各功能域
+> **脊梁位置**：**旁路**。新人先 [默认学习路径](../默认学习路径.md)。
+> **管什么**：Histoire、Devtools、Scenarios/Vishot、solutions 写法
+> **不管什么**：Vitest/lint/CI → [工程横切](../工程横切/)；Agent 指南 → [AI协作](../AI协作/)；产品业务 → 各功能域
 
 ## 从这里开始
 

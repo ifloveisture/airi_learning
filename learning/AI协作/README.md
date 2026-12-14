@@ -1,7 +1,8 @@
 # AI 协作
 
-> **管什么**：给编码 Agent（Cursor / Claude Code / Codex / Copilot 等）看的仓库约定——根指南、包级 handoff、Skills、Cursor 命令、AI 上下文文档、GitHub agentic workflow
-> **不管什么**：产品里的「角色对话 / core-agent / 通道 Bot」→ 各功能域；贡献闭环（测试/lint/CI）→ [工程横切](../工程横切/)；Histoire / solutions 写法细节 → [工程工具](../工程工具/)
+> **脊梁位置**：**旁路**。产品入门走 [默认学习路径](../默认学习路径.md)。
+> **管什么**：给编码 Agent 的仓库约定——根指南、Skills、命令、AI 上下文、agentic workflow
+> **不管什么**：角色对话 / core-agent / 通道 Bot → 各功能域；测试/lint/CI → [工程横切](../工程横切/)
 
 本域回答：**Agent 进仓后读哪一层、何时加载 Skill、高风险包有什么额外协作策略。**
 事实以源码与仓内原文为准；learning **不复抄** `AGENTS.md` 全文。

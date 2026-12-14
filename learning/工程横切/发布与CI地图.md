@@ -1,42 +1,34 @@
-# 发布与CI地图
+# 发布与 CI 地图
 
-## 定位
+> **工程旁路。** 先修默认路径。
+> 一张表回答「某产品面发版看哪个 workflow」。细节以 `.github/workflows/*.yml` 为准。
 
-一张表回答「某个产品面发版/部署看哪个 workflow」。细节以 YAML 为准。
+## 能力
 
-## 真源
+| 能力 | 门槛 / 旁路 | 关掉怎样 |
+|------|-------------|----------|
+| 按面找 workflow | 发版门槛 | 找错 YAML / 误当本地 build |
 
-目录：`.github/workflows/`
+## 先建立心智
 
-## 发布 / 部署表
+```text
+本地 pnpm build ≠ CI 发版
+pnpm dev:server = Channel Hub，不是 api-server 云端发版
+```
 
-| 面 | Workflow（文件名） | 说明 |
-|----|-------------------|------|
-| 桌宠 Electron | `release-tamagotchi.yml` | 桌面安装包；应用内 auto-updater（ergosphere 通道 / 发布说明 UI） |
-| Pocket iOS | `release-pocket-ios.yml` | 移动（本学习体系不展开产品） |
-| Pocket Android | `release-pocket-android.yml` | 同上 |
-| Docker | `release-docker.yaml` | 容器镜像 |
-| npm 类包 | `release-pkg.yaml` | 包发布 |
-| VS Code 扩展 | `release-vsix.yaml` | `integrations/vscode` |
-| Cloudflare Workers | `deploy-cloudflare-workers.yml` 等 | Workers / preview 系列 |
-| 认证 UI | `deploy-cloudflare-auth-ui.yml` | `apps/ui-server-auth` → Pages |
-| HF Spaces | `deploy-huggingface-spaces.yml` | 演示空间 |
-| Crowdin | `crowdin-cron-sync.yml` | 译稿 PR |
-| README URL | `update-post-release-readme-urls.yml` | 发版后改链接 |
+## 改功能从哪进
+
+| 面 | Workflow |
+|----|----------|
+| 桌宠 Electron | `release-tamagotchi.yml` |
+| Pocket iOS / Android | `release-pocket-*.yml` |
+| Docker / npm / VSIX | `release-docker.yaml` · `release-pkg.yaml` · `release-vsix.yaml` |
+| Cloudflare Workers / Auth UI | `deploy-cloudflare-*.yml` |
+| HF Spaces | `deploy-huggingface-spaces.yml` |
+| Crowdin | `crowdin-cron-sync.yml` |
 
 ## 跟读
 
-1. 选定产品面 → 打开上表对应 YAML
-2. 看 `on:` 触发（tag / workflow_dispatch / push）
-3. 看 secrets 名称（勿提交密钥）
-4. 桌宠再搜 `services/electron/auto-updater` 与 About 发布说明；更新通道见 `@ergosphere-it/electron`
-
-## 现状
-
-多面已接线；Pocket 发布存在但产品文档在本体系刻意不深挖。
-
-## 边界
-
-- **本地 `pnpm build`**：开发构建，不等于 CI 发版。
-- **Channel Hub `pnpm dev:server`**：本机模块通道，不是 `api-server` 云端发版。
-- **云端 API 生产部署**：看团队实际主机（如 Railway 等）与 server 文档，不全写在上述 YAML。
+1. 选定产品面 → 打开对应 YAML
+2. 看 `on:` 与 secrets 名（勿提交密钥）
+3. 桌宠再跟 auto-updater / About 发布说明
