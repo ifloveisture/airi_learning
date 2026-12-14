@@ -2,8 +2,21 @@
 
 ## 定位
 
-多端 Stage 的**页面 / 布局 / 业务核 / 跨端小工具**。改聊天、设置、Provider、舞台业务编排，十有八九落在本域。
-你不改包源码时，用法是：**在 apps 里挂载 + 从约定 `exports` 路径 import**。
+> **主体包教材。** 配合 [角色对话](../角色对话/) / [语音交互](../语音交互/) / [舞台呈现](../舞台呈现/) 读。
+> 先修：[整体架构](../整体架构.md)。不要把本文当全库入门首页。
+
+多端共用的**业务核 / 布局组件 / 共享设置页 / 跨端小工具**。改聊天、角色、Provider、听写、形象业务，十有八九落在 `stage-ui`（及渲染包）。
+你不改包源码时：端壳挂载 + 从约定 `exports` import。挂载细节属**端壳后置**，见下文第 1 节短链。
+
+## 能力（先记三句）
+
+| 包 | 满足什么 |
+|----|----------|
+| `stage-ui` | **主体**：聊天 / 角色 / Provider / Hearing 等业务状态与组件 |
+| `stage-layouts` | 页壳组件：Header、ChatArea、背景、布局（被端壳页面引用） |
+| `stage-pages` | 共享设置（与部分 devtools）路由页；**不是** Web 舞台首页 |
+
+`stage-shared`：跨端小工具（超时、auth 辅助等），不放业务 store。
 
 ## 查阅
 
@@ -23,16 +36,20 @@
 
 ## 怎么用（不改包源码）
 
-### 1. 端壳如何挂上 pages / layouts
+### 1. 端壳如何挂上 pages / layouts（后置摘要）
 
-以 Web 为例（桌宠同理，看 `electron.vite.config`）：
+架构课已讲：本端 pages ≠ `stage-pages`；Web 首页只在本端。
+端壳装配短链（Web 为例；桌宠看 `electron.vite.config`）：
 
-- `routesFolder` 同时包含本端 `pages` **和** `packages/stage-pages/src/pages`
-- `layoutsDirs` 指向 `packages/stage-layouts/src/layouts`
-- 端上可用 alias 把 `@proj-airi/stage-pages` / `stage-layouts` 指到源码，热更友好
+```text
+VueRouter({ routesFolder: [本端 pages, stage-pages] })
+Layouts({ layoutsDirs: [stage-layouts] })
+  → auto-routes + generated-layouts
+main：setupLayouts(routes) → createRouter
+```
 
-新增**共享设置页**：在 `stage-pages` 加页面文件 → 两端自动吃到（除非端上 exclude）。
-新增**仅一端**页：放进对应 `apps/.../pages`。
+完整链 → [网页端/启动与配置](../多端应用/网页端/启动与配置.md)「路由装配」（端壳课后读）。
+新增共享设置页 → `stage-pages`；仅一端页 → 对应 `apps/.../pages`。
 
 ### 2. 在页面里用布局组件
 

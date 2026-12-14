@@ -1,6 +1,6 @@
 # 组件 API 查阅
 
-> **不**在 learning 复抄 `@proj-airi/ui` 全表。本页只给查阅顺序。
+> **工程旁路 · 包图。** **不**在 learning 复抄 `@proj-airi/ui` 全表。本页只给查阅顺序。
 
 ## 去哪查
 
