@@ -1,7 +1,7 @@
 # Kirie 宿主（旁路）
 
-> Godot + Kirie WebView 跑 Stage 渲染器的**旁路桌面宿主**。
-> Electron `stage-tamagotchi` 仍是行为参考与主学习线。learning **不**写完整产品专章。
+> **端壳旁路（实验）。** 先修：[桌宠宿主](./桌宠宿主.md)。
+> Godot + Kirie WebView 跑 Stage 的旁路桌面宿主。Electron `stage-tamagotchi` 仍是主学习线。learning **不**写完整产品专章。
 
 ## 定位
 

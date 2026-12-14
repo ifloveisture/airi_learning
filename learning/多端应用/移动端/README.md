@@ -1,10 +1,12 @@
 # 移动端（Pocket）
 
+> **脊梁位置**：**端壳后置**（WIP）。
+> **先修**：[整体架构](../../整体架构.md) + [角色对话](../../角色对话/学习路径.md)。
 > 只写 **`apps/stage-pocket`**（Capacitor）。发布面 **WIP**：可跟启动链与原生差异，**不**当与 Web/桌宠同级的完整产品专章。
 
 ## 定位
 
-与 Web 同属 Vue + Vite 舞台壳，复用 `stage-ui` / `stage-layouts` / `stage-pages`。
+与 Web 同属 Vue + Vite **端壳**，复用主体包（`stage-ui` / `stage-layouts` / `stage-pages`）。
 差异在 **Capacitor 原生壳**：权限、深链、Host WebSocket 桥、本端 settings/devtools。
 
 ## 读码前印象
@@ -13,7 +15,7 @@
 cap-vite / Vite 起 WebView
   → main.ts（Hash/History · Pinia · i18n · Tres）
   → 复用 stage-pages（exclude 部分页）+ 本端 pages
-  → Stage 舞台与聊天核同 Web
+  → 主体同 Web（stage-ui）
   → 原生：权限 · deep link · Auth handler · AiriHostBridge（WS）
 ```
 
@@ -42,7 +44,7 @@ CI 名：`release-pocket-ios.yml` · `release-pocket-android.yml`（见工程横
 
 → [学习路径](./学习路径.md)
 
-网页主路径仍先读 [网页端](../网页端/)。订阅 / Flux Capacitor 桶见云端 [计费与Flux](../../云端服务/计费与Flux.md)。
+网页端壳仍先读 [网页端](../网页端/)。订阅 / Flux Capacitor 桶见云端 [计费与Flux](../../云端服务/计费与Flux.md)。
 
 ## 现状
 
