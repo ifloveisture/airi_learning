@@ -1,7 +1,7 @@
 # Koishi 接入教程（附录）
 
-> **附录**：独立 Agent **主路径先读** [Satori专章](./Satori专章.md) + [Koishi桥接坑点](./Koishi桥接坑点.md)。  
-> 只有要亲自搭 Koishi / `server-satori`（或接 QQ）时，再跟本教程里程碑。  
+> **旁路 · 附录。** 主路径先读 [Satori专章](./Satori专章.md) + [Koishi桥接坑点](./Koishi桥接坑点.md)。
+> 只有要亲自搭 Koishi / `server-satori`（或接 QQ）时，再跟本教程里程碑。
 > 面向 AIRI `integrations/satori-bot`：把 Koishi 配成可用的 **Satori 服务端**，再（可选）接 QQ。
 
 本教程按**里程碑**推进。前半不依赖 QQ；QQ 单独一章，协议实现会变，只讲稳定模式与验收，不绑定某一款已死客户端。

@@ -1,46 +1,41 @@
-# 运营Runbook
+# 运营 Runbook
 
-## 定位
+> **旁路。** 先修：[Discord竖切](./Discord竖切.md)。
+> 把 Discord Channel 桥跑到「能收消息并进 Stage」的检查清单。
 
-把 **Discord Channel 桥**跑到「能收消息并进 Stage」的检查清单。不讲 Stage UI 设计。
+## 能力
 
-## 前置
+| 能力 | 门槛 / 旁路 | 关掉怎样 |
+|------|-------------|----------|
+| Hub + bot + Stage 联调 | 可启用 | 无法验证桥 |
 
-| 项 | 说明 |
-|----|------|
-| Channel Hub | 桌宠内嵌 **或** `pnpm dev:server`（`server-runtime`，默认 WS 端口以实际为准，常见文档写 6121） |
-| Stage | `pnpm dev:web` 或桌宠，便于看模块/上下文是否进编排 |
-| Bot | `integrations/discord-bot` 配好 token 与 Hub 地址 |
+## 先建立心智
+
+```text
+Hub（桌宠内嵌或 pnpm dev:server）
+  → discord-bot announce
+  → Stage 模块开 → Discord 发消息 → Stage 有输入/回复
+```
+
+## 改功能从哪进
+
+排障时打开：`integrations/discord-bot/` · [Channel事件速查](./Channel事件速查.md) · [Discord竖切](./Discord竖切.md)。
 
 ## 步骤
 
-1. 起 Hub：确认进程监听 WS
-2. 起 Discord bot：`pnpm -F @proj-airi/discord-bot start`（以 package scripts 为准）
-3. 看 bot 日志：是否 `announce` / 握手成功
-4. Stage 侧打开相关模块设置，确认事件能进（输入可见或 context-bridge 有反应）
-5. 在 Discord 测试频道发消息 → 期望 Stage 侧有对应输入/回复链路
-
-## 真源（排障时打开）
-
-| 项 | 路径 |
-|----|------|
-| Bot | `integrations/discord-bot/` |
-| 事件名 | `packages/plugin-protocol` / 同域《Channel事件速查》 |
-| 竖切说明 | 同域《Discord竖切》 |
+1. 起 Hub，确认 WS
+2. `pnpm -F @proj-airi/discord-bot start`（以 scripts 为准）
+3. 日志看 announce / 握手
+4. Stage 开模块
+5. Discord 测频道发消息
 
 ## 常见失败
 
 | 现象 | 先查 |
 |------|------|
-| bot 连不上 | Hub URL/端口、防火墙、是否误连云端 API（`server/apps/api`） |
-| 握手成功无业务 | 事件名是否协议版本一致、Stage 模块是否启用 |
-| 仅本地通 | 生产需稳定 Hub 进程与 env 密钥轮换 |
+| 连不上 | Hub URL/端口；误连云端 API |
+| 握手无业务 | 事件名版本；模块未启用 |
 
-## 现状
+## 跟读
 
-可启用；生产守护（systemd/docker）由部署方自定，仓内不绑死。
-
-## 边界
-
-- **不是** Telegram/Satori 独立 Agent（那些自带 LLM loop）。
-- **不是** 云端 Auth/API 登录计费。
+按步骤跑通一次；失败对上表。

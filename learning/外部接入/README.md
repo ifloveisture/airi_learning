@@ -1,7 +1,8 @@
 # 外部接入
 
+> **脊梁位置**：**旁路**。选型前先有主体印象 → [默认学习路径](../默认学习路径.md)。
 > 对照：`v0.16.0`。外围进程与扩展的**选型面**。
-> 真源目录：Bot / 游戏在 **`integrations/`**；本机 MCP 在 **`services/computer-use-mcp`**。
+> 真源：Bot / 游戏在 **`integrations/`**；本机 MCP 在 **`services/computer-use-mcp`**。
 
 ## 定位
 

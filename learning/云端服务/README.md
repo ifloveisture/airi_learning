@@ -1,7 +1,8 @@
 # 云端服务
 
-> **管什么**：`server/apps/auth` + `server/apps/api` 账号、同步、计费（Stripe / RevenueCat）、OpenAI 兼容网关、认证 UI、Admin、可观测 / ADR 导读
-> **不管什么**：本机 Channel Hub（`pnpm dev:server` / server-runtime）是另一条栈；Stage 本地 IDB 会话在角色对话域
+> **脊梁位置**：**旁路**（先走 [默认学习路径](../默认学习路径.md) 主体课）。
+> **管什么**：`server/apps/auth` + `server/apps/api` 账号、同步、计费、网关、认证 UI、Admin、可观测 / ADR 导读
+> **不管什么**：本机 Channel Hub（`pnpm dev:server`）是另一条栈；Stage 本地 IDB 会话在角色对话域
 
 可只跑本地 Stage、完全不启云端。本域专题尽量自洽；深水细节以 `server/apps/*/README`、`server/docs/ai/adr/`、`server/AGENTS.md` 为权威。
 

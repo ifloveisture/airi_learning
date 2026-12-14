@@ -1,41 +1,41 @@
-# 运营Runbook
+# 运营 Runbook
 
-## 定位
+> **旁路。** 先修：[对照总览](./对照总览.md)。
+> Telegram / Satori **独立 Agent** 实跑清单（进程内 LLM loop）。
 
-Telegram / Satori **独立 Agent** 实跑检查清单（进程内 LLM loop）。
+## 能力
 
-## Telegram
+| 能力 | 门槛 / 旁路 | 关掉怎样 |
+|------|-------------|----------|
+| TG / Satori 本地跑通 | 可启用 | 无法验证独立 loop |
 
-| 步骤 | 动作 |
-|------|------|
-| 1 | 准备 Postgres（含向量相关迁移，按 `integrations/telegram-bot` 文档/schema） |
-| 2 | 配置 bot token、模型/embed 相关 env（见服务 `.env.example`） |
-| 3 | `pnpm -F @proj-airi/telegram-bot …` 以 package.json scripts 为准启动 |
-| 4 | 私聊/群测：消息是否进入 agent actions |
-| 5 | 需要记忆时：确认 embed 与 DB 连通（`findRelevantMessages` 路径） |
+## 先建立心智
 
-真源：`integrations/telegram-bot/` · 同域《Telegram专章》。
+```text
+TG：Postgres + token + embed → 私聊测 actions
+Satori：上游 server-satori → 指向上游 → session 增长
+```
 
-## Satori
+## 改功能从哪进
 
-| 步骤 | 动作 |
-|------|------|
-| 1 | 起 Satori 兼容上游（如 Koishi + server-satori；边界见《Koishi桥接坑点》，安装附录《Koishi接入教程》） |
-| 2 | 配 `integrations/satori-bot` 指向上游 |
-| 3 | 启动 satori-bot，看 session/context 是否增长 |
-| 4 | 平台坑（QQ 等）优先查桥，不先改 bot 核心 |
+| 线 | 真源 |
+|----|------|
+| Telegram | `integrations/telegram-bot/` · [Telegram专章](./Telegram专章.md) |
+| Satori | `integrations/satori-bot/` · [Satori专章](./Satori专章.md) · [Koishi桥接坑点](./Koishi桥接坑点.md) |
 
-真源：`integrations/satori-bot/` · 《Satori专章》·《Koishi桥接坑点》。
+## 步骤（摘）
+
+**Telegram：** 迁库 → env → 按 scripts 启动 → 测消息进 actions → 需记忆时查 embed/DB。
+
+**Satori：** 起 Koishi+server-satori → 配 satori-bot → 看 context → 平台坑先查桥。
 
 ## 常见失败
 
 | 现象 | 先查 |
 |------|------|
-| 无回复 | 模型 key、单飞/队列是否卡住、prompt 硬顶 |
-| 记忆不命中 | 仅 Telegram 有向量；Satori 无同一套检索 |
-| 与 Stage 不同步 | 独立 Agent **默认不**经 Stage chat store；不要用 Stage 云同步预期套 bot |
+| 无回复 | 模型 key、单飞/队列、硬顶 |
+| 记忆不命中 | **仅 TG** 有向量 |
 
-## 边界
+## 跟读
 
-- Discord Channel 桥用通道机器人 Runbook。
-- Minecraft / Photon / Twitter 余量不在本页。
+按线跑通一步；失败对上表。

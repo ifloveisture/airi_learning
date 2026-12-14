@@ -1,5 +1,6 @@
 # IM · Photon（iMessage）
 
+> **脊梁位置**：**旁路**。
 > 对照：`v0.16.0`。独立进程 `integrations/photon-bot`；角色仍在**开着的 AIRI** 里答。
 > 包内长文：`integrations/photon-bot/README.md`（权威操作说明）。本页给学习竖切。
 

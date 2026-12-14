@@ -1,49 +1,52 @@
 # Channel 事件速查（Bot）
 
-学 Bot 前先分清：**模块 Channel ≠ 云端 `server/apps/api` / Auth**。
-根脚本 `pnpm dev:server` 与桌面内嵌 `channel-server` 都是 **Channel Hub**（默认 `ws://localhost:6121/ws`）。
+> **旁路。** 先修主体；模块通道详解 → [模块通道](../插件扩展/模块通道.md)。
+> **模块 Channel ≠ 云端 Auth/API。** Hub：`pnpm dev:server` 或桌宠内嵌（常见 `ws://localhost:6121/ws`）。
 
-详解见 [模块通道](../插件扩展/模块通道.md)。
+## 能力
 
-## 竖切示意
+| 能力 | 门槛 / 旁路 | 关掉怎样 |
+|------|-------------|----------|
+| Bot 经 Hub 进 Stage `ingest` | Channel 样本门槛 | 外消息进不了聊天 |
+| 独立 Agent（TG/Satori） | **不走**本表 | 见 [独立Agent](../独立Agent/) |
+
+## 先建立心智
 
 ```text
-Bot / 插件进程
-  new Client({ name, possibleEvents, token?, url? })
-  → connect：authenticate? → extension:module:announce → announced / ready
-
-  Bot  send: input:text | input:text:voice | …
-  Hub  投递给 chat-ingestion 消费者
-  Stage context-bridge → 聊天编排
-  Stage send: output:gen-ai:chat:message | …:complete | …:tool-call
-  Hub  广播给订阅模块（如 discord）
+Bot Client → announce → ready
+  send input:text* → Hub → Stage context-bridge → 编排
+  Stage output:gen-ai:chat:* → Hub → Bot 回平台
 ```
+
+## 改功能从哪进
+
+| 你想改… | 先打开 |
+|---------|--------|
+| Stage 消费 / 回写 | `context-bridge.ts` · `channel-server.ts` |
+| 配置下发 | `configurator.ts`（`ui:configure`） |
+| 桌面 Hub | `stage-tamagotchi/.../channel-server/` |
+| Discord 样本 | [Discord竖切](./Discord竖切.md) |
 
 ## 事件名
 
-| 阶段 | 事件 | 说明 |
-|------|------|------|
-| 握手 | `module:authenticate` / `module:authenticated` | 有 token 时 |
-| 握手 | `extension:module:announce` → `extension:module:announced` | Client 默认 announce |
-| 配置 | Stage `ui:configure` → Hub 转 `module:configure` | UI 改 bot 开关/Token |
-| 入 | `input:text` / `input:text:voice` / `input:voice` | 进聊天 |
-| 出 | `output:gen-ai:chat:message` 等 | Stage 回复回写平台 |
-| 消费 | `module:consumer:register` / `unregister` | Stage 注册吃 input |
-
-## Stage 关键文件
-
-| 文件 | 角色 |
+| 阶段 | 事件 |
 |------|------|
-| `packages/stage-ui/src/stores/mods/api/channel-server.ts` | Channel Client store |
-| `packages/stage-ui/src/stores/mods/api/context-bridge.ts` | `input:text` → 编排；发 `output:gen-ai:chat:*` |
-| `packages/stage-ui/src/stores/configurator.ts` | `ui:configure` |
-| 桌面 Hub | `apps/stage-tamagotchi/src/main/services/airi/channel-server/` |
+| 握手 | `module:authenticate*` · `extension:module:announce*` |
+| 配置 | `ui:configure` → `module:configure` |
+| 入 | `input:text` / `input:text:voice` / `input:voice` |
+| 出 | `output:gen-ai:chat:message` 等 |
+| 消费注册 | `module:consumer:register` / `unregister` |
 
-## 谁走 Channel、谁不走
+## 谁走 Channel
 
 | 服务 | Channel |
 |------|---------|
-| discord-bot | **是**（学对接首选） |
-| twitter-services（余量） | 产品设置已撤；自托管可选 |
-| telegram-bot | **否**（→ [独立Agent](../独立Agent/)） |
-| satori-bot | **否**（→ [独立Agent](../独立Agent/)） |
+| discord-bot | **是**（首选） |
+| telegram / satori | **否** |
+| twitter 余量 | 可选；产品设置已撤 |
+
+## 跟读
+
+1. 本表事件名
+2. `context-bridge`：`input:text` → ingest
+3. Discord 竖切实跑

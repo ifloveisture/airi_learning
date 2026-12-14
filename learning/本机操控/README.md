@@ -1,7 +1,8 @@
 # 本机操控
 
-> **研究线：`services/computer-use-mcp` + 桌宠产品内置**
-> AIRI 的本机 **确定性执行基板**（MCP stdio）与桌宠聊天里的 Computer Use / 终端工具。不是陪聊 Agent，也不是 Channel 桥。
+> **脊梁位置**：**旁路**（端壳桌宠后再跟更顺）。
+> **研究线：`services/computer-use-mcp` + 桌宠内置**
+> 本机确定性执行基板（MCP stdio）与桌宠 Computer Use / 终端工具。不是陪聊 Agent，也不是 Channel 桥。
 
 ## 从这里开始
 

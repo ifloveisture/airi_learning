@@ -1,6 +1,7 @@
 # 通道机器人
 
-> **研究线：Bot（Channel 桥）** — Discord 等经 `server-sdk` 接到 Stage
+> **脊梁位置**：**旁路**。
+> **研究线：Bot（Channel 桥）** — Discord 等经 `server-sdk` 接到 Stage。
 > **不是** Telegram/Satori 那种进程内 Agent。
 
 ## 从这里开始

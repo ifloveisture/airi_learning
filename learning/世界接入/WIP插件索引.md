@@ -1,44 +1,32 @@
-# WIP插件索引
+# WIP 插件索引
 
-## 定位
+> **旁路。** Channel 向周边插件**状态清单**（非 Host gamelet）。用语 → [本库用法](../本库用法.md)。
 
-Channel 向周边插件的**状态清单**（非 Host gamelet）。每条自洽：路径、现状、怎么判断能不能跑。
+## 能力
 
-## 清单
+| 能力 | 门槛 / 旁路 | 关掉怎样 |
+|------|-------------|----------|
+| 按现状列判断能不能跑 | 选型门槛 | 把 WIP 当产品承诺 |
 
-> 「WIP / 未实现」= **代码缺口或未闭合**，不是文档薄写。用语见 [本库用法](../本库用法.md)。
+## 先建立心智
 
-| 包 | 现状 | 真源 | 备注 |
-|----|------|------|------|
-| `airi-plugin-web-extension` | 可启用 | 见同域《浏览器扩展》 | WXT + Channel |
-| `airi-plugin-claude-code` | 可启用 CLI | `plugins/airi-plugin-claude-code/src/{run,cli}.ts` | hook → stdin → server-sdk |
-| `airi-plugin-homeassistant` | **已撤源码** | 目录若残留仅 `node_modules` | **不要**再跟 Channel 插件；产品 HA 见下节 |
-| `airi-plugin-bilibili-laplace` | 未实现 / 进行中（入口 WIP） | `plugins/airi-plugin-bilibili-laplace/` | 意向包；勿当产品承诺 |
-| `airi-plugin-game-chess` | 未实现（几乎仅 package.json） | `plugins/airi-plugin-game-chess` | 完整样例见 Host 测试 / Host 跟做 |
+```text
+「WIP / 未实现」= 代码缺口或未闭合，不是文档薄写
+HA 产品面在 Stage 桌宠工具；Channel HA 包已撤
+```
 
-## Home Assistant（勿与上表 WIP 混谈）
+## 改功能从哪进
 
-| 面 | 现状 | 真源 |
+| 包 | 现状 | 备注 |
 |----|------|------|
-| Stage 桌宠工具 | **可启用** | `stage-ui` HA 模块 + `apps/stage-tamagotchi` tools / main 服务；见 [对话工具](../角色对话/对话工具.md) · Home Assistant |
-| Channel 插件 | 已撤 | 上表 `airi-plugin-homeassistant` |
+| `airi-plugin-web-extension` | 可启用 | [浏览器扩展](./浏览器扩展.md) |
+| `airi-plugin-claude-code` | 可启用 CLI | hook → sdk |
+| `airi-plugin-homeassistant` | **已撤** | HA → [对话工具](../角色对话/对话工具.md) |
+| `airi-plugin-bilibili-laplace` | 入口 WIP | 勿当承诺 |
+| `airi-plugin-game-chess` | 几乎仅 package | Host 跟做 / 测试 fixture |
 
-Web 不写凭证标志，集成保持关；跟读以桌宠设置为准。
+## 跟读
 
-## Factorio 等模块
-
-Stage 内 gaming 模块 store 实验；与上表 Channel 插件不是同一加载链。竖切 → [Factorio模块](./Factorio模块.md)。
-
-## 跟读建议
-
-1. 先看上表「现状」列；WIP / 已撤不要当产品承诺
-2. 可启用项打开 README/`src/index.ts`
-3. 连 Hub 的插件统一需要 Channel 地址可达
-4. 要控智能家居 → 走 Stage 桌宠 HA，不走已撤 Channel 包
-
-## 边界
-
-- **Discord bot**：`integrations/discord-bot`，不是 `plugins/`。
-- **Twitter**：产品设置已撤；余量 `integrations/twitter-services`，见《Twitter服务》。
-- **Photon / iMessage**：`integrations/photon-bot`，见《即时通讯》。
-- **ExtensionHost kits**：桌宠 main 插件宿主，另文。
+1. 先看「现状」列
+2. 可启用项开 README / `src`
+3. 连 Hub 的插件要 Channel 可达

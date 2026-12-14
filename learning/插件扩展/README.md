@@ -1,7 +1,8 @@
 # 插件扩展
 
+> **脊梁位置**：**旁路**。
 > **管什么**：Channel 协议与 SDK、ExtensionHost、kits / gamelet、跟做
-> **边界**：具体 Discord 业务竖切在通道机器人域；云端 HTTP 在云端服务域；MCP 在本机操控域
+> **边界**：Discord 竖切 → 通道机器人；云端 HTTP → 云端服务；MCP → 本机操控
 
 根脚本 `pnpm dev:server` = **Channel Hub（server-runtime）**，不是云端 `api-server`。
 
