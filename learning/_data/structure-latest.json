@@ -1,0 +1,189 @@
+{
+  "meta": {
+    "scannedAt": "2026-12-10T01:49:45.907Z",
+    "repoRoot": ".",
+    "purpose": "learning path existence + vite dual-source vs disk; not a full tree dump",
+    "usage": [
+      "node learning/structure-scan.mjs",
+      "node learning/structure-scan.mjs --check-docs"
+    ]
+  },
+  "apps": {
+    "stage-web": {
+      "id": "stage-web",
+      "appRoot": "apps/stage-web",
+      "appRootExists": true,
+      "srcRoot": "apps/stage-web/src",
+      "srcPages": {
+        "path": "apps/stage-web/src/pages",
+        "exists": true,
+        "sample": [
+          "[...all].vue",
+          "auth/",
+          "devtools/",
+          "index.vue",
+          "official-provider-chat.browser.test.ts",
+          "official-provider-speech-streaming.browser.test.ts",
+          "settings/"
+        ]
+      },
+      "srcLayouts": {
+        "path": "apps/stage-web/src/layouts",
+        "exists": false,
+        "sample": []
+      },
+      "vite": {
+        "configRel": "apps/stage-web/vite.config.ts",
+        "configExists": true,
+        "routesFolder": [
+          "apps/stage-web/src/pages",
+          "packages/stage-pages/src/pages"
+        ],
+        "layoutsDirs": [
+          "packages/stage-layouts/src/layouts"
+        ],
+        "routesFolderMissingOnDisk": [],
+        "layoutsDirsMissingOnDisk": []
+      }
+    },
+    "stage-pocket": {
+      "id": "stage-pocket",
+      "appRoot": "apps/stage-pocket",
+      "appRootExists": true,
+      "srcRoot": "apps/stage-pocket/src",
+      "srcPages": {
+        "path": "apps/stage-pocket/src/pages",
+        "exists": true,
+        "sample": [
+          "[...all].vue",
+          "devtools/",
+          "index.vue",
+          "settings/"
+        ]
+      },
+      "srcLayouts": {
+        "path": "apps/stage-pocket/src/layouts",
+        "exists": false,
+        "sample": []
+      },
+      "vite": {
+        "configRel": "apps/stage-pocket/vite.config.ts",
+        "configExists": true,
+        "routesFolder": [
+          "packages/stage-pages/src/pages",
+          "apps/stage-pocket/src/pages"
+        ],
+        "layoutsDirs": [
+          "packages/stage-layouts/src/layouts"
+        ],
+        "routesFolderMissingOnDisk": [],
+        "layoutsDirsMissingOnDisk": []
+      }
+    },
+    "stage-tamagotchi": {
+      "id": "stage-tamagotchi",
+      "appRoot": "apps/stage-tamagotchi",
+      "appRootExists": true,
+      "srcRoot": "apps/stage-tamagotchi/src/renderer",
+      "srcPages": {
+        "path": "apps/stage-tamagotchi/src/renderer/pages",
+        "exists": true,
+        "sample": [
+          "about.vue",
+          "caption.vue",
+          "chat-floating.vue",
+          "chat-page-shell.vue",
+          "chat.browser.test.ts",
+          "chat.vue",
+          "controls-menu.vue",
+          "dashboard/",
+          "desktop-overlay-coordinates.test.ts",
+          "desktop-overlay-coordinates.ts",
+          "desktop-overlay-polling.test.ts",
+          "desktop-overlay-polling.ts",
+          "desktop-overlay.vue",
+          "devtools/",
+          "editor/",
+          "index.vue",
+          "inlay/",
+          "notice/",
+          "onboarding.vue",
+          "settings/",
+          "spotlight.vue",
+          "terminal-approval.vue",
+          "widgets.vue",
+          "workspace.vue"
+        ]
+      },
+      "srcLayouts": {
+        "path": "apps/stage-tamagotchi/src/renderer/layouts",
+        "exists": true,
+        "sample": [
+          "default.vue",
+          "settings.vue",
+          "stage.vue"
+        ]
+      },
+      "vite": {
+        "configRel": "apps/stage-tamagotchi/electron.vite.config.ts",
+        "configExists": true,
+        "routesFolder": [
+          "packages/stage-pages/src/pages"
+        ],
+        "layoutsDirs": [
+          "apps/stage-tamagotchi/src/renderer/layouts",
+          "packages/stage-layouts/src/layouts"
+        ],
+        "routesFolderMissingOnDisk": [],
+        "layoutsDirsMissingOnDisk": []
+      }
+    }
+  },
+  "packages": {
+    "stage-pages": {
+      "id": "stage-pages",
+      "root": "packages/stage-pages",
+      "rootExists": true,
+      "hasPackageJson": true,
+      "srcPages": {
+        "path": "packages/stage-pages/src/pages",
+        "exists": true,
+        "sample": [
+          "devtools/",
+          "settings/",
+          "v2/"
+        ]
+      }
+    },
+    "stage-layouts": {
+      "id": "stage-layouts",
+      "root": "packages/stage-layouts",
+      "rootExists": true,
+      "hasPackageJson": true,
+      "srcLayouts": {
+        "path": "packages/stage-layouts/src/layouts",
+        "exists": true,
+        "sample": [
+          "default.vue",
+          "home.vue",
+          "plain.vue",
+          "settings.vue",
+          "stage.vue"
+        ]
+      }
+    },
+    "stage-ui": {
+      "id": "stage-ui",
+      "root": "packages/stage-ui",
+      "rootExists": true,
+      "hasPackageJson": true
+    },
+    "stage-shared": {
+      "id": "stage-shared",
+      "root": "packages/stage-shared",
+      "rootExists": true,
+      "hasPackageJson": true
+    }
+  },
+  "configVsDisk": []
+}
