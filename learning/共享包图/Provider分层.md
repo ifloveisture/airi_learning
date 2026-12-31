@@ -1,7 +1,7 @@
 # Provider 分层
 
 > **主体配套 · 包图。** 先修：[模型提供商](../角色对话/模型提供商.md)。
-> 对照：`v0.16.0`。分清 **`provider-inference`**（运行时中立）与 **`stage-ui/libs/providers`**（产品注册表）。
+> 对照：`v0.17.2`。分清 **`provider-inference`**（运行时中立）与 **`stage-ui/libs/providers`**（产品注册表）。
 
 ## 能力
 

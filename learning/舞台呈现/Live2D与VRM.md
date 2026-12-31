@@ -11,6 +11,7 @@
 | VRM / Three 场景 | 门槛（主路径之一） | 可改用 Live2D 或 disabled |
 | Spine / MMD | 可启用（实验） | 不影响两大主路径 |
 | 口型接到播放 | 已实现 | 嘴不跟；形象仍可显示 |
+| Live2D 跟随平滑 / 头眼动作 | 已实现 | 光标跟随偏快或偏硬 |
 
 ## 先建立心智
 
@@ -41,6 +42,7 @@
 | VRM 模型组件 | `stage-ui-three/.../Model/VRMModel.vue` |
 | 首页如何出现角色 | [场景组装](./场景组装.md) → 端 `pages/index`（端壳后置） |
 | 触控 / MAGIC 动势 | [MAGIC与触控](./MAGIC与触控.md) |
+| 跟随平滑 / 头眼幅度 | `stage-ui-live2d` 的 `live2d.focus-smoothing` 等；设置 Animation |
 | 口型接法 | Live2D：`@proj-airi/model-driver-lipsync`；VRM：`stage-ui-three/.../lip-sync.ts` |
 
 ## 口型（渲染侧指针）
