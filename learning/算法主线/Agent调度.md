@@ -1,6 +1,8 @@
 # Agent 调度
 
-> **编排后置 · 旁路 Bot。** 先修主体后再读；与 Stage `ingest` **正交**。
+本篇说明 Telegram / Satori 独立 Agent 的未读池与 loop 常数。读完可了解 arrival / tick / 单飞，以及它与 Stage `ingest` 正交。改 Bot 产品回独立 Agent。
+
+> **编排后置 · 旁路 Bot。** 前置：主体课。与 Stage `ingest` **正交**。
 > 改 Bot 产品先回 [独立Agent](../独立Agent/)；本篇写未读池与 loop 常数。
 > 教材：[Telegram专章](../独立Agent/Telegram专章.md) · [Satori专章](../独立Agent/Satori专章.md)。
 
@@ -12,7 +14,7 @@
 | Telegram 全局单飞 | 已实现 | — |
 | Satori 频道级锁 + 硬顶 | 已实现 | — |
 
-## 先建立心智
+## 结构
 
 ```text
 消息到达 → 未读池（超限截断）
@@ -20,11 +22,11 @@
   → imagineAnAction → dispatch → continue / break / sleep
 ```
 
-**不要**用 Stage FIFO 解释 TG 慢回。Channel 机器人走 Stage，不在本篇。
+TG 慢回不用 Stage FIFO 解释。Channel 机器人走 Stage，不在本篇。
 
-## 改功能从哪进
+## 入口
 
-| 你想改… | 先打开 | 算法真源 |
+| 改动 | 入口 | 算法真源 |
 |---------|--------|----------|
 | Telegram 到达 / 周期 | [Telegram专章](../独立Agent/Telegram专章.md) | `telegram-bot/.../index.ts` |
 | Satori 锁 / 硬顶 | [Satori专章](../独立Agent/Satori专章.md) | `constants.ts` · `scheduler.ts` |
@@ -44,7 +46,7 @@
 ## Telegram：arrival 优先
 
 `onMessageArrival`：若 `processing` 只入未读；否则落库 → 截断 → 立刻 `loopIterationForChat`。另有 60s periodic。
-`interruption.ts` 公式在代码里，**主循环注释未接**——勿当现网策略。
+`interruption.ts` 公式在代码里，**主循环注释未接**——不当现网策略。
 
 ## Satori 常数
 
