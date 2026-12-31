@@ -1,12 +1,14 @@
 # 通道机器人
 
-> **脊梁位置**：**旁路**。
-> **研究线：Bot（Channel 桥）** — Discord 等经 `server-sdk` 接到 Stage。
-> **不是** Telegram/Satori 那种进程内 Agent。
+本篇是 Channel 桥旁路域的索引。读完可了解 Discord 等如何经 `server-sdk` 接到 Stage，以及它与 Telegram/Satori 进程内 Agent 的差别。
 
-## 从这里开始
+> 脊梁位置：**旁路**。
+> 研究线：Bot（Channel 桥）— Discord 等经 `server-sdk` 接到 Stage。
+> 不是 Telegram/Satori 那种进程内 Agent。
 
-→ [学习路径](./学习路径.md) · 实跑 → [运营Runbook](./运营Runbook.md)
+## 入口
+
+学习路径见 [学习路径](./学习路径.md)。实跑见 [运营Runbook](./运营Runbook.md)。
 
 ## 专题
 

@@ -1,12 +1,14 @@
 # Koishi 接入教程（附录）
 
+本篇是把 Koishi 配成可用 Satori 服务端的操作附录。读完可了解 M1–M5 里程碑、`path` 与 AIRI 默认 URL 如何对齐，以及 QQ 作为可选后置。主路径正文见 Satori 专章与桥接坑点。
+
 > **旁路 · 附录。** 主路径先读 [Satori专章](./Satori专章.md) + [Koishi桥接坑点](./Koishi桥接坑点.md)。
 > 只有要亲自搭 Koishi / `server-satori`（或接 QQ）时，再跟本教程里程碑。
 > 面向 AIRI `integrations/satori-bot`：把 Koishi 配成可用的 **Satori 服务端**，再（可选）接 QQ。
 
 本教程按**里程碑**推进。前半不依赖 QQ；QQ 单独一章，协议实现会变，只讲稳定模式与验收，不绑定某一款已死客户端。
 
-## 你要搭成什么样
+## 目标拓扑
 
 ```text
 [可选] QQ 协议实现 ──OneBot──► Koishi（adapter-onebot）
@@ -17,13 +19,13 @@
                                          :5140 + /satori/...
 ```
 
-| 里程碑 | 验收标准 | 还没通时别碰 |
+| 里程碑 | 验收标准 | 未通时不进入 |
 |--------|----------|--------------|
 | M1 Koishi 能开 | 控制台网页打开 | QQ、satori-bot |
 | M2 server-satori | 本机可连 `…/satori/v1` | QQ、LLM loop |
 | M3 沙盒收发 | 沙盒发消息 Koishi 有日志 | QQ |
 | M4（可选）QQ | 群/私聊进 Koishi | satori-bot 排障 |
-| M5 satori-bot | IDENTIFY→READY→入队→回复 | 改 planner「碰运气」 |
+| M5 satori-bot | IDENTIFY→READY→入队→回复 | 改 planner |
 
 ---
 
@@ -40,7 +42,7 @@ AIRI 仓**不附带** Koishi。用官方安装器即可。
 
 1. 安装并启动 Koishi（开始菜单图标）。
 2. 等待控制台在浏览器打开。
-3. 默认 HTTP 端口叙事为 **5140**（若你改过端口，后面所有 URL 一起改）。
+3. 默认 HTTP 端口叙事为 **5140**（若改过端口，后面所有 URL 一起改）。
 
 社区与排错入口：[Koishi 社区](https://koishi.chat/zh-CN/about/contact.html)。
 
@@ -74,14 +76,14 @@ SATORI_API_BASE_URL=http://localhost:5140/satori/v1
 | AIRI / 多数对接文（如 AstrBot） | `/satori` | `http://localhost:5140/satori/v1` |
 | Koishi 官方文档默认值 | `''`（空） | 可能是 `http://localhost:5140/v1`（无 `/satori` 前缀） |
 
-**二选一对齐，不要混用：**
+**二选一对齐，不混用：**
 
 - **推荐（少改 AIRI）：** 在 `server-satori` 把 `path` 设为 `/satori`，与 AIRI 默认一致。
 - **或：** 保持 Koishi 空 path，改 `.env.local` 去掉 `/satori`（WS/HTTP 两处一起改）。
 
 Token：
 
-- Koishi **未**配鉴权 → `SATORI_TOKEN` **留空**（不要留 `.env` 里的 `your_satori_token_here` 占位字符串）。
+- Koishi **未**配鉴权 → `SATORI_TOKEN` **留空**（不留 `.env` 里的 `your_satori_token_here` 占位字符串）。
 - Koishi **配了** token → 两边填同一个。
 
 ### 本机烟测（不启 satori-bot 也能做）
@@ -94,7 +96,7 @@ http://localhost:5140/satori/v1
 
 若改过端口/path，按实际替换。连不上时：插件是否启用、path、防火墙、Koishi 是否真在 5140。
 
-**验收：** 你已明确写下「最终 WS URL 与 API Base」，且与即将写入的 `SATORI_*` 一致。
+**验收：** 写下「最终 WS URL 与 API Base」，且与即将写入的 `SATORI_*` 一致。
 
 ---
 
@@ -103,7 +105,7 @@ http://localhost:5140/satori/v1
 在接 QQ / AIRI 之前，先用控制台**沙盒**发一条消息：
 
 - 能看到会话 / 日志 → 实例与插件栈基本健康。
-- 沙盒都不动 → 先修 Koishi，不要装 QQ。
+- 沙盒都不动 → 先修复 Koishi，不装 QQ。
 
 （对接其它 Satori 客户端的教程里也常用沙盒测 `/help` 一类指令；AIRI 侧对应的是后面 M5 的 LLM 回复。）
 
@@ -136,21 +138,21 @@ QQ 协议实现（对外提供 OneBot）
 | `endpoint` / `path` | 与协议实现的地址、路径一致 |
 | `token` / `secret` | 与协议实现一致（可空则两边都空） |
 
-### 4.2 选通信方向（别配反）
+### 4.2 选通信方向（方向配反则连不上）
 
 | 模式 | 谁当服务端 | 典型用法 |
 |------|------------|----------|
 | 正向 WS / HTTP | **协议实现** 开端口，Koishi 去连 | `endpoint` 填实现方地址 |
 | 反向 WS | **Koishi** 听路径（默认常 `/onebot`），实现方连过来 | 实现方填 `ws://127.0.0.1:5140/onebot` 一类 |
 
-注意：`5140` 上可能同时有 **server（控制台）**、**onebot 路径**、**satori 路径**——path 不要撞车，也不要和 `/satori` 搞混。
+注意：`5140` 上可能同时有 **server（控制台）**、**onebot 路径**、**satori 路径**——path 不撞车，也不和 `/satori` 搞混。
 
 ### 4.3 协议实现怎么选
 
 仓内 EVENT 样例出现过 **onebot** 与 **NTQQ / Lagrange** 原始字段（`integrations/satori-bot/docs/EVENT.md`），说明历史上有人这么接过。
 具体用哪款实现、如何过登录与风控：
 
-- **以该实现当前文档为准**（生态变化快；勿死抱已停更的旧客户端当唯一解）。
+- **以该实现当前文档为准**（生态变化快；不以已停更的旧客户端当唯一解）。
 - AIRI learning **不**提供「某 QQ 框架一步装机」——那是外仓责任。
 
 ### 4.4 QQ 群专项检查
@@ -256,7 +258,7 @@ pnpm -F @proj-airi/satori-bot dev
 
 ---
 
-## 阅读顺序（学完桥再深挖 bot）
+## 阅读顺序（桥接验收后再跟 bot）
 
 1. 本教程跟到 M2（+ 可选 M4）
 2. [Koishi桥接坑点](./Koishi桥接坑点.md) 巩固边界

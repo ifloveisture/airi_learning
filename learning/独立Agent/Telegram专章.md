@@ -1,6 +1,8 @@
 # Telegram 独立 Agent
 
-> **旁路。** 先修：[对照总览](./对照总览.md)。
+本篇说明 `integrations/telegram-bot` 的进程内自主 Agent。读完可了解未读池、JSON Action 链、向量回忆，以及 attention / interruption 尚未接入主循环。它不经 Channel。
+
+> **旁路。** 前置：[对照总览](./对照总览.md)。
 > 路径：`integrations/telegram-bot`。进程内自主 Agent（grammy + xsAI + Postgres/pgvector）。**不**经 Channel。
 > 调度 / 记忆公式 → [Agent调度](../算法主线/Agent调度.md) · [记忆检索](../算法主线/记忆检索.md)。
 
@@ -11,9 +13,9 @@
 | 未读池 + arrival / 60s tick | 已实现 | 不回或回慢 |
 | JSON Action 链 | 已实现 | — |
 | 向量回忆 | 已实现 | 只靠最近消息 |
-| attention / interruption | **主循环未接** | 勿当现网 |
+| attention / interruption | **主循环未接** | 不当现网 |
 
-## 先建立心智
+## 结构
 
 ```text
 onMessageArrival（单飞）→ interpret → 落库+embedding → unread（~100）
@@ -21,10 +23,10 @@ onMessageArrival（单飞）→ interpret → 落库+embedding → unread（~100
 另：每 60s loopPeriodic
 ```
 
-## 改功能从哪进
+## 入口
 
-| 你想改… | 先打开 |
-|---------|--------|
+| 改动 | 入口 |
+|------|------|
 | 入队 / loop | `bots/telegram/index.ts` |
 | JSON 决策 | `llm/actions.ts` |
 | Action 实现 | `bots/telegram/agent/actions/` |

@@ -1,6 +1,8 @@
 # Discord 竖切
 
-> **旁路。** 先修：[Channel事件速查](./Channel事件速查.md)。
+本篇说明 `integrations/discord-bot` 如何经 Channel 把 Discord 接到 Stage。读完可了解外进程只做桥、大脑在 Stage，以及入站 / 回写路径和实跑入口。
+
+> **旁路。** 前置：[Channel事件速查](./Channel事件速查.md)。
 > 真源：`integrations/discord-bot`。经 Channel 接 Stage 的**最完整** bot 样本：外进程只做桥，大脑在 Stage。
 
 ## 能力
@@ -11,7 +13,7 @@
 | Stage 回复 → Discord | 已实现 | 平台无回写 |
 | 斜杠 / 设置模块 | 已实现 | — |
 
-## 先建立心智
+## 结构
 
 ```text
 discord-bot Client(name:discord) → Hub
@@ -19,10 +21,10 @@ discord-bot Client(name:discord) → Hub
   Stage 回复 → output:gen-ai:chat:* → Discord 发送
 ```
 
-## 改功能从哪进
+## 入口
 
-| 你想改… | 先打开 |
-|---------|--------|
+| 改动 | 入口 |
+|------|------|
 | 桥接适配 | `adapters/airi-adapter.ts` |
 | Discord 登录 / 命令 | `bots/discord/` · `commands/` |
 | Stage 模块 / UI | `stores/modules/discord.ts` · `MessagingDiscord.vue` |

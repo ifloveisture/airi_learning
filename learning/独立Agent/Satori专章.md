@@ -1,6 +1,8 @@
 # Satori 独立 Agent
 
-> **旁路。** 先修：[对照总览](./对照总览.md)。
+本篇说明 `integrations/satori-bot` 如何经 Satori 协议与 Koishi 桥独立运行。读完可了解 Adapter / Capabilities 为保留向、`src/core/` 是 temporary Mini-Core，以及调度硬顶与无向量回忆。它不经 Channel。
+
+> **旁路。** 前置：[对照总览](./对照总览.md)。
 > 路径：`integrations/satori-bot`。经 Satori 协议 + Koishi 桥的独立进程；`src/core/` 是 **temporary Mini-Core**。**不**经 Channel。
 > 调度常数 → [Agent调度](../算法主线/Agent调度.md)。桥坑 → [Koishi桥接坑点](./Koishi桥接坑点.md)。
 
@@ -11,9 +13,9 @@
 | Adapter + Capabilities（保留向） | 已实现 | 无多平台入 |
 | Loop / Planner（临时） | 将删除叙事 | 认知将来交回主 Core |
 | 频道级锁 + 硬顶 5 | 已实现 | — |
-| 向量回忆 | **无**主路径 | 勿套 TG 记忆文 |
+| 向量回忆 | **无**主路径 | 不套 TG 记忆文 |
 
-## 先建立心智
+## 结构
 
 ```text
 永久：adapter/satori · capabilities
@@ -21,10 +23,10 @@
 平台事件 → 未读 → scheduler → imagineAnAction → dispatch
 ```
 
-## 改功能从哪进
+## 入口
 
-| 你想改… | 先打开 |
-|---------|--------|
+| 改动 | 入口 |
+|------|------|
 | WS/HTTP 适配 | `adapter/satori/` |
 | 调度 / 硬顶 | `core/loop/scheduler.ts` · `constants.ts` |
 | Action | `capabilities/actions/` |
@@ -45,4 +47,4 @@
 1. README「永久 vs 临时」
 2. `docs/HANDLER.md`
 3. `scheduler.ts` + constants
-4. Koishi 桥坑（QQ 等）先查桥不先改 Core
+4. Koishi 桥坑（QQ 等）先查桥，不先改 Core

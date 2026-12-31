@@ -1,6 +1,8 @@
 # 服务端文档导读
 
-> **旁路。** 先修：[与通道边界](./与通道边界.md)。
+本篇说明云端 ADR 与 app README 怎么用。读完可了解改高风险链路前读哪份上下文。旧 `apps/server/docs/ai-context/` 已迁走。learning 云端专题只是入门地图。
+
+> **旁路。** 前置：[与通道边界](./与通道边界.md)。
 > 旧 `apps/server/docs/ai-context/` **已迁走**。改高风险链路前读 ADR + 对应 app README。
 > learning 云端专题只是入门地图。
 
@@ -10,16 +12,16 @@
 |------|-------------|----------|
 | 按问题选 ADR / README | 改云前门槛 | 只靠 learning 易漏边界 |
 
-## 先建立心智
+## 结构
 
 ```text
 权威 = server/apps/*/README·AGENTS + server/docs/ai/adr + server/AGENTS.md
 learning = 入门与选题表，不复抄 ADR 全文
 ```
 
-## 改功能从哪进
+## 入口
 
-| 你想弄清 | 先读 |
+| 问题 | 入口 |
 |----------|------|
 | Auth vs API vs Channel | [与通道边界](./与通道边界.md) |
 | API 职责 / Redis / Streams | `server/apps/api/README.md` |

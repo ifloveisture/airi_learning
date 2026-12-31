@@ -1,6 +1,8 @@
 # 运营 Runbook
 
-> **旁路。** 先修：[对照总览](./对照总览.md)。
+本篇是 Telegram / Satori 独立 Agent 的实跑清单。读完可了解进程内 LLM loop 本地跑通要齐哪些依赖，以及无回复、记忆不命中时先查哪一层。
+
+> **旁路。** 前置：[对照总览](./对照总览.md)。
 > Telegram / Satori **独立 Agent** 实跑清单（进程内 LLM loop）。
 
 ## 能力
@@ -9,14 +11,14 @@
 |------|-------------|----------|
 | TG / Satori 本地跑通 | 可启用 | 无法验证独立 loop |
 
-## 先建立心智
+## 结构
 
 ```text
 TG：Postgres + token + embed → 私聊测 actions
 Satori：上游 server-satori → 指向上游 → session 增长
 ```
 
-## 改功能从哪进
+## 入口
 
 | 线 | 真源 |
 |----|------|

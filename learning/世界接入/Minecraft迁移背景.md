@@ -1,19 +1,21 @@
 # Minecraft 迁移背景
 
-> **辅轴（演进卡）。** 回答：**为什么**要从 Mineflayer 迁到 Fabric（/ NeoForge）模组运行时。
+本篇是演进卡。读完可了解为何从 Mineflayer 迁到 Fabric（/ NeoForge）模组运行时。不是迁 git 仓库。本卡不讲现行怎么配。现行跟读见游戏与操控。
+
+> **辅轴（演进卡）。** 记录：**为什么**要从 Mineflayer 迁到 Fabric（/ NeoForge）模组运行时。
 > 不是迁 git 仓库。**不**讲现行怎么配。现行跟读 → [游戏与操控](./游戏与操控.md)。
 
 ## 官方结论（仓内已写死）
 
 | 来源 | 说了什么 |
 |------|----------|
-| `integrations/minecraft/README.md` Deprecation Notice | Mineflayer bot 在弃用路径上；**Fabric mod runtime** 将成为以后的主集成面；勿在旧运行时上堆长期新功能（除非也算迁移计划一部分） |
+| `integrations/minecraft/README.md` Deprecation Notice | Mineflayer bot 在弃用路径上；**Fabric mod runtime** 将成为以后的主集成面；不在旧运行时上堆长期新功能（除非也算迁移计划一部分） |
 | 官方集成文 `docs/content/zh-Hans/docs/integrations/minecraft.md` | 面向本地开发与维护；正计划迁到 Fabric；不建议围绕旧实现开长期功能 |
 | PR [#1371](https://github.com/moeru-ai/airi/pull/1371)（作者） | *「This will probably be the last pr for the Mineflayer bot.」*；同期强化 `isolated-vm`、偏安全默认 |
 | PR [#1213](https://github.com/moeru-ai/airi/pull/1213) 评论（维护者） | *「planning to deprecate … migrate to **fabric/neoforge** soon」* |
 | 修复类提交说明（如 #1375 一带） | Mineflayer 即将弃用；修旧路径是为实验版还能用，并给**后续原生 Mod**当参考 |
 
-**学习含义**：认知栈（perception → reflex → conscious → action）与 Channel 回 Stage 仍可当样本读；**执行底座（Mineflayer）不要当长期投入点**。
+**学习含义**：认知栈（perception → reflex → conscious → action）与 Channel 回 Stage 仍可当样本读；**执行底座（Mineflayer）不当长期投入点**。
 
 ## 两种运行时差在哪
 
@@ -73,7 +75,7 @@ PR 1371 目标里也出现「unsafe code execution」相关取舍与 `isolated-v
 
 - 仍可 `pnpm -F @proj-airi/minecraft-bot dev` 做本地开发与维护。
 - 修崩溃、稳实验版 = 过渡期合理；提交说明也写明可当后续 Mod 的参考。
-- **不要**默认新功能只堆在 Mineflayer skills 上且无迁移计划。
+- 新功能不默认只堆在 Mineflayer skills 上且无迁移计划。
 
 ## 和「迁仓库」无关
 

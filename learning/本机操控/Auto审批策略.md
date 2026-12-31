@@ -1,6 +1,8 @@
 # Auto 审批策略
 
-> **旁路。** 先修：[宿主接入](./宿主接入.md)。
+本篇说明会话模式 `auto` 时，主进程如何把待批卡片交给渲染侧跑 Auto approval review。读完可了解 ask / auto / full 的差别，以及失败关闭（不默认放行）。
+
+> **旁路。** 前置：[宿主接入](./宿主接入.md)。
 > 对照：`v0.17.2`。会话模式 `auto` 时，主进程把待批卡片交给渲染侧跑 Auto approval review。
 
 ## 能力
@@ -10,7 +12,7 @@
 | auto 两阶段快判 / 思考 | 已实现 | 无意识模型或 abort → **失败关闭**（不默认放行） |
 | ask / full | 对照模式 | 每步问人 / 会话宽授权 |
 
-## 先建立心智
+## 结构
 
 ```text
 ask = 每步问人
@@ -18,10 +20,10 @@ auto = 模型审（fast → thinking）；失败不放行
 full = 会话级宽授权
 ```
 
-## 改功能从哪进
+## 入口
 
-| 你想改… | 先打开 |
-|---------|--------|
+| 改动 | 入口 |
+|------|------|
 | 提示与解析 | `shared/auto-approval-review.ts` |
 | 渲染跑批 | `auto-approval-review-run.ts` |
 | Main 策略 | `computer-use/auto-policy.ts` · `auto-review.ts` |

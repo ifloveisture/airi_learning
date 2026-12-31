@@ -1,6 +1,8 @@
 # 运营 Runbook
 
-> **旁路。** 先修：[Discord竖切](./Discord竖切.md)。
+本篇是把 Discord Channel 桥跑到「能收消息并进 Stage」的检查清单。读完可了解 Hub、discord-bot、Stage 模块的联调顺序和常见失败。
+
+> **旁路。** 前置：[Discord竖切](./Discord竖切.md)。
 > 把 Discord Channel 桥跑到「能收消息并进 Stage」的检查清单。
 
 ## 能力
@@ -9,7 +11,7 @@
 |------|-------------|----------|
 | Hub + bot + Stage 联调 | 可启用 | 无法验证桥 |
 
-## 先建立心智
+## 结构
 
 ```text
 Hub（桌宠内嵌或 pnpm dev:server）
@@ -17,7 +19,7 @@ Hub（桌宠内嵌或 pnpm dev:server）
   → Stage 模块开 → Discord 发消息 → Stage 有输入/回复
 ```
 
-## 改功能从哪进
+## 入口
 
 排障时打开：`integrations/discord-bot/` · [Channel事件速查](./Channel事件速查.md) · [Discord竖切](./Discord竖切.md)。
 

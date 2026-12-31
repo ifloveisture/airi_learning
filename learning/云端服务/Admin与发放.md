@@ -1,6 +1,8 @@
 # Admin 与发放
 
-> **旁路。** 先修：[计费与Flux](./计费与Flux.md)。
+本篇说明账本发放语义与本仓 Admin 边界。读完可了解 `creditFlux` / `setFlux` 落在哪，以及本仓 api-server 不挂专用 Admin HTTP / UI。
+
+> **旁路。** 前置：[计费与Flux](./计费与Flux.md)。
 > 账本语义在 `BillingService`；**本仓 api-server 不挂专用 Admin HTTP / UI**。
 
 ## 能力
@@ -8,10 +10,10 @@
 | 能力 | 门槛 / 旁路 | 关掉怎样 |
 |------|-------------|----------|
 | `creditFlux` / `setFlux` 服务层 | 已实现 | 无程序化发放 |
-| 本仓 `/admin*` | **404**（有测试断言） | 勿找本仓 Admin 页 |
+| 本仓 `/admin*` | **404**（有测试断言） | 不找本仓 Admin 页 |
 | Stripe / RC 用户入账 | 已实现 | 见计费文 |
 
-## 先建立心智
+## 结构
 
 ```text
 认账本 API，不认本仓 Admin 页面
@@ -19,9 +21,9 @@
 购买路径 → payment 域 → creditFlux（非 admin 路由）
 ```
 
-## 改功能从哪进
+## 入口
 
-| 你想改… | 先打开 |
+| 改动 | 入口 |
 |---------|--------|
 | 发放 / 改余额 | `billing-service.ts` |
 | 购买入账调用方 | `services/domain/payment` |

@@ -1,6 +1,8 @@
 # 计费与 Flux
 
-> **旁路。** 先修：[路由与能力](./路由与能力.md)。
+本篇说明计费账本与入账闭环。读完可了解两桶、Stripe、RevenueCat Capacitor。真源在 `server/apps/api`；产品订阅 UI 链 Stage 设置。
+
+> **旁路。** 前置：[路由与能力](./路由与能力.md)。
 > 真源在 **`server/apps/api`**。产品订阅 UI 链 Stage 设置；本页写账本与入账闭环。
 > ADR：`2026-10-04-subscription-credits` · RevenueCat sandbox · Stripe checkout 等。
 
@@ -14,7 +16,7 @@
 | Official 网关扣费 | 已实现 | 托管 LLM/TTS 不计费或不放行 |
 | tiktoken 精细计价 | Phase/WIP | 以 ADR 为准 |
 
-## 先建立心智
+## 结构
 
 ```text
 同一钱包两桶：flux（购买/发放，不过期）+ capacitor_flux（订阅周期）
@@ -22,9 +24,9 @@
 入账：Stripe → 购买 Flux；RevenueCat webhook/sync → Capacitor
 ```
 
-## 改功能从哪进
+## 入口
 
-| 你想改… | 先打开 | 深链 |
+| 改动 | 入口 | 深链 |
 |---------|--------|------|
 | 账本写 | `billing-service.ts` | — |
 | 扣费中间件 | `routes/openai/.../billing.ts` | — |

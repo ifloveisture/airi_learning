@@ -1,10 +1,12 @@
 # 独立 Agent
 
-> **脊梁位置**：**旁路**。先修主体见 [默认学习路径](../默认学习路径.md)。
-> **研究线：进程内 LLM loop** — 主要是 Telegram / Satori。
-> `services/` 里其它包先看 [services全景](./services全景.md)，不要默认都算本域。
+本篇是进程内 LLM loop 旁路域的索引。读完可了解 Telegram / Satori 专题写在哪篇，以及 `services/` 其它包如何归类。
 
-## 从这里开始
+> 脊梁位置：**旁路**。前置：主体课，见 [默认学习路径](../默认学习路径.md)。
+> 研究线：进程内 LLM loop — 主要是 Telegram / Satori。
+> `services/` 里其它包先看 [services全景](./services全景.md)，不默认都算本域。
+
+## 入口
 
 1. [services全景](./services全景.md) — 六个服务怎么归类
 2. [学习路径](./学习路径.md)

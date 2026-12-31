@@ -1,6 +1,8 @@
 # 认证与OIDC
 
-> **旁路。** 先修：[与通道边界](./与通道边界.md)。
+本篇说明 `server/apps/auth` 的 Better Auth 与 OIDC Provider。读完可了解凭证与后端边界。Stage 产品入口仍在主体/端壳。
+
+> **旁路。** 前置：[与通道边界](./与通道边界.md)。
 > **`server/apps/auth`** = Better Auth（^1.7）+ OIDC Provider。
 > Stage 产品入口仍在主体/端壳；本页定凭证与后端边界。
 
@@ -12,7 +14,7 @@
 | Cookie（Web BFF）/ Bearer（桌宠·Pocket） | 已实现 | 混用必挂 |
 | `AuthSessionBackend` 各端注册 | 门槛 | Pinia 乱同步 auth |
 
-## 先建立心智
+## 结构
 
 ```text
 终端用户会话两条传输
@@ -21,9 +23,9 @@
 资源 API 不实例化 Better Auth；校验 Bearer 或内部解析 cookie
 ```
 
-## 改功能从哪进
+## 入口
 
-| 你想改… | 先打开 |
+| 改动 | 入口 |
 |---------|--------|
 | Auth 进程 | `server/apps/auth`（`auth.ts` · `routes.ts`） |
 | Stage 契约 | `stage-ui/.../auth-backend.ts` · `stores/auth.ts` |

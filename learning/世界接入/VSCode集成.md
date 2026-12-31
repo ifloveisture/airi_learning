@@ -1,6 +1,8 @@
 # VS Code 集成
 
-> **旁路。** 先修：[模块通道](../插件扩展/模块通道.md)。
+本篇说明 IDE 如何把编辑上下文推给 AIRI Channel。读完可了解主路径跟 `vscode-airi`，`airi-plugin-vscode` 是未实现缺口。这不是云端 Auth/API。
+
+> **旁路。** 前置：[模块通道](../插件扩展/模块通道.md)。
 > IDE 推编辑上下文给 AIRI Channel，**不是**云端 Auth/API。
 
 ## 能力
@@ -12,7 +14,7 @@
 
 **主路径只跟 `vscode-airi`。**
 
-## 先建立心智
+## 结构
 
 ```text
 vscode-airi → server-sdk → Hub :6121
@@ -21,10 +23,10 @@ vscode-airi → server-sdk → Hub :6121
 
 Hub：桌宠 channel-server 或 `pnpm dev:server`。**不是** api-server。
 
-## 改功能从哪进
+## 入口
 
-| 你想改… | 先打开 |
-|---------|--------|
+| 改动 | 入口 |
+|------|------|
 | 推送 / 连接 | `integrations/vscode/vscode-airi/src/airi.ts` |
 | 采集内容 | `context-collector.ts` |
 | 确认缺口 | `airi-plugin-vscode/src/index.ts`（空 activate 后离开） |

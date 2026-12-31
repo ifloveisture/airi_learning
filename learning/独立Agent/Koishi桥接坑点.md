@@ -1,22 +1,24 @@
 # Koishi 桥接坑点
 
-> **旁路。** 先修：[Satori专章](./Satori专章.md)。
+本篇说明接 QQ 等平台时，责任主要在 Koishi 一侧，不在 `satori-bot`。读完可了解三截链路各自管什么。安装附录见 Koishi 接入教程。
+
+> **旁路。** 前置：[Satori专章](./Satori专章.md)。
 > 接 QQ 等时，**坑主要在 Koishi 一侧**，不在 `satori-bot`。安装附录 → [Koishi接入教程](./Koishi接入教程.md)。
 
 ## 能力
 
 | 能力 | 门槛 / 旁路 | 关掉怎样 |
 |------|-------------|----------|
-| 分清三截责任 | 选型门槛 | 在 Mini-Core 里瞎改 QQ 风控 |
+| 分清三截责任 | 选型门槛 | 在 Mini-Core 里改 QQ 风控会对错层 |
 
-## 先建立心智
+## 结构
 
 ```text
 QQ 协议实现 → Koishi 适配器 → server-satori → satori-bot
 AIRI 仓几乎不写前两截；bot 假定上游已标准化成 Satori 事件
 ```
 
-## 改功能从哪进
+## 入口
 
 | 层 | 谁负责 |
 |----|--------|
