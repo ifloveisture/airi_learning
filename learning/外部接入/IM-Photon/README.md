@@ -2,7 +2,7 @@
 
 本篇说明 `integrations/photon-bot` 如何把 iMessage 接到开着的 AIRI。读完可了解投递链、会话绑定、配置覆盖，以及 bot 不自带模型 Key。
 
-> **脊梁位置**：**旁路**。
+> **阅读位置**：**旁路**。
 > 对照：`v0.17.2`。独立进程 `integrations/photon-bot`；角色仍在**开着的 AIRI** 里答。
 > 包内长文：`integrations/photon-bot/README.md`（权威操作说明）。本页给学习竖切。
 

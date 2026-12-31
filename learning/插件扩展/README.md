@@ -2,7 +2,7 @@
 
 本篇是插件扩展旁路域的索引。读完可了解 Channel 协议与 SDK、ExtensionHost、kits / gamelet 和跟做写在哪篇。Discord 竖切见通道机器人；云端 HTTP 见云端服务；MCP 见本机操控。
 
-> 脊梁位置：**旁路**。
+> 阅读位置：**旁路**。
 > 覆盖：Channel 协议与 SDK、ExtensionHost、kits / gamelet、跟做。
 > 边界：Discord 竖切 → 通道机器人；云端 HTTP → 云端服务；MCP → 本机操控。
 

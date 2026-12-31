@@ -96,7 +96,7 @@ import { /* 过渡组件 */ } from '@proj-airi/ui-transitions'
 | API 文 | `docs/ai/context/ui-components.md` |
 | 字体上游 | [Departure Mono](https://departuremono.com/) · [CJKFonts 全瀨體介绍](https://cjkfonts.io/blog/cjkfonts_allseto) · 寒蝉/小赖见各包 `homepage` |
 
-这是仓内**现成的**公开组件演示站。是否另开用例仓属上游议题，本库不裁定。
+这是仓内现成的公开组件演示站。是否另开用例仓属上游议题，这些笔记不裁定。
 
 ## 跟读
 

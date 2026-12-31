@@ -1,9 +1,9 @@
 # Kirie 宿主（旁路）
 
-本篇说明 Godot + Kirie WebView 跑 Stage 的旁路桌面宿主。读完可了解它与 Electron `stage-tamagotchi` 主学习线的分工。learning 不写完整产品专章。
+本篇说明 Godot + Kirie WebView 跑 Stage 的旁路桌面宿主。读完可了解它与 Electron `stage-tamagotchi` 主学习线的分工。这些笔记不写完整产品专章。
 
 > **端壳旁路（实验）。** 前置：[桌宠宿主](./桌宠宿主.md)。
-> Godot + Kirie WebView 跑 Stage 的旁路桌面宿主。Electron `stage-tamagotchi` 仍是主学习线。learning **不**写完整产品专章。
+> Godot + Kirie WebView 跑 Stage 的旁路桌面宿主。Electron `stage-tamagotchi` 仍是主学习线。这些笔记不写完整产品专章。
 
 ## 定位
 
@@ -31,7 +31,7 @@ Widget calling 等实验在 Kirie 侧；**不**与 Electron `#/widgets` 当成�
 
 1. `apps/stage-tamagotchi-kirie/README.md`（Setup · doctor · `kirie dev`）
 2. `docs/host-architecture.md`（所有权与生命周期）
-3. 需要 C# / Godot 约定时开 skill，不在 learning 复写
+3. 需要 C# / Godot 约定时开 skill，不在这些笔记复写
 4. 对照 Electron：[桌宠学习路径](./学习路径.md) · [桌宠壳能力](./桌宠壳能力.md)
 
 ## 现状
@@ -39,7 +39,7 @@ Widget calling 等实验在 Kirie 侧；**不**与 Electron `#/widgets` 当成�
 | 项 | 状态 |
 |----|------|
 | 可本地开 Kirie 宿主研究 | **可启用**（工具链重） |
-| learning 产品级竖切 | **故意薄写**（本页 + 包内文档） |
+| 产品级竖切 | **故意薄写**（本页 + 包内文档） |
 
 ## 边界
 

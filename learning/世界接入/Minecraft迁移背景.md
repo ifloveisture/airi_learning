@@ -36,9 +36,9 @@
 | 进程位置 | 游戏外独立 bot | 游戏 / 模组进程内 |
 | 控角色方式 | 再实现一套协议 + bot API | 模组 API / 事件，贴官方运行时 |
 | 版本跟进 | 依赖 Prismarine 等生态跟协议 | 跟 Loader + 游戏版本走模组工具链 |
-| 仓内代码 | `integrations/minecraft` **有** | **规划中**；learning 无 Fabric 竖切可跟 |
+| 仓内代码 | `integrations/minecraft` **有** | **规划中**；这些笔记没有 Fabric 竖切可跟 |
 
-README 主文写 Fabric；维护者评论同时提到 **NeoForge**——选型以后续落地为准，learning 记作「原生模组运行时（Fabric / NeoForge）」。
+README 主文写 Fabric；维护者评论同时提到 **NeoForge**。选型以后续落地为准。这些笔记记作「原生模组运行时（Fabric / NeoForge）」。
 
 ## 为什么要迁（动机分层）
 

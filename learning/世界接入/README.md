@@ -2,7 +2,7 @@
 
 本篇是世界接入旁路域的索引。读完可了解游戏、社交自动化、浏览器/IDE 扩展等外围竖切写在哪篇。选型先看接入选型总览。
 
-> 脊梁位置：**旁路**。
+> 阅读位置：**旁路**。
 > 覆盖：游戏、社交自动化、浏览器/IDE 扩展等外围竖切。
 > 选型先看：[外部接入/接入选型总览](../外部接入/接入选型总览.md)。
 > 边界：Channel Discord、独立 TG/Satori、computer-use 各有研究线；本域不重复深挖。
@@ -29,6 +29,6 @@
 
 | 线 | 目录 |
 |----|------|
-| Discord Channel | `learning/通道机器人/` |
-| Telegram / Satori | `learning/独立Agent/` |
-| computer-use MCP | `learning/本机操控/` |
+| Discord Channel | [通道机器人](../通道机器人/) |
+| Telegram / Satori | [独立Agent](../独立Agent/) |
+| computer-use MCP | [本机操控](../本机操控/) |

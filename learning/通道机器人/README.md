@@ -2,7 +2,7 @@
 
 本篇是 Channel 桥旁路域的索引。读完可了解 Discord 等如何经 `server-sdk` 接到 Stage，以及它与 Telegram/Satori 进程内 Agent 的差别。
 
-> 脊梁位置：**旁路**。
+> 阅读位置：**旁路**。
 > 研究线：Bot（Channel 桥）— Discord 等经 `server-sdk` 接到 Stage。
 > 不是 Telegram/Satori 那种进程内 Agent。
 

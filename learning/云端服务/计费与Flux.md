@@ -38,7 +38,7 @@
 
 微 Flux；1 Flux = 1_000_000 micro。
 查余额 `GET /api/v1/flux`；扣费 settle / `postFluxUsage`（幂等）。
-RevenueCat：**本库不**存订阅行；权威在 RC；`syncCapacitor` 对账。
+RevenueCat：这些笔记不存订阅行。权威在 RC。`syncCapacitor` 对账。
 
 | Stripe | 作用 |
 |--------|------|

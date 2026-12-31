@@ -2,7 +2,7 @@
 
 本篇是云端旁路域的索引。读完可了解 `server/apps/auth` 与 `server/apps/api` 的账号、同步、计费、网关、认证 UI、Admin、可观测和 ADR 导读写在哪篇。本机 Channel Hub 是另一条栈。
 
-> 脊梁位置：**旁路**（先走 [默认学习路径](../默认学习路径.md) 主体课）。
+> 阅读位置：**旁路**（先走 [默认学习路径](../默认学习路径.md) 主体课）。
 > 覆盖：`server/apps/auth` + `server/apps/api` 账号、同步、计费、网关、认证 UI、Admin、可观测 / ADR 导读。
 > 范围外：本机 Channel Hub（`pnpm dev:server`）是另一条栈；Stage 本地 IDB 会话在角色对话域。
 

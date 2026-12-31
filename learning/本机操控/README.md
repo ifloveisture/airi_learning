@@ -2,7 +2,7 @@
 
 本篇是本机操控旁路域的索引。读完可了解 `services/computer-use-mcp` 与桌宠内置 Computer Use / 终端工具写在哪篇。本域不是陪聊 Agent，也不是 Channel 桥。
 
-> 脊梁位置：**旁路**（端壳桌宠后再跟更顺）。
+> 阅读位置：**旁路**（端壳桌宠后再跟更顺）。
 > 研究线：`services/computer-use-mcp` + 桌宠内置。
 > 本机确定性执行基板（MCP stdio）与桌宠 Computer Use / 终端工具。不是陪聊 Agent，也不是 Channel 桥。
 
