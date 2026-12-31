@@ -13,7 +13,6 @@ import {
   useElectronRelativeMouse,
 } from '@proj-airi/electron-vueuse'
 import { useModelStore, useThreeSceneIsTransparentAtPoint } from '@proj-airi/stage-ui-three'
-import { HoloCoupon } from '@proj-airi/stage-ui/components'
 import {
   createEmptyModelSettingsRuntimeSnapshot,
   resolveComponentStateToRuntimePhase,
@@ -29,6 +28,7 @@ import { useVoiceStore } from '@proj-airi/stage-ui/stores/voice'
 import { refDebounced, until } from '@vueuse/core'
 import { storeToRefs } from 'pinia'
 import { computed, nextTick, onMounted, onScopeDispose, ref, shallowRef, toRef, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 
@@ -57,6 +57,15 @@ import { artistryToolReferences } from '../stores/tools'
 import { resolveFadeOnHoverInteraction } from '../utils/fade-on-hover'
 import { isStageLoading } from '../utils/stage-loading'
 import { shouldSampleStageTransparency } from '../utils/stage-three-transparency'
+
+const { t } = useI18n()
+// NOTICE:
+// The loading overlay reads its text from this value, with no call in the template.
+// The attributify extractor of UnoCSS takes the text after the last class of that element as an attribute value. A
+// bracket in it, such as `t(`, makes `/__uno.css` fail to parse, and no window mounts.
+// Source: `/__uno.css` answers 500 with "Unclosed bracket" when the template calls `t` there.
+// Removal condition: the extractor reads a `:class` array without its quotes, or the repository drops attributify.
+const loadingText = computed(() => t('tamagotchi.stage.loading'))
 
 const authStatusElement = ref<HTMLElement>()
 const { isOutside: outsideAuthStatus } = useElectronMouseInElement(authStatusElement)
@@ -701,11 +710,14 @@ const cursorPosition = computed(() => ({
 
 <template>
   <div
-    max-h="[100vh]"
-    max-w="[100vw]"
-    flex="~ col"
-    relative z-2 h-full overflow-hidden rounded-xl
-    transition="opacity duration-500 ease-in-out"
+    :class="[
+      'relative z-2',
+      'h-full max-h-[100vh] max-w-[100vw]',
+      'flex flex-col',
+      'overflow-hidden',
+      'rounded-xl',
+      'transition-opacity duration-500 ease-in-out',
+    ]"
   >
     <div v-show="!settingsStore.streamerMode && !fullscreenActive" ref="authStatusElement" :class="['absolute left-1/2 top-3 z-40 w-fit -translate-x-1/2']">
       <AuthStatusIsland />
@@ -735,8 +747,7 @@ const cursorPosition = computed(() => ({
           so that the screen sampler does not read AIRI's own colors as desktop
           light. ResourceStatusIsland marks its pill itself, because its root
           spans the whole stage width. Tooltips and dialogs need none: reka-ui
-          portals them to the body and the mask finds them there. HoloCoupon
-          never renders (v-if="false").
+          portals them to the body and the mask finds them there.
         -->
         <!-- These islands have no single root element for v-show, so a wrapper hides them while settings show. -->
         <div v-show="!fullscreenActive">
@@ -745,15 +756,14 @@ const cursorPosition = computed(() => ({
         <WidgetStage
           ref="widgetStageRef"
           v-model:state="componentStateStage"
-          h-full w-full
-          flex-1
+          class="h-full w-full flex-1"
           :cursor-position="cursorPosition"
           :paused="stagePaused"
           @error="handleStageRenderError"
           @reset="handleStageReset"
           @select-avatar-model="openSettings({ route: '/settings/models' })"
+          @manage-characters="openSettings({ route: '/settings/airi-card' })"
         />
-        <HoloCoupon />
         <!--
           The line of the chat magnet runs over the character and under the Controls Island. It has no opaque marker: the
           marker covers the whole box of an element, and this box is the whole window.
@@ -772,7 +782,16 @@ const cursorPosition = computed(() => ({
       </div>
     </div>
     <!-- Loading overlay sits on top, does not hide the stage -->
-    <div v-show="isLoading" class="absolute left-0 top-0 z-99 h-full w-full flex cursor-grab items-center justify-center overflow-hidden">
+    <div
+      v-show="isLoading"
+      :class="[
+        'absolute left-0 top-0 z-99',
+        'h-full w-full',
+        'flex items-center justify-center',
+        'cursor-grab',
+        'overflow-hidden',
+      ]"
+    >
       <div
         :class="[
           'absolute h-24 w-full overflow-hidden rounded-xl',
@@ -790,9 +809,8 @@ const cursorPosition = computed(() => ({
             'select-none',
             'animate-flash animate-duration-5s animate-count-infinite',
           ]"
-        >
-          Loading...
-        </div>
+          v-text="loadingText"
+        />
       </div>
     </div>
   </div>
@@ -806,13 +824,33 @@ const cursorPosition = computed(() => ({
   >
     <div
       v-if="false"
-      class="absolute left-0 top-0 z-99 h-full w-full flex cursor-grab items-center justify-center overflow-hidden drag-region"
+      :class="[
+        'absolute left-0 top-0 z-99',
+        'h-full w-full',
+        'flex items-center justify-center',
+        'cursor-grab',
+        'overflow-hidden',
+        'drag-region',
+      ]"
     >
       <div
-        class="absolute h-32 w-full flex items-center justify-center overflow-hidden rounded-xl"
-        bg="white/80 dark:neutral-950/80" backdrop-blur="md"
+        :class="[
+          'absolute',
+          'h-32 w-full',
+          'flex items-center justify-center',
+          'overflow-hidden',
+          'rounded-xl',
+          'bg-white/80 backdrop-blur-md',
+          'dark:bg-neutral-950/80',
+        ]"
       >
-        <div class="wall absolute top-0 h-8" />
+        <div
+          :class="[
+            'wall',
+            'absolute top-0',
+            'h-8',
+          ]"
+        />
         <div
           :class="[
             'absolute left-0 top-0 h-full w-full',
@@ -823,7 +861,13 @@ const cursorPosition = computed(() => ({
         >
           DRAG HERE TO MOVE
         </div>
-        <div class="wall absolute bottom-0 h-8 drag-region" />
+        <div
+          :class="[
+            'wall drag-region',
+            'absolute bottom-0',
+            'h-8',
+          ]"
+        />
       </div>
     </div>
   </Transition>

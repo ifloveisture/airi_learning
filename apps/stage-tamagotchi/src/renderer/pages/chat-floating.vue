@@ -4,16 +4,18 @@ import type { TooltipContentProps } from 'reka-ui'
 
 import type { ChatFloatingState, ChatWindowPreferences } from '../../shared/eventa'
 import type { ChatDockLayout } from '../composables/use-chat-dock-turn'
+import type { WindowDelta } from '../utils/window-arrow-keys'
 
 import { getElectronEventaContext, useElectronEventaInvoke, useElectronMouseAroundWindowBorder, useElectronMouseInElement } from '@proj-airi/electron-vueuse'
 import { isElectronWindow } from '@proj-airi/stage-shared'
+import { defineDeviceSetting, useDeviceSetting } from '@proj-airi/stage-shared/storage'
 import { CharacterRail, ChatSessionsDrawer, useSwipeBack } from '@proj-airi/stage-ui/components'
 import { useBackdropSurface } from '@proj-airi/stage-ui/composables/backdrop-surface'
 import { useCharacterPick } from '@proj-airi/stage-ui/composables/use-character-pick'
 import { useDanmakuFeedExpiry } from '@proj-airi/stage-ui/composables/use-danmaku-feed-expiry'
 import { useSettings } from '@proj-airi/stage-ui/stores/settings'
-import { Dock, DockButton, dockItemClasses, DockSeparator, Tooltip, TransitionBud } from '@proj-airi/ui'
-import { refDebounced, useElementSize, useEventListener, useFocusWithin, useLocalStorage, useMutationObserver, usePreferredReducedMotion, useTimeoutFn } from '@vueuse/core'
+import { Dock, DockButton, DockSeparator, TransitionBud } from '@proj-airi/ui'
+import { refDebounced, useElementSize, useEventListener, useFocusWithin, useMutationObserver, usePreferredReducedMotion, useTimeoutFn } from '@vueuse/core'
 import { animate, createSpring } from 'animejs'
 import { storeToRefs } from 'pinia'
 import { computed, nextTick, onMounted, onScopeDispose, shallowRef, useTemplateRef, watch } from 'vue'
@@ -43,14 +45,17 @@ import {
 import { useChatDockTurn } from '../composables/use-chat-dock-turn'
 import { useChatDraftHandover } from '../composables/use-chat-draft-handover'
 import { dismissOverlays, useChatFloatingClickThrough } from '../composables/use-chat-floating-click-through'
+import { useChatFloatingDragRegions } from '../composables/use-chat-floating-drag-regions'
 import { useChatMagnet } from '../composables/use-chat-magnet'
 import { useChatShell } from '../composables/use-chat-shell'
 import { useControlsIslandStore } from '../stores/controls-island'
+import { handleArrowKey } from '../utils/window-arrow-keys'
 
 const panel = useTemplateRef<HTMLElement>('panel')
 const panelSurface = useTemplateRef<HTMLElement>('panel-surface')
 const column = useTemplateRef<HTMLElement>('column')
-const windowIsland = useTemplateRef<HTMLElement>('window-island')
+const windowIslandInstance = useTemplateRef<InstanceType<typeof Dock>>('window-island')
+const windowIsland = computed<HTMLElement | undefined>(() => windowIslandInstance.value?.$el)
 
 const { t } = useI18n()
 /**
@@ -158,7 +163,7 @@ useBackdropSurface(windowIsland, { enabled: shellShown })
 const nativeGlass = isElectronWindow(window) && window.platform === 'darwin'
 const glassBackdrop = computed(() => nativeGlass && !danmaku.value)
 // The danmaku feed starts with its composer folded, because it is mostly read.
-const composerFolded = useLocalStorage('chat-window/danmaku/composer-folded', true)
+const composerFolded = useDeviceSetting(defineDeviceSetting('chat-window', 'danmaku-composer-folded'), true)
 // Fade on hover, which the main window's controls island switches, turns the
 // folded danmaku feed passive: the history only follows new messages, and it
 // fades out and passes clicks through under the cursor. The header and the
@@ -288,15 +293,6 @@ const dockTooltipSide = computed<TooltipContentProps['side']>(() => {
 function openCharacterPage(route: string) {
   void openSettings({ route })
 }
-
-/**
- * The buttons of the island of the window: 52px squares 2px inside it, 2px less round than the island. The island meets
- * the window edge, which would cut a focus ring around a button, so the ring lies inside the button.
- */
-const windowButtonClasses = [
-  'size-13 shrink-0 flex items-center justify-center rounded-[18px] outline-none transition-colors',
-  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary-300',
-]
 
 /** A button of the window. The window island and the dock of the message feed show the same definition. */
 interface WindowControl {
@@ -538,11 +534,6 @@ const resizeCornerLabels = computed<Record<ResizeCorner, string>>(() => ({
   sw: t('tamagotchi.stage.chat-window.resize-corner.sw'),
 }))
 
-interface WindowDelta {
-  deltaX: number
-  deltaY: number
-}
-
 /**
  * A press on a resize handle or the drag handle, in screen pixels, which stay
  * valid while the window moves under the pointer. Pointer capture sends the
@@ -567,8 +558,8 @@ interface HeldPointer {
 /** `undefined` when no handle is held. */
 let heldPointer: HeldPointer | undefined
 
-function holdPointer(event: PointerEvent, direction?: ResizeDirection) {
-  const element = event.currentTarget as HTMLElement
+/** `element` takes the pointer capture. It is the pressed handle, unless a drag region names another element. */
+function holdPointer(event: PointerEvent, direction?: ResizeDirection, element = event.currentTarget as HTMLElement) {
   element.setPointerCapture(event.pointerId)
   heldPointer = {
     element,
@@ -648,26 +639,6 @@ function pointerStillHeld(event: PointerEvent) {
 // A window that loses focus has no press left in it.
 useEventListener(window, 'blur', releasePointer)
 
-/** Keyboard step for the drag handle and the resize corners, in screen pixels. */
-const keyboardStep = 16
-
-/** Moves or resizes the window from the arrow keys, as a pointer drag would. */
-function handleArrowKey(event: KeyboardEvent, applyDelta: (delta: WindowDelta) => unknown) {
-  const step = event.shiftKey ? keyboardStep * 4 : keyboardStep
-  const deltas: Record<string, WindowDelta> = {
-    ArrowLeft: { deltaX: -step, deltaY: 0 },
-    ArrowRight: { deltaX: step, deltaY: 0 },
-    ArrowUp: { deltaX: 0, deltaY: -step },
-    ArrowDown: { deltaX: 0, deltaY: step },
-  }
-  const delta = deltas[event.key]
-  if (!delta)
-    return
-
-  event.preventDefault()
-  void applyDelta(delta)
-}
-
 /**
  * Where the arrow keys put the window. An attached window resists, so the presses add up here, and enough of them take
  * it off. A pause ends the move, as the release of the pointer ends a drag.
@@ -686,6 +657,15 @@ function moveByKeyboard(delta: WindowDelta) {
   endKeyboardMove()
   return moveTo(keyboardPosition)
 }
+
+// The bars and the islands also move the window. See `useChatFloatingDragRegions`.
+const { grabbing } = useChatFloatingDragRegions({
+  root: useTemplateRef<HTMLElement>('content'),
+  held: () => heldPointer !== undefined,
+  start: (press, element) => holdPointer(press, undefined, element),
+  move: moveWithHeldPointer,
+  end: releasePointer,
+})
 
 /** The listeners of the grip, in the window island or in the dock: a drag or the arrow keys move the window. */
 const gripListeners = {
@@ -713,20 +693,21 @@ const gripListeners = {
       -->
       <div
         v-show="contentShown"
-        :class="['absolute inset-0', shellMoving ? 'chat-shell-moving' : '']"
+        ref="content"
+        :class="['absolute inset-0', shellMoving ? 'chat-shell-moving' : '', grabbing ? 'chat-window-grabbing' : '']"
         @keydown.esc="listOpen = false"
       >
         <!--
-          The islands of the column are as wide as the rail of the characters. The window buttons are icons, so they fill
-          their island as the buttons of a `Dock` do: 52px squares 2px inside it. The rail holds avatars, which are
-          heavier, so it leaves them room. Both islands are rounded rectangles with 20px corners.
+          The two islands of the column share one shape: 40px circles 4px inside a column with round ends. The window
+          buttons are a large `Dock`, and the rail holds the avatars. A circle at an end of an island shares its center with
+          the round end, and the hover fill of the grip follows that end.
         -->
         <div
           ref="panel-surface"
           :class="[
             'chat-panel',
-            'absolute inset-y-0 left-16 right-0 rounded-[28px]',
-            characterOnLeft ? '-translate-x-16' : '',
+            'absolute inset-y-0 left-14 right-0 rounded-[28px]',
+            characterOnLeft ? '-translate-x-14' : '',
             columnSlideClasses,
             // macOS draws native glass behind this fill. Other platforms have no glass, so the same 80% fill shows the desktop.
             nativeGlass ? 'bg-white/80 dark:bg-neutral-900/80' : 'bg-neutral-50 dark:bg-neutral-950',
@@ -738,34 +719,32 @@ const gripListeners = {
           ref="column"
           :class="[
             'chat-column',
-            'absolute inset-y-0 z-1 w-14 flex flex-col gap-2',
-            characterOnLeft ? 'left-[calc(100%-3.5rem)]' : 'left-0',
+            'absolute inset-y-0 z-1 w-12 flex flex-col gap-2',
+            characterOnLeft ? 'left-[calc(100%-3rem)]' : 'left-0',
             columnSlideClasses,
           ]"
         >
-          <div
+          <!-- It meets the window edge, which would cut a shadow, so it has none, as the panel. -->
+          <Dock
             ref="window-island"
-            :class="[
-              'flex shrink-0 flex-col items-center rounded-[20px] p-0.5',
-              // The surface of a blurry `Dock`. It meets the window edge, which would cut a shadow, so it has none, as the panel.
-              'bg-neutral-50/80 backdrop-blur-[12px] dark:bg-neutral-800/70',
-            ]"
+            orientation="vertical"
+            size="lg"
+            variant="blurry"
+            :shadow="false"
+            :tooltip-side="columnTooltipSide"
+            :class="['shrink-0']"
           >
-            <Tooltip v-for="item in islandControls" :key="item.key" :label="item.control.label" :side="columnTooltipSide" variant="blurry">
-              <button
-                type="button"
-                :aria-label="item.control.label"
-                :aria-pressed="item.control.pressed"
-                :class="[windowButtonClasses, dockItemClasses('blurry', item.control.pressed)]"
-                @click="item.run"
-              >
-                <ChatPinIcon v-if="item.key === 'pin'" :together="attached" :pressed="item.control.pressed" :class="['size-5']" />
-                <div v-else :class="[item.control.icon, 'size-5']" />
-              </button>
-            </Tooltip>
+            <DockButton
+              v-for="item in islandControls"
+              :key="item.key"
+              v-bind="item.control"
+              @click="item.run"
+            >
+              <ChatPinIcon v-if="item.key === 'pin'" :together="attached" :pressed="item.control.pressed" :class="['size-5']" />
+            </DockButton>
             <!-- The grip sits at the end of the island that faces into the window, as the grip of the Controls Island. -->
             <ChatMoveGrip variant="island" :tooltip-side="columnTooltipSide" v-on="gripListeners" />
-          </div>
+          </Dock>
           <!-- A pick puts the character on the stage at once, and the list shows its conversations. -->
           <CharacterRail
             variant="island"
@@ -784,8 +763,8 @@ const gripListeners = {
           :class="[
             'chat-panel',
             'absolute inset-y-0 right-0 overflow-hidden rounded-[28px]',
-            panelShown ? 'left-16' : 'left-0',
-            panelShown && characterOnLeft ? '-translate-x-16' : '',
+            panelShown ? 'left-14' : 'left-0',
+            panelShown && characterOnLeft ? '-translate-x-14' : '',
             columnSlideClasses,
           ]"
         >
@@ -827,14 +806,17 @@ const gripListeners = {
             <!--
               The conversation opens under two islands, 8px inside the panel: the conversation, which goes back to the
               list, and the buttons of the chat. The conversation island is as wide as its names.
+              The band from the top of the window to the bottom of the islands moves the window, as a title bar. The
+              messages pass under it and stay in view, but it takes the pointer, so they take no click or selection
+              there.
             -->
-            <div v-if="!danmaku" :class="['pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center gap-1.5 p-2 pb-1']">
-              <div :class="['pointer-events-auto mr-auto min-w-0', dockStandIn ? 'opacity-0' : '']">
+            <div v-if="!danmaku" data-window-drag :class="['absolute inset-x-0 top-0 z-30 flex items-center gap-1.5 px-2 pt-2']">
+              <div :class="['mr-auto min-w-0', dockStandIn ? 'opacity-0' : '']">
                 <Dock ref="conversation-island" variant="blurry" size="md" :class="['min-w-0']">
                   <ChatConversationButton layout="names" @click="listOpen = true" />
                 </Dock>
               </div>
-              <div :class="['pointer-events-auto shrink-0', dockStandIn ? 'opacity-0' : '']">
+              <div :class="['shrink-0', dockStandIn ? 'opacity-0' : '']">
                 <Dock ref="chat-island" variant="blurry" size="md">
                   <ChatSpeechMuteButton variant="dock" />
                   <DockButton v-bind="danmakuControl" @click="toggleDanmaku" />
@@ -863,15 +845,17 @@ const gripListeners = {
               <!--
                 The dock stays over the island, so the island can hide under its edge. A dock that stands up draws its
                 shadow on this wrapper, because the clip that turns it into its bar would cut a box shadow.
+                The feed has no band across the top, so a drag from anywhere on its islands moves the window.
               -->
-              <div :class="['relative z-1 min-w-0', verticalDock ? 'drop-shadow-md' : '', dockStandIn ? 'pointer-events-none opacity-0' : '']">
+              <div data-window-drag :class="['relative z-1 min-w-0', verticalDock ? 'drop-shadow-md' : '', dockStandIn ? 'pointer-events-none opacity-0' : '']">
                 <Dock
                   ref="dock"
                   variant="blurry"
                   :orientation="verticalDock ? 'vertical' : 'horizontal'"
                   :tooltip-side="dockTooltipSide"
                   :shadow="!verticalDock"
-                  :class="['pointer-events-auto min-w-0', !verticalDock && dockMirrored ? 'flex-row-reverse' : '']"
+                  :reverse="!verticalDock && dockMirrored"
+                  :class="['pointer-events-auto min-w-0']"
                 >
                   <DockButton v-bind="foldControl" @click="foldChat()" />
                   <ChatMoveGrip variant="dock" :vertical="verticalDock" :tooltip-side="dockTooltipSide" v-on="gripListeners" />
@@ -897,7 +881,7 @@ const gripListeners = {
                 dock that stands up, the island waits until the dock has grown out of its bar. It fades before the dock
                 turns, and buds off the dock again after.
               -->
-              <div :class="['relative z-0 shrink-0 transition-opacity duration-80', dockOpenInTurn === undefined ? '' : 'opacity-0']">
+              <div data-window-drag :class="['relative z-0 shrink-0 transition-opacity duration-80', dockOpenInTurn === undefined ? '' : 'opacity-0']">
                 <TransitionBud :from="verticalDock ? 'top' : dockMirrored ? 'right' : 'left'" :delay="verticalDock ? 160 : 0">
                   <Dock
                     v-if="dockOpen && dockOpenInTurn === undefined"
@@ -993,11 +977,11 @@ const gripListeners = {
 .chat-floating-fold-right-leave-active,
 .chat-floating-fold-left-enter-active,
 .chat-floating-fold-left-leave-active {
-  --fold: 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fold: var(--window-fold);
 
   transition:
     transform var(--fold),
-    opacity 380ms ease;
+    opacity var(--window-fold-duration) ease;
 }
 
 .chat-floating-fold-right-enter-active,
@@ -1014,7 +998,7 @@ const gripListeners = {
 .chat-floating-fold-right-leave-to,
 .chat-floating-fold-left-enter-from,
 .chat-floating-fold-left-leave-to {
-  transform: scale(0.94);
+  transform: scale(var(--window-fold-scale));
   opacity: 0;
 }
 
@@ -1060,14 +1044,14 @@ const gripListeners = {
 
 .chat-floating-fold-right-enter-from .chat-column,
 .chat-floating-fold-right-leave-to .chat-column {
-  translate: calc(100vw - 4rem) 0;
+  translate: calc(100vw - 3.5rem) 0;
   clip-path: inset(100% 0 0 0);
   opacity: 0;
 }
 
 .chat-floating-fold-left-enter-from .chat-column,
 .chat-floating-fold-left-leave-to .chat-column {
-  translate: calc(4rem - 100vw) 0;
+  translate: calc(3.5rem - 100vw) 0;
   clip-path: inset(100% 0 0 0);
   opacity: 0;
 }
@@ -1126,6 +1110,19 @@ const gripListeners = {
 :deep(.chat-composer-tab-leave-to) {
   height: 0;
   opacity: 0;
+}
+
+/* A drag region is a title bar. Its text and images do not select or start a drag of their own. */
+:deep([data-window-drag]),
+:deep([data-window-drag] *) {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* A drag from an island or a control shows a closed hand over every part, also over the buttons with their own cursor. */
+.chat-window-grabbing,
+.chat-window-grabbing :deep(*) {
+  cursor: grabbing !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

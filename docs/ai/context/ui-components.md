@@ -79,9 +79,67 @@ Smooth vertical expand/collapse with height animation and opacity control.
 
 **Slots**: `default`
 
+### MorphIsland
+
+Dynamic Island-style floating container that morphs a single compact pill into an
+expanded card inside a fixed-width outer slot using damped spring transitions
+(`contain: layout style`, `content-visibility: hidden` when collapsed, zero
+horizontal centering drift). Supports translucent `glass` and solid dark `liquid`
+surface treatments.
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `expanded` | `boolean?` | `false` | Whether the island is expanded (`v-model:expanded`) |
+| `variant` | `'glass' \| 'liquid'` | `'glass'` | Surface and spring treatment |
+| `radius` | `number?` | `20` | Constant outer corner radius in pixels |
+| `collapseOnOutsideClick` | `boolean?` | `true` | Collapse when clicking outside while expanded |
+| `collapseOnEscape` | `boolean?` | `true` | Collapse when pressing Escape while expanded |
+
+**Slots**: `trigger`, `default`
+
+**Emits**: `update:expanded`, `collapse`
+
 ---
 
 ## Layout
+
+### Dialog
+
+Centered desktop modal built on Reka UI and `AnimatedContent`. It owns the backdrop overlay, subtle neutral border (`border-neutral-100/80 dark:border-neutral-800/60`), elevation, focus boundary, and accessible title.
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `title` | `string` | *(required)* | Accessible dialog title (visible when `hideTitle` is false) |
+| `hideTitle` | `boolean?` | `true` | Hides the title visually while keeping the accessible name |
+| `size` | `'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| '5xl' \| 'unset'` | `'2xl'` | Width preset |
+| `surface` | `'default' \| 'airy'` | `'default'` | Surface preset (`airy` uses a lighter translucent panel with `backdrop-blur-2xl`) |
+| `padding` | `boolean?` | `true` | Standard `p-6` padding; set `false` for full-bleed layouts |
+| `overlayDim` | `boolean?` | `true` | Dims the backdrop |
+| `overlayBlur` | `boolean?` | `true` | Blurs the backdrop |
+| `instantOpen` | `boolean?` | `false` | Disables open/close animations |
+| `lazyPortal` | `boolean?` | `false` | Mounts portal content only while open |
+| `contentClass` | `string \| string[]?` | — | Extra classes for the content surface |
+| `contentTestId` | `string?` | — | `data-testid` for the content surface |
+
+**v-model**: `boolean`, defaults to `false`.
+**Slots**: `trigger` (optional), `default`.
+**Emits**: `closeAutoFocus(event)`, `openAutoFocus(event)`.
+
+### ResponsiveDialog
+
+Switches between `Dialog` on desktop (`md` and up) and `BottomDrawer` on mobile. Pass `presentation="dialog"` or `presentation="drawer"` to pin one surface when the caller already owns responsive switching.
+
+Includes all `Dialog` props, plus:
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `presentation` | `'responsive' \| 'dialog' \| 'drawer'` | `'responsive'` | Surface mode |
+| `drawerMinimumHeight` | `'content' \| 'half'` | `'content'` | Passed to `BottomDrawer` `minimumHeight` |
+| `drawerScaleBackground` | `boolean?` | `false` | Passed to `BottomDrawer` `scaleBackground` |
+
+**v-model**: `boolean`, defaults to `false`.
+**Slots**: `trigger` (optional), `default`.
+**Emits**: `afterClose()`, `closeAutoFocus(event)`, `openAutoFocus(event)`.
 
 ### Collapsible
 
@@ -215,6 +273,12 @@ starts only on the handle, so action buttons and scrolling do not dismiss it.
 | `title` | `string` | required | Visible and accessible title |
 | `hideTitle` | `boolean` | `false` | Hides the heading visually and preserves the accessible dialog name |
 | `minimumHeight` | `'content' \| 'half'` | `'content'` | Uses content height or at least half of the viewport height |
+| `overlayDim` | `boolean` | `true` | Dims the backdrop behind the drawer |
+| `overlayBlur` | `boolean` | `false` | Blurs the backdrop behind the drawer |
+| `instantOpen` | `boolean` | `false` | Disables open and close animations |
+| `scaleBackground` | `boolean` | `false` | Scales the background viewport while the drawer is open |
+| `contentClass` | `string \| string[]?` | — | Extra classes merged onto the drawer content surface |
+| `contentTestId` | `string?` | — | `data-testid` for the drawer content surface |
 
 Dismiss with the handle, overlay, or Escape. There is no close button.
 
@@ -263,6 +327,7 @@ surface, border, shape, or color styling.
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `icon` | `string?` | — | UnoCSS/Iconify icon class |
+| `iconPosition` | `'start' \| 'end'` | `'start'` | Side of the label for the icon and the loading spinner. Use `end` for an onward arrow, such as an external link |
 | `label` | `string?` | — | Button text |
 | `disabled` | `boolean?` | `false` | Disabled state |
 | `loading` | `boolean?` | `false` | Loading state |
@@ -289,6 +354,24 @@ Includes all `BasicButton` props, plus:
 | `color` | `'neutral' \| 'primary' \| 'cyan' \| 'blue' \| 'green' \| 'lime' \| 'amber' \| 'red' \| 'orange' \| 'purple' \| 'pink'` | `'neutral'` | Wind3 color family; `primary` follows the configured theme hue |
 | `variant` | `'primary' \| 'secondary'` | `'secondary'` | Solid high-emphasis or subtle low-emphasis treatment |
 | `outline` | `boolean?` | `true` | Show the offset outline on hover and keyboard focus |
+
+### ListItemButton
+
+Selectable list row: a title of up to two lines, an optional secondary line, and a trailing mark. Selection shows a
+raised surface and a primary accent bar, unless `accentBar` is off. It is a plain `<button>` that forwards attributes, so a Reka trigger can wrap
+it with `as-child`, for example `<TabsTrigger as-child>`. Use it when a row needs more than one line. `GhostButton`
+keeps its label on one centered line.
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `title` | `string` | *(required)* | Main text, at most two lines |
+| `description` | `string?` | — | Secondary line, for example a date |
+| `selected` | `boolean?` | `false` | Selected surface and accent bar |
+| `accentBar` | `boolean?` | `true` | Accent bar on the selected row. A list that slides one bar between its rows turns it off and draws that bar itself |
+
+**Slots**: `trailing` (for example a `Badge` dot), `description` (replaces the prop, for example a `<time>`), `background` (decoration under the text, without pointer events)
+
+**Exports**: `LIST_ITEM_ACCENT_BAR`, the inset from the row edges, the classes, and the fade time of the accent bar. A list that draws its own sliding bar, for example with a Reka `TabsIndicator`, reads these values so the bar matches the bar of a row.
 
 ### GhostButton
 
@@ -329,13 +412,20 @@ accessible name. Use it inside a Reka UI `TooltipProvider`. Attributes such as
 
 A pill that holds icon buttons, such as the dock of the floating chat and the
 fullscreen island. Its `DockButton` and `DockSeparator` children take their
-size, tooltip side, and tooltip surface from it. The buttons sit with no gap,
-so the space between two icons is the padding of their hover backgrounds.
+size, tooltip side, and tooltip surface from it. The buttons sit with no gap.
+Two items with an icon side by side overlap by 4 px in a `sm` dock, and by 6 px in a `md`
+dock. The items of a `lg` dock do not overlap. Their icons sit closer than their hover shapes.
+
+The dock draws one hover background. It moves to the item under the pointer and
+takes the shape of that item. It slides between items, fades in and out in
+place, and stays on an item whose menu is open (`aria-expanded="true"`). With
+reduced motion, it moves at once.
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `orientation` | `'horizontal' \| 'vertical'?` | `'horizontal'` | Direction of the buttons |
-| `size` | `'sm' \| 'md'?` | `'sm'` | Button size: 28 px or 36 px |
+| `size` | `'sm' \| 'md' \| 'lg'?` | `'sm'` | Button size: 28 px, 36 px, or 40 px. `lg` buttons sit 4 px inside the dock, as the avatars of `CharacterRail` |
+| `reverse` | `boolean?` | `false` | Lays the items out from the end. Use it instead of a reversed flex class, because the overlap follows it |
 | `variant` | `'default' \| 'blurry'?` | `'default'` | Opaque or translucent surface. `blurry` is optional. It lets the background show through, for a dock over the stage |
 | `opacity` | `number?` | `0.8` | Opacity of a `blurry` dock and its tooltips, from 0 to 1. Dark mode uses 0.1 less, as `OverlayButton` does |
 | `blur` | `number?` | `12` | Background blur of a `blurry` dock and its tooltips, in pixels |
@@ -345,20 +435,23 @@ so the space between two icons is the padding of their hover backgrounds.
 
 **Slots**: `default` (`DockButton`, `DockSeparator`, or custom items in a `Tooltip`).
 
-A custom item, such as a drag handle or a name, takes `dockItemClasses(variant, pressed)`.
-It returns the hover background and the icon color of `DockButton`, so the item matches its neighbors.
+A custom item inside a dock, such as a drag handle or a name, takes `data-dock-item` and
+`dockItemColorClasses(variant, pressed)`. Use `data-dock-item="icon"` for an item with an icon, such as a grip. It
+overlaps the items with an icon beside it. Use `data-dock-item="wide"` for an item with text. It does not overlap. The item
+draws no hover background of its own, because the dock draws it.
 
-A custom item that is not round and sits at an end of the dock also takes
-`dockEdgeItemClasses(size, orientation, edge)`. `edge` is the end that the item shows at: `start` is the top of a
-vertical dock or the left of a horizontal dock. The outer corners take half the button size, 14 px or 18 px, so the
-hover background shares the center of the round dock end. The inner corners take 6 px. Make the item at least 6 px
-longer than half a button along the dock.
+An item at an end of the dock can be shorter than a button. Give it the size of a button across the dock, and along the
+dock half a button plus 6 px. Its hover background follows the round end of the dock.
+
+An item outside a dock, for example a button of an island with its own surface, takes
+`dockItemClasses(variant, pressed)`. It returns the hover background and the icon color of `DockButton`.
 
 ### DockButton
 
 Round icon button of a `Dock`. Its `label` is the accessible name and the
 tooltip. A toggle that is on shows only a theme-color icon, with no background.
-A hover shows the same neutral background on every button. On a `blurry`
+A hover shows the same neutral background on every button. Inside a dock, the
+dock draws it. On a `blurry`
 dock, icons at rest have the colors of the Controls Island icons. Attributes such as
 `class` and listeners go to the button, so it can be the trigger of a
 `DropdownMenu`. Outside a `Dock`, it uses the `Dock` defaults.
@@ -979,6 +1072,7 @@ Dynamic string list with add/remove.
 | `description` | `string?` | — | Helper text |
 | `name` | `string?` | — | Input name |
 | `valuePlaceholder` | `string?` | — | Value placeholder |
+| `valuePrefix` | `string?` | — | Text before each field, outside it, for example `/`. It only shows. The `v-model` values hold no prefix. |
 | `required` | `boolean?` | — | Required |
 | `inputClass` | `string?` | — | Custom input class |
 

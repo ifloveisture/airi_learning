@@ -95,6 +95,7 @@ export default defineConfig({
     ],
   },
   resolve: {
+    dedupe: ['vue-router'],
     alias: {
       '@proj-airi/server-sdk': resolve(join(import.meta.dirname, '..', '..', 'packages', 'server-sdk', 'src')),
       '@proj-airi/i18n': resolve(join(import.meta.dirname, '..', '..', 'packages', 'i18n', 'src')),
@@ -139,10 +140,24 @@ export default defineConfig({
     manifest: true,
     rolldownOptions: {
       output: {
+        codeSplitting: {
+          groups: [
+            {
+              // Keep startup dependencies out of the entry map to stay below the 25 MiB Cloudflare asset limit.
+              // Group by package or npm scope after the last node_modules segment in pnpm paths.
+              debugName: 'startup-dependencies',
+              tags: ['$initial'],
+              test: /\/node_modules\//,
+              name: id => id.split('/node_modules/').at(-1)?.split('/')[0] ?? null,
+              // Leave smaller groups to automatic splitting to limit startup requests.
+              minSize: 128 * 1024,
+            },
+          ],
+        },
         chunkFileNames: (chunkInfo) => {
           const containsAnalyticsModule = chunkInfo.moduleIds.some((moduleId) => {
             const normalizedModuleId = moduleId.replaceAll('\\', '/').toLowerCase()
-            return ['analytics', 'openpanel', 'posthog'].some(name => normalizedModuleId.includes(name))
+            return ['analytics', 'posthog'].some(name => normalizedModuleId.includes(name))
           })
 
           // Only analytics/provider chunks receive the manual neutral mapping;

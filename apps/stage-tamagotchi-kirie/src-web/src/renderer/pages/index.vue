@@ -11,7 +11,7 @@ import {
   useHostRelativeMouse,
 } from '@proj-airi/stage-host-context'
 import { useModelStore, useThreeSceneIsTransparentAtPoint } from '@proj-airi/stage-ui-three'
-import { HearingStatus, HoloCoupon } from '@proj-airi/stage-ui/components'
+import { HearingStatus } from '@proj-airi/stage-ui/components'
 import {
   createEmptyModelSettingsRuntimeSnapshot,
   resolveComponentStateToRuntimePhase,
@@ -371,11 +371,14 @@ const cursorPosition = computed(() => ({
 
 <template>
   <div
-    max-h="[100vh]"
-    max-w="[100vw]"
-    flex="~ col"
-    relative z-2 h-full overflow-hidden rounded-xl
-    transition="opacity duration-500 ease-in-out"
+    :class="[
+      'relative z-2',
+      'h-full max-h-[100vh] max-w-[100vw]',
+      'flex flex-col',
+      'overflow-hidden',
+      'rounded-xl',
+      'transition-opacity duration-500 ease-in-out',
+    ]"
   >
     <div v-show="!settingsStore.streamerMode" ref="hearingStatusElement" :class="['absolute bottom-3 left-1/2 z-30 flex w-fit -translate-x-1/2 flex-col items-center gap-2']">
       <HearingStatus align="center" />
@@ -401,15 +404,14 @@ const cursorPosition = computed(() => ({
         <WidgetStage
           ref="widgetStageRef"
           v-model:state="componentStateStage"
-          h-full w-full
-          flex-1
+          class="h-full w-full flex-1"
           :cursor-position="cursorPosition"
           :paused="stagePaused"
           @error="handleStageRenderError"
           @reset="handleStageReset"
           @select-avatar-model="openSettings({ route: '/settings/models' })"
+          @manage-characters="openSettings({ route: '/settings/airi-card' })"
         />
-        <HoloCoupon />
         <ControlsIslandRoot :frozen="controlsIslandInteractionActive">
           <ControlsIsland
             ref="controlsIslandRef"

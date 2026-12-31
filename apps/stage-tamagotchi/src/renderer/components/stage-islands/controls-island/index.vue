@@ -9,7 +9,7 @@ import { HearingConfigDialog } from '@proj-airi/stage-ui/components'
 import { backdropSurfaceHostKey, useBackdropSurface } from '@proj-airi/stage-ui/composables/backdrop-surface'
 import { useInboxStore } from '@proj-airi/stage-ui/stores/inbox'
 import { useSettings, useSettingsAudioDevice } from '@proj-airi/stage-ui/stores/settings'
-import { Badge, Dock, DockButton, dockEdgeItemClasses, dockItemClasses, Tooltip } from '@proj-airi/ui'
+import { Badge, Dock, DockButton, dockItemColorClasses, Tooltip } from '@proj-airi/ui'
 import { useFocusWithin, useMouseInElement, useMousePressed } from '@vueuse/core'
 import { storeToRefs } from 'pinia'
 import { computed, inject, onScopeDispose, reactive, ref, useTemplateRef, watch } from 'vue'
@@ -23,9 +23,11 @@ import {
   electronCenterMainWindow,
   electronControlsMenuOpen,
   electronMainWindowRefreshUnread,
+  electronOpenAnnouncements,
   electronStartDraggingWindow,
   electronWindowSetAlwaysOnTop,
 } from '../../../../shared/eventa'
+import { useDesktopAnnouncements } from '../../../composables/use-desktop-announcements'
 import { isControlsIslandConcealed } from './controls-island-visibility'
 import { useControlsIslandPlacement } from './use-controls-island-placement'
 import { useControlsIslandSignIn } from './use-controls-island-sign-in'
@@ -75,9 +77,28 @@ const openMenuWindow = useElectronEventaInvoke(electronControlsMenuOpen)
 const centerMainWindow = useElectronEventaInvoke(electronCenterMainWindow)
 const { signingIn, signIn } = useControlsIslandSignIn()
 
-// Unread Notifications are in the menu. The dot on the more button tells the user to open it.
+// Unread Notifications and unread announcements are in the menu. The dot on the more button tells the user to open it.
 const inbox = useInboxStore()
 const { unread } = storeToRefs(inbox)
+const { announcements, hasUnread: announcementsUnread, nextAutoOpenAnnouncement, markAutoOpenDismissed } = useDesktopAnnouncements()
+
+// An operator can mark an urgent announcement to open by itself on desktop. The main window opens it once, and records
+// that it did, so a later read refresh or restart does not open it again. Other announcements wait for the app menu.
+// When several announcements ask at once, one window opens on the first, and the others wait in its list with a dot.
+// They are all recorded first, so the watcher does not run again for each one and race the window that is opening.
+const openAnnouncementsWindow = useElectronEventaInvoke(electronOpenAnnouncements)
+watch(() => nextAutoOpenAnnouncement.value?.id, async (id) => {
+  if (!id)
+    return
+  markAutoOpenDismissed(announcements.value.filter(item => item.autoOpen).map(item => item.id))
+  try {
+    // The window selects the announcement that opened it, which is not always the first in the list.
+    await openAnnouncementsWindow({ announcementId: id })
+  }
+  catch (error) {
+    console.error('Failed to open the announcements window:', errorMessageFrom(error))
+  }
+}, { immediate: true })
 
 async function openAppMenu() {
   const button = islandElement.value?.querySelector<HTMLElement>('[aria-haspopup="menu"]')
@@ -233,11 +254,9 @@ const iconClass = computed(() => dockSize.value === 'sm' ? 'size-4' : 'size-5')
 // The tooltips open into the window, away from the screen corner that the Island docks to.
 const tooltipSide = computed(() => isLeft.value ? 'right' : 'left')
 
-// The grip is shorter than it is wide, and it sits at the end of the dock that faces into the window.
-const gripClasses = computed(() => [
-  dockSize.value === 'sm' ? 'h-5 w-7' : 'h-6 w-9',
-  dockEdgeItemClasses(dockSize.value, 'vertical', isTop.value ? 'end' : 'start'),
-])
+// The grip sits at the end of the dock that faces into the window. It is as wide as a button and shorter, and the dock
+// draws its hover fill along the round end.
+const gripClasses = computed(() => dockSize.value === 'sm' ? 'h-5 w-7' : 'h-6 w-9')
 
 const islandPositionClasses = computed(() => [
   isTop.value ? 'top-2' : 'bottom-2',
@@ -282,7 +301,7 @@ const startDraggingWindow = linuxWindow ? undefined : defineInvoke(context.value
   >
     <!--
       The Island is a vertical blurry dock, as the dock of the floating chat. The grip sits at the end that faces into
-      the window, so `flex-col-reverse` overrides the column of the dock at the top of the screen.
+      the window, so the dock lays its items out from the end at the top of the screen.
     -->
     <Dock
       ref="dock"
@@ -292,11 +311,12 @@ const startDraggingWindow = linuxWindow ? undefined : defineInvoke(context.value
       :size="dockSize"
       :tooltip-side="tooltipSide"
       :register-surface="registerTooltipSurface"
-      :class="[isTop ? 'flex-col-reverse!' : '']"
+      :reverse="isTop"
     >
       <!--
-        The grip moves the window. It has the hover background of the dock buttons. Its dots are one step quieter than
-        the icons of the buttons: lighter in light mode, and darker in dark mode.
+        The grip moves the window. It takes the hover background of the dock, as the buttons do, and overlaps the
+        button beside it. Its dots are one step quieter than the icons of the buttons: lighter in light mode, and darker
+        in dark mode.
       -->
       <Tooltip
         :label="t('tamagotchi.stage.controls-island.drag-to-move-window')"
@@ -306,11 +326,12 @@ const startDraggingWindow = linuxWindow ? undefined : defineInvoke(context.value
       >
         <div
           data-testid="controls-island-grip"
+          data-dock-item="icon"
           :aria-label="t('tamagotchi.stage.controls-island.drag-to-move-window')"
           :class="[
             gripClasses,
-            'shrink-0 flex cursor-move items-center justify-center transition-colors',
-            dockItemClasses('blurry'),
+            'shrink-0 flex cursor-move items-center justify-center rounded-full',
+            dockItemColorClasses('blurry'),
             { 'drag-region': linuxWindow },
           ]"
           @mousedown="startDraggingWindow?.()"
@@ -349,7 +370,7 @@ const startDraggingWindow = linuxWindow ? undefined : defineInvoke(context.value
       >
         <span :class="['i-mingcute:more-1-line', iconClass]" />
         <Badge
-          v-if="unread > 0"
+          v-if="unread > 0 || announcementsUnread"
           dot
           data-testid="controls-island-notifications-dot"
           :class="['pointer-events-none absolute right-1 top-1 ring-2 ring-neutral-50 dark:ring-neutral-800']"

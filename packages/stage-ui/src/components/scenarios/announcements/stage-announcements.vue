@@ -1,28 +1,70 @@
 <script setup lang="ts">
-import type { AnnouncementClient } from '../../../composables/announcements'
+import type { AnnouncementClient, AnnouncementContent } from '../../../composables/announcements'
 
-import { BasicButton, BottomDrawer, IconButton } from '@proj-airi/ui'
-import { PopoverClose, PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui'
-import { ref, watch } from 'vue'
+import { Badge, BasicButton, Button, IconButton, ResponsiveDialog } from '@proj-airi/ui'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import AnnouncementCarousel from './announcement-carousel.vue'
+import AnnouncementBoard from './announcement-board.vue'
+import AnnouncementWatermark from './announcement-watermark.vue'
 
-import { useAnnouncements } from '../../../composables/announcements'
+import { useAnnouncementReadState, useAnnouncements } from '../../../composables/announcements'
+import { useAnalytics } from '../../../composables/use-analytics'
+import { useAuthStore } from '../../../stores/auth'
 
 const props = withDefaults(defineProps<{
   /** Target client surface queried from Cloud. @default 'web' */
   client?: AnnouncementClient
-  /** Drawer mode opens a mobile bottom sheet from a header trigger. Popover mode floats over the desktop stage. @default 'popover' */
-  presentation?: 'popover' | 'drawer'
-}>(), { client: 'web', presentation: 'popover' })
+  /** Optional SemVer client version forwarded to Cloud (`null` pauses until resolved). */
+  clientVersion?: string | null
+  /** Drawer mode opens a mobile bottom sheet. Modal mode opens a centered desktop dialog. @default 'modal' */
+  presentation?: 'modal' | 'drawer'
+  /** Hides the built-in trigger button when a parent menu owns opening the drawer or modal. @default false */
+  hideTrigger?: boolean
+  /** Displays a back button in the drawer header to return to the calling menu. @default false */
+  showBack?: boolean
+  /** Pauses automatic opening while a sibling menu or modal owns focus. @default false */
+  suppressAutoOpen?: boolean
+}>(), {
+  client: 'web',
+  presentation: 'modal',
+  hideTrigger: false,
+  showBack: false,
+  suppressAutoOpen: false,
+})
+
+const emit = defineEmits<{
+  /** The user asked to return to the menu that opened this drawer. */
+  back: []
+  /** The drawer close animation finished. A caller can open the next panel now. */
+  afterClose: []
+  /** Reports active count and unread flag so a host menu can render an entry without duplicating polling. */
+  stateChange: [state: { count: number, hasUnread: boolean }]
+}>()
 
 const { locale, t } = useI18n()
-const { announcements } = useAnnouncements(() => props.client, locale)
+const auth = useAuthStore()
+const {
+  trackAnnouncementViewed,
+  trackAnnouncementActionClicked,
+} = useAnalytics()
+const { announcements } = useAnnouncements(() => props.client, locale, {
+  clientVersion: () => props.clientVersion,
+})
+const { unreadAnnouncements, hasUnread, nextAutoOpenAnnouncement, markSeen, markAutoOpenDismissed } = useAnnouncementReadState(announcements, {
+  signedIn: () => auth.isAuthenticated && auth.hasCredentials,
+  accountId: () => auth.user?.id ?? '',
+})
 const open = defineModel<boolean>('open', { default: false })
 const selectedId = ref('')
-// Keep a keyboard-opened reading session paused, including focus on the close button.
-const keyboardOpened = ref(false)
+const unreadIds = computed(() => new Set(unreadAnnouncements.value.map(item => item.id)))
+
+const viewedInSession = new Set<string>()
+let pendingOpenTrigger: 'auto' | 'manual' = 'manual'
+
+watch([() => announcements.value.length, hasUnread], ([count, unread]) => {
+  emit('stateChange', { count, hasUnread: unread })
+}, { immediate: true })
 
 watch(announcements, (items) => {
   if (items.length === 0) {
@@ -30,171 +72,193 @@ watch(announcements, (items) => {
     selectedId.value = ''
   }
 })
+
+watch([nextAutoOpenAnnouncement, () => props.suppressAutoOpen], ([candidate, suppressed]) => {
+  if (!candidate || suppressed || open.value)
+    return
+  pendingOpenTrigger = 'auto'
+  selectedId.value = candidate.id
+  open.value = true
+}, { immediate: true })
+
+watch([open, selectedId, announcements], ([isOpen, currentId, items], previous) => {
+  const wasOpen = previous?.[0] ?? false
+  if (isOpen) {
+    const visible = items.find(item => item.id === currentId) ?? items[0]
+    if (!visible)
+      return
+    let trigger: 'auto' | 'manual' | 'switch' = 'switch'
+    if (!wasOpen) {
+      viewedInSession.clear()
+      trigger = pendingOpenTrigger
+      pendingOpenTrigger = 'manual'
+    }
+    markSeen(visible.id)
+    if (!viewedInSession.has(visible.id)) {
+      viewedInSession.add(visible.id)
+      trackAnnouncementViewed({
+        announcement_id: visible.id,
+        client: props.client,
+        surface: props.presentation,
+        trigger,
+      })
+    }
+    return
+  }
+  if (wasOpen) {
+    viewedInSession.clear()
+    pendingOpenTrigger = 'manual'
+    markAutoOpenDismissed(items.filter(item => item.autoOpen).map(item => item.id))
+  }
+}, { immediate: true })
+
+function handleActionClick(item: AnnouncementContent) {
+  trackAnnouncementActionClicked({
+    announcement_id: item.id,
+    client: props.client,
+    surface: props.presentation,
+  })
+}
+
+const modalSizeClass = computed(() => (
+  announcements.value.length > 1
+    ? 'h-[min(560px,calc(100dvh-4rem))] w-[min(860px,calc(100vw-3rem))]'
+    : 'min-h-[min(340px,calc(100dvh-4rem))] max-h-[min(600px,calc(100dvh-4rem))] w-[min(580px,calc(100vw-3rem))]'
+))
 </script>
 
 <template>
-  <!-- Mobile Web: header bell trigger + native BottomDrawer so the character stays visible above. -->
-  <div v-if="announcements.length && presentation === 'drawer'" :class="['pointer-events-auto inline-flex']">
-    <BottomDrawer v-model="open" :title="t('stage.announcements.title')" hide-title>
-      <template #trigger>
+  <!-- Mobile Web: native BottomDrawer via ResponsiveDialog so the character stays visible above. -->
+  <div
+    v-if="announcements.length && presentation === 'drawer'"
+    :class="hideTrigger ? undefined : ['pointer-events-auto inline-flex']"
+  >
+    <ResponsiveDialog
+      v-model="open"
+      presentation="drawer"
+      :title="t('stage.announcements.title')"
+      drawer-minimum-height="half"
+      hide-title
+      @after-close="emit('afterClose')"
+    >
+      <template v-if="!hideTrigger" #trigger>
         <BasicButton
           size="unset"
           data-testid="announcements-trigger"
           :aria-label="t('stage.announcements.open')"
           :title="t('stage.announcements.open')"
           :class="[
-            'size-11 shrink-0 rounded-full backdrop-blur-md',
-            'bg-neutral-50/70 text-neutral-600 dark:bg-neutral-900/70 dark:text-neutral-300',
+            'relative size-10 rounded-full shadow-sm backdrop-blur-md',
+            'bg-neutral-50/80 text-neutral-700 hover:bg-neutral-100/90 hover:text-primary-600',
+            'dark:bg-neutral-800/80 dark:text-neutral-200 dark:hover:bg-neutral-800 dark:hover:text-primary-300',
             'focus-visible:outline-2 focus-visible:outline-primary-500',
           ]"
         >
-          <span aria-hidden="true" :class="['i-solar:bell-outline size-6']" />
+          <span aria-hidden="true" :class="['i-mingcute:announcement-line size-5']" />
+          <Badge
+            v-if="hasUnread"
+            dot
+            data-testid="announcements-unread-dot"
+            :class="['pointer-events-none absolute right-2 top-2 ring-2 ring-white/90 dark:ring-neutral-900/90']"
+          />
         </BasicButton>
       </template>
-      <AnnouncementCarousel
+      <AnnouncementBoard
         v-model:selected-id="selectedId"
         :items="announcements"
+        :unread-ids="unreadIds"
         surface="drawer"
-      />
-    </BottomDrawer>
+        @action-click="handleActionClick"
+      >
+        <template v-if="showBack" #leading>
+          <IconButton
+            data-testid="announcements-back"
+            :aria-label="t('stage.mobile-tools.menu')"
+            :title="t('stage.mobile-tools.menu')"
+            :class="[
+              '-ml-1.5 size-8 rounded-full text-neutral-500',
+              'hover:bg-neutral-200/70 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white',
+              'focus-visible:outline-2 focus-visible:outline-primary-400',
+            ]"
+            @click="emit('back')"
+          >
+            <span aria-hidden="true" :class="['i-mingcute:left-line size-5']" />
+          </IconButton>
+        </template>
+      </AnnouncementBoard>
+    </ResponsiveDialog>
   </div>
 
-  <!-- Desktop Web: translucent frosted glass bell and floating popover over the stage. -->
-  <Teleport v-else-if="announcements.length" to="body">
-    <div :class="['pointer-events-auto fixed bottom-10 left-6 z-50']">
-      <PopoverRoot v-model:open="open">
-        <PopoverTrigger as-child @click="keyboardOpened = $event.detail === 0">
-          <BasicButton
-            size="unset"
-            data-testid="announcements-trigger"
-            :aria-label="t('stage.announcements.open')"
-            :title="t('stage.announcements.open')"
-            :class="[
-              'announcement-trigger size-11 rounded-full shadow-sm backdrop-blur-xl',
-              'bg-white/75 text-neutral-700 hover:bg-white/90',
-              'dark:bg-neutral-900/75 dark:text-neutral-200 dark:hover:bg-neutral-900/90',
-              'ring-1 ring-white/60 dark:ring-white/10',
-              'focus-visible:outline-2 focus-visible:outline-primary-500',
-            ]"
-          >
-            <span aria-hidden="true" :class="['i-solar:bell-outline size-5']" />
-          </BasicButton>
-        </PopoverTrigger>
-        <PopoverPortal>
-          <PopoverContent
-            side="top"
-            align="start"
-            :side-offset="12"
-            :aria-label="t('stage.announcements.title')"
-            :class="[
-              'announcement-island relative z-60 w-108 max-w-[calc(100vw-3rem)] rounded-[28px] outline-none',
-              'bg-white/72 shadow-[0_12px_40px_rgba(15,23,42,0.08)] ring-1 ring-white/70 backdrop-blur-2xl',
-              'dark:bg-neutral-900/72 dark:shadow-[0_12px_40px_rgba(0,0,0,0.45)] dark:ring-white/10',
-            ]"
-          >
-            <PopoverClose as-child>
-              <IconButton
-                :aria-label="t('stage.announcements.close')"
-                :title="t('stage.announcements.close')"
-                :class="[
-                  'announcement-close absolute right-3 top-3 z-30 size-8 rounded-full backdrop-blur-md',
-                  'bg-white/70 text-neutral-500 hover:bg-white/95 hover:text-neutral-900',
-                  'dark:bg-neutral-900/75 dark:text-neutral-400 dark:hover:bg-neutral-800/95 dark:hover:text-white',
-                  'focus-visible:outline-2 focus-visible:outline-primary-500',
-                ]"
-              >
-                <span aria-hidden="true" :class="['i-solar:close-circle-linear size-5']" />
-              </IconButton>
-            </PopoverClose>
-            <div :class="['announcement-content max-h-[var(--reka-popover-content-available-height)] overflow-y-auto rounded-[28px]']">
-              <AnnouncementCarousel
-                v-model:selected-id="selectedId"
-                :items="announcements"
-                surface="floating"
-                :paused="keyboardOpened"
-              />
-            </div>
-          </PopoverContent>
-        </PopoverPortal>
-      </PopoverRoot>
-    </div>
-  </Teleport>
+  <!-- Desktop Web: airy ResponsiveDialog, with an optional floating trigger when no parent menu owns it. -->
+  <template v-else-if="announcements.length">
+    <Teleport v-if="!hideTrigger" to="body">
+      <div :class="['pointer-events-auto fixed bottom-10 left-6 z-50']">
+        <Button
+          shape="circle"
+          color="neutral"
+          variant="secondary"
+          size="unset"
+          data-testid="announcements-trigger"
+          :aria-label="t('stage.announcements.open')"
+          :title="t('stage.announcements.open')"
+          :class="[
+            'relative size-11 shadow-sm backdrop-blur-md',
+            'bg-neutral-50/80 text-neutral-700 hover:bg-neutral-100/90 hover:text-primary-600',
+            'dark:bg-neutral-800/80 dark:text-neutral-200 dark:hover:bg-neutral-800 dark:hover:text-primary-300',
+          ]"
+          @click="open = true"
+        >
+          <span aria-hidden="true" :class="['i-mingcute:announcement-line size-5']" />
+          <Badge
+            v-if="hasUnread"
+            dot
+            data-testid="announcements-unread-dot"
+            :class="['pointer-events-none absolute right-2 top-2 ring-2 ring-white/90 dark:ring-neutral-900/90']"
+          />
+        </Button>
+      </div>
+    </Teleport>
+
+    <ResponsiveDialog
+      v-model="open"
+      presentation="dialog"
+      :title="t('stage.announcements.title')"
+      size="unset"
+      surface="airy"
+      :padding="false"
+      content-test-id="announcements-modal"
+      :content-class="modalSizeClass"
+    >
+      <!-- Oversized faded watermark icon anchored in the bottom-left corner, matching AIRI's card motif. -->
+      <AnnouncementWatermark side="start" />
+
+      <header :class="['relative z-1 flex shrink-0 items-center justify-between gap-4 px-4 pt-3.5 pb-2']">
+        <span :class="['pl-2.5 font-sans-rounded text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-50']">
+          {{ t('stage.announcements.title') }}
+        </span>
+        <IconButton
+          :aria-label="t('stage.announcements.close')"
+          :title="t('stage.announcements.close')"
+          :class="[
+            'size-7 rounded-full text-neutral-500',
+            'hover:bg-neutral-200/70 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white',
+            'focus-visible:outline-2 focus-visible:outline-primary-400',
+          ]"
+          @click="open = false"
+        >
+          <span aria-hidden="true" :class="['i-mingcute:close-line size-4']" />
+        </IconButton>
+      </header>
+
+      <div :class="['relative z-1 min-h-0 flex flex-1 flex-col overflow-hidden']">
+        <AnnouncementBoard
+          v-model:selected-id="selectedId"
+          :items="announcements"
+          :unread-ids="unreadIds"
+          surface="modal"
+          @action-click="handleActionClick"
+        />
+      </div>
+    </ResponsiveDialog>
+  </template>
 </template>
-
-<style>
-.announcement-trigger {
-  opacity: 1;
-  transition: opacity 100ms ease 180ms;
-}
-
-.announcement-trigger[data-state='open'] {
-  opacity: 0;
-  transition-delay: 0ms;
-}
-
-/* Reka places scoped attributes on its positioning wrapper. Component-owned
-   classes target the portaled card itself. Reka owns presence and the exit
-   animation. Its anchor dimensions map the collapsed clip to the bell without scaling card content. */
-.announcement-island {
-  --island-shift: calc(var(--reka-popover-trigger-height) + 12px);
-  --island-top: calc(100% - var(--reka-popover-trigger-height));
-  --island-bottom: 0px;
-  --island-left: 0px;
-  --island-right: calc(100% - var(--reka-popover-trigger-width));
-}
-
-.announcement-island[data-state='open'] {
-  animation: announcement-expand 440ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
-
-.announcement-island[data-state='closed'] {
-  pointer-events: none;
-  animation: announcement-collapse 260ms cubic-bezier(0.4, 0, 0.8, 0.2) forwards;
-}
-
-.announcement-island[data-state='open'] .announcement-content,
-.announcement-island[data-state='open'] .announcement-close {
-  animation: announcement-reveal 280ms ease-out 100ms backwards;
-}
-
-.announcement-island[data-state='closed'] .announcement-content,
-.announcement-island[data-state='closed'] .announcement-close {
-  animation: announcement-reveal 120ms ease-in reverse forwards;
-}
-
-@keyframes announcement-expand {
-  from {
-    clip-path: inset(var(--island-top) var(--island-right) var(--island-bottom) var(--island-left) round calc(var(--reka-popover-trigger-height) / 2));
-    transform: translateY(var(--island-shift));
-  }
-  to {
-    clip-path: inset(0 round 28px);
-    transform: translateY(0);
-  }
-}
-
-@keyframes announcement-collapse {
-  from {
-    clip-path: inset(0 round 28px);
-    transform: translateY(0);
-  }
-  to {
-    clip-path: inset(var(--island-top) var(--island-right) var(--island-bottom) var(--island-left) round calc(var(--reka-popover-trigger-height) / 2));
-    transform: translateY(var(--island-shift));
-  }
-}
-
-@keyframes announcement-reveal {
-  from { opacity: 0; filter: blur(4px); }
-  to { opacity: 1; filter: blur(0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .announcement-trigger { transition: none; }
-  .announcement-island[data-state],
-  .announcement-island[data-state] .announcement-content,
-  .announcement-island[data-state] .announcement-close {
-    animation: none;
-  }
-}
-</style>

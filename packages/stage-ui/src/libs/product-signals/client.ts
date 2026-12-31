@@ -1,7 +1,5 @@
 import type { AboutBuildInfo } from '../../components/scenarios/about/types'
 
-import { isEnvTruthy } from '@proj-airi/stage-shared'
-
 /**
  * Request headers that carry the current analytics identity of each provider to the API.
  *
@@ -23,6 +21,8 @@ export interface AnalyticsAdapter {
   getIdentityHeaders: () => AnalyticsIdentityHeaders | null
   identify: (userId: string) => void
   registerBuildInfo: (buildInfo: AboutBuildInfo) => void
+  /** Registers or clears the active feature flag keys attached as a session super property. */
+  registerFeatureFlags: (flags: readonly string[] | null) => void
   resetIdentity: () => void
   setCaptureEnabled: (enabled: boolean) => boolean
 }
@@ -64,6 +64,8 @@ export class AnalyticsClient {
   private identityPending = false
   /** Account of the latest identity call. A provider that loads later starts with it. */
   private userId: string | null = null
+  /** Latest resolved active feature flags (`null` before resolution or after reset). */
+  private featureFlags: readonly string[] | null = null
   private loadPromise: Promise<boolean> | undefined
   private loadState: LoadState = 'idle'
   private readonly pendingOperations: PendingOperation[] = []
@@ -132,6 +134,18 @@ export class AnalyticsClient {
       this.enqueue({ kind: 'register-build-info', buildInfo })
   }
 
+  /**
+   * Stores the latest resolved active feature flags and forwards them to the active adapter.
+   * Passing `null` clears the super property (for example during an account transition).
+   * When capture is disabled and the adapter has not loaded, nothing is sent or loaded.
+   */
+  registerFeatureFlags(flags: readonly string[] | null): void {
+    const normalized = flags ? [...new Set(flags)].sort() : null
+    this.featureFlags = normalized
+    if (this.adapter)
+      this.adapter.registerFeatureFlags(normalized)
+  }
+
   identify(userId: string): void {
     this.userId = userId
     if (this.adapter)
@@ -188,6 +202,9 @@ export class AnalyticsClient {
       .then((adapter) => {
         this.adapter = adapter
         this.loadState = 'ready'
+        // Always sync the current state (including `null`) so persisted super properties
+        // from an earlier run are cleared before queued events flush.
+        this.adapter.registerFeatureFlags(this.featureFlags)
         this.flush()
         return true
       })
@@ -244,8 +261,12 @@ export function configureAnalyticsAdapter(loader: AnalyticsAdapterLoader): void 
   adapterLoader = loader
 }
 
+/**
+ * A local dev build sends no product events. Every other build sends them, whatever its deployment.
+ * The `app_deployment` property only tells the deployments apart in reports.
+ */
 export function isAnalyticsAvailableInBuild(): boolean {
-  return isEnvTruthy(import.meta.env.VITE_ENABLE_ANALYTICS)
+  return !import.meta.env.DEV
 }
 
 export function enableAnalyticsCapture(): boolean {
@@ -280,6 +301,10 @@ export function identifyAnalyticsUser(userId: string): void {
 
 export function registerAnalyticsBuildInfo(buildInfo: AboutBuildInfo): void {
   analyticsClient.registerBuildInfo(buildInfo)
+}
+
+export function registerAnalyticsFeatureFlags(flags: readonly string[] | null): void {
+  analyticsClient.registerFeatureFlags(flags)
 }
 
 export function resetAnalyticsIdentity(): void {
