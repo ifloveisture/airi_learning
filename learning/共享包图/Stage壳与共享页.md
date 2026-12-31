@@ -1,14 +1,16 @@
 # Stage 壳与共享页
 
+本篇说明多端共用的业务核、布局组件、共享设置页和跨端小工具。读完可了解 `stage-ui`、`stage-layouts`、`stage-pages`、`stage-shared` 的分工，以及改聊天、角色、Provider、听写、形象业务为何常落到 `stage-ui`。
+
 ## 定位
 
 > **主体包教材。** 配合 [角色对话](../角色对话/) / [语音交互](../语音交互/) / [舞台呈现](../舞台呈现/) 读。
-> 先修：[整体架构](../整体架构.md)。不要把本文当全库入门首页。
+> 前置：[整体架构](../整体架构.md)。本文不是全库入门首页。
 
-多端共用的**业务核 / 布局组件 / 共享设置页 / 跨端小工具**。改聊天、角色、Provider、听写、形象业务，十有八九落在 `stage-ui`（及渲染包）。
-你不改包源码时：端壳挂载 + 从约定 `exports` import。挂载细节属**端壳后置**，见下文第 1 节短链。
+多端共用的**业务核 / 布局组件 / 共享设置页 / 跨端小工具**。改聊天、角色、Provider、听写、形象业务，多数落在 `stage-ui`（及渲染包）。
+不改包源码时：端壳挂载 + 从约定 `exports` import。挂载细节属**端壳后置**，见下文第 1 节短链。
 
-## 能力（先记三句）
+## 能力
 
 | 包 | 满足什么 |
 |----|----------|
@@ -64,7 +66,7 @@ import { useBackgroundStore } from '@proj-airi/stage-layouts/stores/background'
 
 ### 3. 用 stage-ui 的业务能力
 
-按子路径 import（不要假设只有一个桶导出）：
+按子路径 import（不假设只有一个桶导出）：
 
 ```ts
 import { useChatOrchestratorStore } from '@proj-airi/stage-ui/stores/chat'
@@ -87,7 +89,7 @@ import { useProvidersStore } from '@proj-airi/stage-ui/stores/providers'
 
 ### 4. stage-shared
 
-跨端小工具（auth 辅助、快捷键、Godot、WebGPU 等）。端或 `stage-ui` 会依赖它；**你新增业务 store 不要塞进 shared**。
+跨端小工具（auth 辅助、快捷键、Godot、WebGPU 等）。端或 `stage-ui` 会依赖它；新增业务 store 不放入 shared。
 
 **无响应超时**（`src/request-timeout.ts` → `fetchWithResponseTimeout`）：
 

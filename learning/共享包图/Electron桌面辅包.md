@@ -1,6 +1,8 @@
 # Electron 桌面辅包
 
-> **端壳 · 包图。** 先修：[桌宠宿主](../多端应用/桌宠端/桌宠宿主.md)。
+本篇说明桌宠端 IPC 契约、VueUse 风格助手、屏捕和原生 glass 辅包。读完可了解业务事件名真源在应用 `shared/eventa/`，通用 Electron 能力在这些辅包。网页上没法演示。
+
+> **端壳 · 包图。** 前置：[桌宠宿主](../多端应用/桌宠端/桌宠宿主.md)。
 > IPC 契约、VueUse 风格助手、屏捕、原生 glass。网页上没法演示。
 
 ## 能力
@@ -12,16 +14,16 @@
 | `electron-screen-capture` | 屏捕 |
 | `electron-native-backdrop` | 原生 glass |
 
-## 先建立心智
+## 结构
 
 ```text
 业务 IPC 名真源：apps/stage-tamagotchi/src/shared/eventa/
 辅包 = 通用 Electron 能力；桌宠业务契约在应用 shared
 ```
 
-## 改功能从哪进
+## 入口
 
-| 你想改… | 先打开 |
+| 改动 | 入口 |
 |---------|--------|
 | 业务事件名 | `stage-tamagotchi/src/shared/eventa/` |
 | 渲染 invoke 模式 | `electron-vueuse` |

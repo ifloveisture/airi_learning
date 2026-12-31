@@ -1,6 +1,8 @@
 # UI 原语与字体
 
-> **工程旁路 · 包图。** 先修：[整体架构](../整体架构.md)。无业务逻辑；验收优先 Histoire。
+本篇说明无业务逻辑的控件原语、过渡、加载屏和字体 CSS。读完可了解 `@proj-airi/ui` 与字体包落在哪，以及可视化验收为何走 Histoire。
+
+> **工程旁路 · 包图。** 前置：[整体架构](../整体架构.md)。无业务逻辑；验收优先 Histoire。
 
 ## 定位
 
@@ -61,7 +63,7 @@ AIRI **自有**图标集（订阅等品牌符号），不是通用 Iconify 集�
 | 挂载 | 根 `uno.config.ts`：`createExternalPackageIconLoader('@proj-airi/airi-icons')` |
 | 用法 | 类名 `i-airi-icons:<文件名无后缀>`，例如 `i-airi-icons:capacitor` |
 
-通用 UI / 厂商 logo / 天气图标仍用既有 Iconify 集合。加图标只改本包 SVG，再 build；勿把品牌 SVG 散进业务组件。
+通用 UI / 厂商 logo / 天气图标仍用既有 Iconify 集合。加图标只改本包 SVG，再 build；不把品牌 SVG 散进业务组件。
 
 包说明：`packages/airi-icons/README.md`。
 

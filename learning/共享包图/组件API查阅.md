@@ -1,5 +1,7 @@
 # 组件 API 查阅
 
+本篇说明 `@proj-airi/ui` 与业务组件从哪查阅。读完可了解 Histoire、清单文和源码的查阅顺序。learning 不复抄全表，也没有逐 prop 手册。
+
 > **工程旁路 · 包图。** **不**在 learning 复抄 `@proj-airi/ui` 全表。本页只给查阅顺序。
 
 ## 去哪查
@@ -16,7 +18,7 @@
 
 1. 先判：原语（`@proj-airi/ui`）还是业务（`stage-ui` / scenarios）
 2. 原语 → Histoire 或 `ui-components.md`，再打开 `packages/ui/src/components/`
-3. 业务 → 对应域专题或 `stage-ui` 源码；不要指望 learning 有逐 prop 手册
+3. 业务 → 对应域专题或 `stage-ui` 源码；learning 没有逐 prop 手册
 
 ## 边界
 

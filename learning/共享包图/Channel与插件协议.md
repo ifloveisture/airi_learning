@@ -1,6 +1,8 @@
 # Channel 与插件协议
 
-> **旁路 · 包图。** 先修主体；产品桥样本 → [通道机器人](../通道机器人/)。
+本篇说明本机模块 Channel 与 Extension 协议包。读完可了解 Hub、Client、插件 SDK 和事件类型落在哪；它不是云端账号 API。
+
+> **旁路 · 包图。** 前置：主体课。产品桥样本 → [通道机器人](../通道机器人/)。
 > 本机模块 Channel + Extension 协议。**不是**云端账号 API。
 
 ## 能力
@@ -13,7 +15,7 @@
 | `plugin-protocol` · `extension-protocol` | 事件 / 权限类型 |
 | `better-ws` | WS 客户端/服务端辅助 |
 
-## 先建立心智
+## 结构
 
 ```text
 pnpm dev:server → Hub
@@ -21,9 +23,9 @@ pnpm dev:server → Hub
   → Stage context-bridge / 插件 kit
 ```
 
-## 改功能从哪进
+## 入口
 
-| 你想改… | 先打开 | 深链 |
+| 改动 | 入口 | 深链 |
 |---------|--------|------|
 | Hub | `server-runtime` | [模块通道](../插件扩展/模块通道.md) |
 | Bot 客户端 | `server-sdk` Client | [Discord竖切](../通道机器人/Discord竖切.md) |
