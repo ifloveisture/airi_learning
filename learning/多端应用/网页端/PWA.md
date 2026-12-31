@@ -1,6 +1,8 @@
 # PWA（Web）
 
-> **端壳旁路（薄）。** 先修：[启动与配置](./启动与配置.md)。
+本篇说明 Web 端 Service Worker 与更新提示。读完可了解 PWA 旁路落在哪。本页不写完整离线产品设计。
+
+> **端壳旁路（薄）。** 前置：[启动与配置](./启动与配置.md)。
 > Service Worker / 更新提示。不写完整离线产品设计。
 
 ## 能力
@@ -10,7 +12,7 @@
 | 可更新时提示刷新，含下载进度 | 旁路 | 不挡首屏；无更新提示 |
 | HF Space 目标不注册更新流 | 已实现 | — |
 
-## 先建立心智
+## 结构
 
 ```text
 registerSW →（可）检查新构建 → onNeedRefresh → toast → 用户确认 updateSW()
@@ -18,9 +20,9 @@ registerSW →（可）检查新构建 → onNeedRefresh → toast → 用户确
 
 本页**不**承诺离线可玩全套 Stage。Pocket 另有 `modules/pwa.ts`，主叙事是 Capacitor。
 
-## 改功能从哪进
+## 入口
 
-| 你想改… | 先打开 |
+| 改动 | 入口 |
 |---------|--------|
 | 更新提示逻辑 | `apps/stage-web/src/stores/pwa.ts` |
 | SW 注册 | `src/modules/pwa.ts` |

@@ -1,6 +1,8 @@
 # Kirie 宿主（旁路）
 
-> **端壳旁路（实验）。** 先修：[桌宠宿主](./桌宠宿主.md)。
+本篇说明 Godot + Kirie WebView 跑 Stage 的旁路桌面宿主。读完可了解它与 Electron `stage-tamagotchi` 主学习线的分工。learning 不写完整产品专章。
+
+> **端壳旁路（实验）。** 前置：[桌宠宿主](./桌宠宿主.md)。
 > Godot + Kirie WebView 跑 Stage 的旁路桌面宿主。Electron `stage-tamagotchi` 仍是主学习线。learning **不**写完整产品专章。
 
 ## 定位
@@ -23,7 +25,7 @@ mise + Godot Mono + pnpm kirie doctor/plugin
   → IPC / 宿主能力按 host-architecture（非 Electron Eventa 逐条复用）
 ```
 
-Widget calling 等实验在 Kirie 侧；**勿**与 Electron `#/widgets` 当成同一启动链。
+Widget calling 等实验在 Kirie 侧；**不**与 Electron `#/widgets` 当成同一启动链。
 
 ## 跟读
 
