@@ -1,12 +1,14 @@
 # 工程工具
 
-> **脊梁位置**：**旁路**。新人先 [默认学习路径](../默认学习路径.md)。
-> **管什么**：Histoire、Devtools、Scenarios/Vishot、solutions 写法
-> **不管什么**：Vitest/lint/CI → [工程横切](../工程横切/)；Agent 指南 → [AI协作](../AI协作/)；产品业务 → 各功能域
+本篇是工程工具旁路域的索引。读完可了解 Histoire、Devtools、Scenarios/Vishot 和 solutions 写法写在哪篇。
 
-## 从这里开始
+> 脊梁位置：**旁路**。新人先 [默认学习路径](../默认学习路径.md)。
+> 覆盖：Histoire、Devtools、Scenarios/Vishot、solutions 写法。
+> 范围外：Vitest/lint/CI → [工程横切](../工程横切/)；Agent 指南 → [AI协作](../AI协作/)；产品业务 → 各功能域。
 
-→ [学习路径](./学习路径.md)
+## 入口
+
+学习路径见 [学习路径](./学习路径.md)。
 
 ## 专题
 

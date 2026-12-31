@@ -1,5 +1,7 @@
 # Solutions 用法
 
+本篇说明如何把 `docs/solutions/` 当排障索引使用。读完可了解按 frontmatter 搜同类坑，以及它不是第二套功能说明书。权威字段约定在根 `AGENTS.md`。
+
 > **工程旁路。** 把 `docs/solutions/` 当**排障索引**，不是第二套功能说明书。
 > 权威字段约定在根 `AGENTS.md`。
 
@@ -10,15 +12,15 @@
 | 按 frontmatter 搜同类坑 | 排障旁路 | 重复踩坑 |
 | 补新篇 | 修完非显然 bug 时 | 仓内可能仍很少 |
 
-## 先建立心智
+## 结构
 
 ```text
 docs/solutions/<category>/<kebab-topic>.md
-有一篇就按 tags 搜；不要假设已覆盖全仓
+有一篇就按 tags 搜；不假设已覆盖全仓
 UI API → docs/ai/context；云端计费 → server ADR
 ```
 
-## 改功能从哪进
+## 入口
 
 | 场景 | 动作 |
 |------|------|

@@ -1,6 +1,8 @@
 # Histoire 与 Devtools
 
-> **工程旁路。** 先修默认路径。
+本篇说明改通用 Stage UI 优先 Histoire，需要真实麦/窗再开端上 Devtools。读完可了解故事配置、Web / 桌宠 Devtools 路径，以及 IO 慢断错另见 IO 追踪。
+
+> **工程旁路。** 前置默认路径。
 > 改通用 Stage UI 优先 Histoire；需真实麦/窗再开端上 Devtools。
 
 ## 能力
@@ -10,7 +12,7 @@
 | Histoire 看组件变体 | 改 stage-ui 门槛 | 每次起全栈 |
 | 端上 Devtools 实验页 | 可启用 | 无音频/动捕/IO 实验面 |
 
-## 先建立心智
+## 结构
 
 ```text
 纯 UI 变体 → pnpm dev:ui（Histoire）
@@ -18,10 +20,10 @@
 IO 慢断错 → IO追踪（≠ FPS）
 ```
 
-## 改功能从哪进
+## 入口
 
-| 你想改… | 先打开 |
-|---------|--------|
+| 改动 | 入口 |
+|------|------|
 | 故事 / 配置 | `packages/stage-ui/histoire.config.ts` · `stories/` |
 | Web Devtools | `apps/stage-web/src/pages/devtools/` |
 | 桌宠 Devtools | `renderer/pages/devtools/`（部分 exclude 共享页） |

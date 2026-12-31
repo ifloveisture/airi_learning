@@ -1,6 +1,8 @@
 # TypeScript 格式化
 
-> **工程旁路。** 先修：[提交与钩子](./提交与钩子.md)。
+本篇说明仓内不用 Prettier，用 ESLint 风格规则加 `moeru-lint --fix`。读完可了解单文件、全仓和保存时修复的入口。权威一句在根 AGENTS。
+
+> **工程旁路。** 前置：[提交与钩子](./提交与钩子.md)。
 > **不用 Prettier**；用 ESLint 风格规则 + `moeru-lint --fix`。权威一句在根 AGENTS。
 
 ## 能力
@@ -8,9 +10,9 @@
 | 能力 | 门槛 / 旁路 | 关掉怎样 |
 |------|-------------|----------|
 | 单文件 / 全仓 lint --fix | 贡献门槛 | 风格漂移；钩子失败 |
-| IDE Save ESLint fix | 已配置 | 勿开 Format Document/Prettier |
+| IDE Save ESLint fix | 已配置 | 不开 Format Document/Prettier |
 
-## 先建立心智
+## 结构
 
 ```text
 日常：moeru-lint --fix -- path
@@ -18,10 +20,10 @@
 提交：nano-staged 再 --fix 一遍
 ```
 
-## 改功能从哪进
+## 入口
 
-| 你想改… | 先打开 |
-|---------|--------|
+| 改动 | 入口 |
+|------|------|
 | 规则 | `eslint.config.ts`（`@moeru/eslint-config`） |
 | 编辑器 | `.vscode/settings.json` |
 | 缩进底线 | `.editorconfig`（2 空格、LF、UTF-8） |
