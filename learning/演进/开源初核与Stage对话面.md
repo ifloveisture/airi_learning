@@ -1,6 +1,8 @@
 # 开源初核与 Stage 对话面
 
-> **辅轴（演进卡）。** 回答：**为何**浏览器 Stage 先长出来，业务又抽到 `stage-ui` / pages / layouts / `core-agent`。
+本篇是演进卡。读完可了解为何浏览器 Stage 先长出来，以及业务如何抽到 `stage-ui` / pages / layouts / `core-agent`。本卡不讲现行怎么配、怎么跟读。现行入口见文末。
+
+> **辅轴（演进卡）。** 记录：**为何**浏览器 Stage 先长出来，业务又抽到 `stage-ui` / pages / layouts / `core-agent`。
 > **不**讲现行怎么配、怎么跟读。现行入口见文末。
 
 ## 定位
@@ -33,7 +35,7 @@
 
 | 类型 | 链接 | 一句要点 |
 |------|------|----------|
-| 压力 Issue | （无单独压力 Issue） | 动机见落地 PR 正文；勿用 DevLog 顶替 |
+| 压力 Issue | （无单独压力 Issue） | 动机见落地 PR 正文；不用 DevLog 顶替 |
 | 落地 PR | [#11](https://github.com/moeru-ai/airi/pull/11) | 立 `stage-ui` 专包，monorepo 按 `stage-` 前缀收拢 |
 | 落地 PR | [#277](https://github.com/moeru-ai/airi/pull/277) | Live2D 设置 / store 从 `stage-web` 与桌宠收进 `stage-ui` |
 | 落地 PR | [#852](https://github.com/moeru-ai/airi/pull/852) | 抽出 `stage-layouts`（背景、Header 等壳离开端目录） |
