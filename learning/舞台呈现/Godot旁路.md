@@ -1,6 +1,8 @@
 # Godot 旁路
 
-> **主体旁路（桌宠实验）。** 先修：[场景组装](./场景组装.md)。
+本篇说明桌宠可选的渲染 sidecar。读完可了解它只换画布，不换聊天、Agent 和主 IPC；Web / Pocket 不走此进程。
+
+> **主体旁路（桌宠实验）。** 前置：[场景组装](./场景组装.md)。
 > 桌宠可选**渲染 sidecar**：只换画布，不换聊天 / Agent / 主 IPC。
 > Web / Pocket 不走此进程。主路径仍见 [Live2D与VRM](./Live2D与VRM.md)。
 
@@ -11,7 +13,7 @@
 | Godot 进程画 3D 场景 | 旁路（实验） | `restoreBuiltInStageModelRenderer` 回 Vue 场景 |
 | WS 与 Electron 交换 scene/view | 旁路 | — |
 
-## 先建立心智
+## 结构
 
 ```text
 设置开启 Godot
@@ -27,9 +29,9 @@
 | 职责 | 默认渲染主路径 | 旁路 3D 画布 |
 | 编排 / 聊天 / TTS | stage-ui | **不**拥有 |
 
-## 改功能从哪进
+## 入口
 
-| 你想改… | 先打开 |
+| 改动 | 入口 |
 |---------|--------|
 | Electron 生命周期 / WS | `apps/stage-tamagotchi/.../godot-stage` |
 | 载荷契约 | `packages/stage-shared/src/godot-stage/` |

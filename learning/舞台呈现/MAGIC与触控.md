@@ -1,6 +1,8 @@
 # MAGIC 与触控
 
-> **主体教材。** 先修：[Live2D与VRM](./Live2D与VRM.md)。
+本篇说明 Live2D 动势驱动与舞台触控。读完可了解 MAGIC、tap / head-pat 落在哪，以及它们与模型加载、端壳窗口、VRM 口型、MediaPipe 动捕的分工。
+
+> **主体教材。** 前置：[Live2D与VRM](./Live2D与VRM.md)。
 > 对照：`v0.17.2`。Live2D 动势驱动与舞台触控；模型加载仍见 Live2D 文。
 > **不是**端壳窗口；**不是** VRM 主口型；**不是** MediaPipe 动捕。
 
@@ -12,7 +14,7 @@
 | 焦点 / 光标向 | 已实现（与 eye tracking 设置相关） | 眼不跟光标 |
 | tap / head-pat 类触控 | 已实现（Live2D 侧） | 无摸头叠加 |
 
-## 先建立心智
+## 结构
 
 在 Live2D 主路径上：
 
@@ -25,9 +27,9 @@ MAGIC 核心（姿态轴）
 
 Beat Sync 等可与 MAGIC 同钟，细则跟 motion-manager。
 
-## 改功能从哪进
+## 入口
 
-| 你想改… | 先打开 |
+| 改动 | 入口 |
 |---------|--------|
 | MAGIC 核心 | `packages/motion-driver-magic` |
 | Live2D Pose 桥 | `packages/model-driver-magic-live2d` |

@@ -1,7 +1,9 @@
 # 编排内核 core-agent
 
-> **编排后置（薄版）。** 先修：[聊天编排](./聊天编排.md)。
-> 改「发消息 / 换 Provider」先回主体门面；本页只定 **包边界** 与何时再深挖。
+本篇说明 `core-agent` 的包边界，以及何时再深挖内核。读完可了解它与 Pinia 壳如何分工。
+
+> **编排后置（薄版）。** 前置：[聊天编排](./聊天编排.md)。
+> 改发消息 / 换 Provider 时，入口仍是主体门面。
 > 判定常数摘要 → [算法主线/编排与上下文](../算法主线/编排与上下文.md)。
 
 ## 能力
@@ -12,7 +14,7 @@
 | context registry / hooks / generation 作废 | 已实现 | — |
 | spark-notify agent | 可后读 | 不影响主聊门面 |
 
-## 先建立心智
+## 结构
 
 ```text
 stage-ui chat store（Pinia · IDB · UI）
@@ -28,9 +30,9 @@ stage-ui chat store（Pinia · IDB · UI）
 
 切段 / TTS / 口型**不在**本包。
 
-## 改功能从哪进
+## 入口
 
-| 你想改… | 先打开 |
+| 改动 | 入口 |
 |---------|--------|
 | 产品入口 ingest / 注入依赖 | `stage-ui/src/stores/chat.ts`（先） |
 | 运行时队列 / compose / stream | `packages/core-agent/src/runtime/` |

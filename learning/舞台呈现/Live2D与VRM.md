@@ -1,7 +1,8 @@
 # Live2D 与 VRM
 
-> **主体教材（形象舞台）。** 先修：[场景组装](./场景组装.md)。
-> 回答：两大主路径形象**画在哪个包**；何时挂哪套场景仍由 `stage-ui` 的 `Stage.vue` 决定。
+本篇说明 Live2D 与 VRM 两大主路径形象画在哪个包。读完可了解渲染包分工，以及何时挂哪套场景仍由 `stage-ui` 的 `Stage.vue` 决定。
+
+> **主体教材（形象舞台）。** 前置：[场景组装](./场景组装.md)。
 
 ## 能力
 
@@ -13,9 +14,9 @@
 | 口型接到播放 | 已实现 | 嘴不跟；形象仍可显示 |
 | Live2D 跟随平滑 / 头眼动作 | 已实现 | 光标跟随偏快或偏硬 |
 
-## 先建立心智
+## 结构
 
-| 你改什么 | 进哪个包 |
+| 改动 | 入口包 |
 |----------|----------|
 | Live2D 画布 / zip / 动作 | `packages/stage-ui-live2d` |
 | VRM / Three 场景 | `packages/stage-ui-three` |
@@ -34,9 +35,9 @@
 
 技术底座：Live2D → Pixi + `pixi-live2d-display`；VRM → Three.js + `@pixiv/three-vrm` + TresJS。
 
-## 改功能从哪进
+## 入口
 
-| 你想改… | 先打开 |
+| 改动 | 入口 |
 |---------|--------|
 | Live2D 场景组件 / loader | `stage-ui-live2d/src`（先看 `index.ts` 导出） |
 | VRM 模型组件 | `stage-ui-three/.../Model/VRMModel.vue` |

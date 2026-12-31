@@ -1,6 +1,8 @@
 # ComfyUI 工作流
 
-> **主体旁路（Artistry 本地配套）。** 先修：[对话工具](./对话工具.md) Artistry 段 · [角色卡片](./角色卡片.md)。
+本篇说明 Artistry 本地生图后端配方。读完可了解本机或局域网 ComfyUI 的 API JSON 模板落在哪，以及它与聊天 LLM、Replicate 云端模型的分工。
+
+> **主体旁路（Artistry 本地配套）。** 前置：[对话工具](./对话工具.md) Artistry 段 · [角色卡片](./角色卡片.md)。
 > 本地生图后端配方：本机/局域网 ComfyUI 的 API JSON 模板。不是聊天 LLM，也不是 Replicate 云端模型 ID。
 
 ## 能力
@@ -10,7 +12,7 @@
 | 上传 API 工作流模板并暴露字段 | 可启用 | 卡选 ComfyUI 时无法出图 |
 | 经模板跑通本地文生图 | 可启用 | 改用 Replicate / Nano Banana / none |
 
-## 先建立心智
+## 结构
 
 ```text
 ComfyUI 画布工作流
@@ -26,9 +28,9 @@ ComfyUI 画布工作流
 | API JSON | 扁平 `nodeId → { class_type, inputs }` |
 | AIRI 模板 | JSON + 可覆盖字段（如 prompt） |
 
-## 改功能从哪进
+## 入口
 
-| 你想改… | 先打开 |
+| 改动 | 入口 |
 |---------|--------|
 | 模板类型 / 持久化 | `stores/modules/artistry.ts`（`ComfyUIWorkflowTemplate`） |
 | 设置 UI | `stage-pages/.../providers/artistry/comfyui.vue` |
@@ -52,7 +54,7 @@ ComfyUI 画布工作流
 | 自备 checkpoint / 节点 | 仓内自带完整画图管线 |
 | 需运行中的 ComfyUI + API JSON | 只配聊天 Provider 就能出图 |
 
-不要把端口暴露到不可信公网；不要导入来源不明的工作流 JSON。
+端口不对不可信公网暴露；来源不明的工作流 JSON 不导入。
 
 ## 现状
 

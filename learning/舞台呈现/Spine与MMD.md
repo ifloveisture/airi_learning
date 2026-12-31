@@ -1,6 +1,8 @@
 # Spine 与 MMD
 
-> **主体旁路（实验）。** 先修：[展示模型](./展示模型.md) · [场景组装](./场景组装.md)。
+本篇说明相对 Live2D/VRM 的可启用展示路径。读完可了解 Spine Zip 进入 `stage-ui-spine`、PMX/PMD 进入 `stage-ui-mmd`。
+
+> **主体旁路（实验）。** 前置：[展示模型](./展示模型.md) · [场景组装](./场景组装.md)。
 > 相对 Live2D/VRM 的可启用展示路径：Spine Zip → `stage-ui-spine`；PMX/PMD → `stage-ui-mmd`。
 
 ## 能力
@@ -10,7 +12,7 @@
 | Spine / PMX / PMD 导入并挂场景 | 可启用（实验） | 主路径仍用 Live2D + VRM |
 | format → renderer 自动映射 | 已实现 | — |
 
-## 先建立心智
+## 结构
 
 ```text
 display-models format（spine-zip / pmx-* / pmd）
@@ -19,11 +21,11 @@ display-models format（spine-zip / pmx-* / pmd）
 ```
 
 同一时间一种 renderer。Godot 是独立 sidecar，不走本页包。
-口型/动捕覆盖弱于主路径，勿默认全功能。
+口型/动捕覆盖弱于主路径，不默认全功能。
 
-## 改功能从哪进
+## 入口
 
-| 你想改… | 先打开 |
+| 改动 | 入口 |
 |---------|--------|
 | Spine 场景 | `packages/stage-ui-spine` |
 | MMD 场景 | `packages/stage-ui-mmd` |
